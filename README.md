@@ -27,7 +27,7 @@ leonzhang436.github.io/
 ├── data/               # Raw and curated thermoelectric transport datasets (CSV / JSON)
 ├── assets/             # Crystal structure diagrams, stylesheets, and frontend scripts
 └── README.md           # Project documentation
-
+``` 
 🤝 Contributing
 We welcome contributions from the global thermoelectric research community to help accelerate progress in the field. If you have published anisotropic thermoelectric transport data to share:
 
@@ -39,3 +39,17 @@ Submit a Pull Request: Fork this repository, format your data according to the s
 This project is licensed under the MIT License — see the LICENSE file for details.
 
 If you use data or tools from TE Station in your research, please cite both the original literature sources (DOIs) listed in the dataset and this repository:
+```bibliography
+>@misc{TEStation2026,
+> author       = {LeonZhang},
+>  title        = {TE Station: Anisotropic Thermoelectric Transport Database},
+>  year         = {2026},
+>  publisher    = {GitHub},
+>  journal      = {GitHub repository},
+>  howpublished = {\url{[https://github.com/leonzhang436/leonzhang436.github.io]
+>  (https://github.com/leonzhang436/leonzhang436.github.io)}}
+> }
+```
+
+### Quick Tip Before Committing
+Since the license section links to `[LICENSE](LICENSE)`, remember to add a `LICENSE` file to your repository root later (GitHub makes this easy: click **Add file** → **Create new file**, name it `LICENSE`, and click the **"Choose a license template"** button to pick MIT).
