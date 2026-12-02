@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goniopolarity (p × n) &amp; Rotated-Crystal Transverse Thermoelectrics | TE Station</title>
+  <meta name="description" content="How opposite-polarity conduction along orthogonal crystal axes enables zero-field transverse thermoelectrics and how to simulate optimal cut angles in TE Station&#39;s Rotated-Crystal Lab." />
+  <meta name="generator" content="Hexo 8.1.2" />
+
+  <!-- FAIR Signposting (RFC 9264) Machine-Actionable Links -->
+  <link rel="describedby" href="/datapackage.json" type="application/json" />
+  <link rel="describedby" href="/schema/anisotropic_te.schema.json" type="application/schema+json" />
+  <link rel="alternate" href="/metadata/dataset-jsonld.json" type="application/ld+json" />
+  <link rel="item" href="/data/anisotropic_te_full.csv" type="text/csv" />
+  <link rel="item" href="/data/anisotropic_te_records.json" type="application/json" />
+  <link rel="license" href="https://opensource.org/licenses/MIT" />
+
+  
+
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Command Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="/" class="brand-logo" title="TE Station Home" style="text-decoration:none">S<sub>ij</sub></a>
+        <div>
+          <h1 class="brand-title">
+            <a href="/" style="color:inherit;text-decoration:none">TE Station</a>
+            <span class="fair-pill">Hexo · FAIR · MIT · v1.0</span>
+          </h1>
+          <p class="brand-subtitle" id="brand-subtitle">
+            各向异性与横向热电材料开放数据库 · 100% 原文引文核验 · Powered by Hexo
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-sm " href="/">🧪 Database</a>
+        <a class="btn btn-sm btn-primary" href="/archives/">📝 Research Notes (3)</a>
+        <a class="btn btn-sm" href="/datapackage.json" target="_blank" rel="noopener">📦 datapackage.json</a>
+        <a class="btn btn-sm" href="/data/anisotropic_te_full.csv" download>⬇️ FAIR CSV</a>
+        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
+        
+        <button class="btn btn-sm" id="btn-theme">☀️ Light</button>
+        <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    
+  </header>
+
+  <main class="main-container" style="max-width:960px">
+  <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn btn-sm" href="/">← 返回 TE Station 数据库</a>
+    <a class="btn btn-sm" href="/archives/">全部研究笔记 (3)</a>
+  </div>
+
+  <article class="panel-card article-shell">
+    <header class="article-header">
+      <div class="post-meta" style="margin-bottom:10px">
+        <span class="mono">Published: 2026-12-02</span>
+        <span>Author: <strong>LeonZhang</strong></span>
+      </div>
+      <h1 style="margin:0 0 12px;font-size:26px;line-height:1.3">Goniopolarity (p × n) &amp; Rotated-Crystal Transverse Thermoelectrics</h1>
+      
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        
+          <span class="badge">#Goniopolarity</span>
+        
+          <span class="badge">#Transverse TE</span>
+        
+          <span class="badge">#Physics</span>
+        
+      </div>
+      
+    </header>
+
+    <div class="article-body">
+      <p>Unlike conventional longitudinal thermoelectric modules that require alternating $p$-type and $n$-type legs connected electrically in series and thermally in parallel, <strong>anisotropic single crystals</strong> can generate a <strong>zero-field transverse electric field</strong> perpendicular to an applied temperature gradient $\nabla T$.</p>
+<h2 id="Rotated-Frame-Tensor-Physics"><a href="#Rotated-Frame-Tensor-Physics" class="headerlink" title="Rotated-Frame Tensor Physics"></a>Rotated-Frame Tensor Physics</h2><p>When a crystal with distinct principal-axis Seebeck coefficients $S_\parallel \neq S_\perp$ is cut at an angle $\theta$ relative to its principal axes, the off-diagonal (transverse) Seebeck component becomes:</p>
+<p>$$S_{yx}(\theta) &#x3D; (S_\parallel - S_\perp)\sin\theta\cos\theta$$</p>
+<p>While $|S_{yx}(\theta)|$ peaks at $\theta &#x3D; 45^\circ$, the <strong>transverse figure of merit</strong> $z_{yx}T(\theta)$ also depends on the rotated thermal conductivity $\kappa_{xx}(\theta)$ and electrical resistivity $\rho_{yy}(\theta)$:</p>
+<p>$$\kappa_{xx}(\theta) &#x3D; \kappa_\parallel \cos^2\theta + \kappa_\perp \sin^2\theta, \qquad \rho_{yy}(\theta) &#x3D; \rho_\parallel \sin^2\theta + \rho_\perp \cos^2\theta$$</p>
+<p>$$z_{yx}T(\theta) &#x3D; \frac{S_{yx}^2(\theta),T}{\kappa_{xx}(\theta),\rho_{yy}(\theta)}$$</p>
+<p>When $\kappa$ and $\rho$ are strongly anisotropic, the optimal cut angle $\theta_{\mathrm{opt}}$ shifts away from $45^\circ$!</p>
+<h2 id="Why-Goniopolar-p-times-n-Materials-Stand-Out"><a href="#Why-Goniopolar-p-times-n-Materials-Stand-Out" class="headerlink" title="Why Goniopolar ($p \times n$) Materials Stand Out"></a>Why Goniopolar ($p \times n$) Materials Stand Out</h2><p>If a material exhibits <strong>goniopolarity</strong> (or axis-dependent conduction polarity, ADCP) — meaning $S_\parallel &gt; 0$ ($p$-type) along one crystal axis and $S_\perp &lt; 0$ ($n$-type) along an orthogonal axis — then $|S_\parallel - S_\perp| &#x3D; |S_\parallel| + |S_\perp|$ adds constructively rather than subtracting.</p>
+<p>You can explore all <strong>10 goniopolar candidates</strong> in the <a href="/#tab=materials">Material Dossiers tab</a> and simulate <strong>18 multi-axis presets</strong> interactively in the <a href="/#tab=lab">Rotated-Crystal TE Lab</a>.</p>
+
+    </div>
+
+    <nav class="article-nav">
+      
+        <a class="btn btn-sm" href="/posts/2026/12/02/value-color-coding-and-unit-normalization/">← Why Cross-Unit Heatmaps Mislead: Smart Physics Coloring &amp; UCUM Normalization</a>
+      
+      
+        <a class="btn btn-sm" href="/posts/2026/12/02/te-station-v1-fair-release/">TE Station v1.0.0: Launching a FAIR Anisotropic Thermoelectric Database →</a>
+      
+    </nav>
+  </article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong>LeonZhang</strong> · TE Station (MIT License) · Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+      <span><a href="/datapackage.json">Frictionless DataPackage</a> · <a href="/metadata/dataset-jsonld.json">JSON-LD</a> · <a href="/archives/">Research Notes</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  
+  <script>
+    (function () {
+      var themeBtn = document.getElementById("btn-theme");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") || "dark";
+          var nxt = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", nxt);
+          themeBtn.textContent = nxt === "dark" ? "☀️ Light" : "🌙 Dark";
+        });
+      }
+      var citeBtn = document.getElementById("btn-cite-dataset");
+      if (citeBtn) {
+        citeBtn.addEventListener("click", function () {
+          var bib = "@misc{TEStation2026,\n  author       = {LeonZhang},\n  title        = {TE Station: Anisotropic Thermoelectric Transport Database},\n  year         = {2026},\n  publisher    = {GitHub},\n  journal      = {GitHub repository},\n  howpublished = {\\url{https://github.com/leonzhang436/leonzhang436.github.io}},\n  url          = {https://leonzhang436.github.io}\n}";
+          navigator.clipboard.writeText(bib);
+          var t = document.getElementById("toast");
+          if (t) { t.textContent = "已复制 BibTeX 引用！"; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2200); }
+        });
+      }
+    })();
+  </script>
+  
+</body>
+</html>

@@ -4,17 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TE Station — FAIR Anisotropic &amp; Transverse Thermoelectric Materials Database</title>
-  <meta name="description" content="TE Station: Open, 100% verbatim-quote grounded, FAIR-compliant database of 685 anisotropic and transverse thermoelectric transport records across 169 material systems." />
-  <meta name="keywords" content="anisotropic thermoelectrics, transverse thermoelectric, goniopolarity, anomalous Nernst effect, Seebeck tensor, magneto-Seebeck, FAIR database, TE Station" />
+  <meta name="description" content="Open-access, FAIR-compliant Anisotropic &amp; Transverse Thermoelectric Materials Database (685 verbatim-grounded records across 169 systems from 46 peer-reviewed publications)." />
+  <meta name="generator" content="Hexo 8.1.2" />
 
   <!-- FAIR Signposting (RFC 9264) Machine-Actionable Links -->
-  <link rel="describedby" href="datapackage.json" type="application/json" />
-  <link rel="describedby" href="schema/anisotropic_te.schema.json" type="application/schema+json" />
-  <link rel="alternate" href="metadata/dataset-jsonld.json" type="application/ld+json" />
-  <link rel="item" href="data/anisotropic_te_full.csv" type="text/csv" />
-  <link rel="item" href="data/anisotropic_te_records.json" type="application/json" />
+  <link rel="describedby" href="/datapackage.json" type="application/json" />
+  <link rel="describedby" href="/schema/anisotropic_te.schema.json" type="application/schema+json" />
+  <link rel="alternate" href="/metadata/dataset-jsonld.json" type="application/ld+json" />
+  <link rel="item" href="/data/anisotropic_te_full.csv" type="text/csv" />
+  <link rel="item" href="/data/anisotropic_te_records.json" type="application/json" />
   <link rel="license" href="https://opensource.org/licenses/MIT" />
 
+  
   <!-- Schema.org + W3C PROV-O Dataset Metadata for Google Dataset Search (F2/F4/I1) -->
   <script type="application/ld+json">
   {
@@ -25,7 +26,7 @@
     "@type": "Dataset",
     "@id": "https://leonzhang436.github.io/#dataset",
     "name": "TE Station: Anisotropic & Transverse Thermoelectric Materials Database",
-    "description": "FAIR-compliant open scientific database of 685 verified anisotropic and transverse thermoelectric transport measurements and first-principles predictions across 169 material systems from 46 peer-reviewed papers. Every row is grounded in a SHA-256 hashed PDF, page number, and deterministic verbatim quote.",
+    "description": "FAIR-compliant open scientific database of 685 verified anisotropic and transverse thermoelectric transport measurements and first-principles predictions across 169 material systems from 46 peer-reviewed papers. Built with Hexo.",
     "url": "https://leonzhang436.github.io/",
     "version": "1.0.0",
     "dateModified": "2026-12-02",
@@ -33,14 +34,10 @@
     "license": "https://opensource.org/licenses/MIT",
     "creator": {
       "@type": "Person",
-      "name": "Leon Zhang",
+      "name": "LeonZhang",
       "url": "https://github.com/leonzhang436"
     },
     "prov:wasGeneratedBy": "TraitTrawler v6.2 Verbatim-Grounded Extraction + 5 Domain Physics Validation Hooks",
-    "keywords": [
-      "thermoelectrics", "anisotropic Seebeck", "goniopolarity",
-      "transverse thermoelectrics", "anomalous Nernst effect", "magneto-Seebeck"
-    ],
     "distribution": [
       { "@type": "DataDownload", "name": "Full FAIR CSV (50 cols)", "encodingFormat": "text/csv", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_full.csv" },
       { "@type": "DataDownload", "name": "Clean Curated CSV (27 cols)", "encodingFormat": "text/csv", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_clean.csv" },
@@ -49,36 +46,42 @@
     ]
   }
   </script>
+  
 
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
   <!-- Sticky Top Command Header -->
   <header class="top-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-logo" title="Anisotropic Thermoelectric Tensor S_ij">S<sub>ij</sub></div>
+        <a href="/" class="brand-logo" title="TE Station Home" style="text-decoration:none">S<sub>ij</sub></a>
         <div>
           <h1 class="brand-title">
-            TE Station
-            <span class="fair-pill">FAIR · MIT · v1.0</span>
+            <a href="/" style="color:inherit;text-decoration:none">TE Station</a>
+            <span class="fair-pill">Hexo · FAIR · MIT · v1.0</span>
           </h1>
           <p class="brand-subtitle" id="brand-subtitle">
-            各向异性与横向热电材料开放数据库 · 100% 原文引文核验 · 遵循 FAIR 科学数据原则
+            各向异性与横向热电材料开放数据库 · 100% 原文引文核验 · Powered by Hexo
           </p>
         </div>
       </div>
 
       <div class="header-actions">
-        <a class="btn btn-sm" href="datapackage.json" target="_blank" rel="noopener" title="Frictionless Data Package JSON">📦 datapackage.json</a>
-        <a class="btn btn-sm" href="data/anisotropic_te_full.csv" download>⬇️ Full FAIR CSV</a>
-        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite BibTeX</button>
+        <a class="btn btn-sm btn-primary" href="/">🧪 Database</a>
+        <a class="btn btn-sm " href="/archives/">📝 Research Notes (3)</a>
+        <a class="btn btn-sm" href="/datapackage.json" target="_blank" rel="noopener">📦 datapackage.json</a>
+        <a class="btn btn-sm" href="/data/anisotropic_te_full.csv" download>⬇️ FAIR CSV</a>
+        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
+        
         <button class="btn btn-sm" id="btn-lang">EN</button>
+        
         <button class="btn btn-sm" id="btn-theme">☀️ Light</button>
         <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
 
+    
     <nav class="nav-tabs-bar" aria-label="Main Views">
       <button class="nav-tab active" data-tab="explorer">
         <span>🔎</span> <span id="lbl-tab-explorer">数据探索台</span> <span class="tab-count" id="tab-cnt-explorer">685</span>
@@ -96,9 +99,9 @@
         <span>🏛️</span> <span id="lbl-tab-fair">文献库与 FAIR 中心</span> <span class="tab-count" id="tab-cnt-papers">46</span>
       </button>
     </nav>
+    
   </header>
 
-  <!-- Main Workspace -->
   <main class="main-container">
     <!-- Live Corpus KPI Strip -->
     <section class="kpi-strip" aria-label="Database Metrics">
@@ -535,9 +538,64 @@ print(df[["material_formula", "tensor_component", "value", "unit", "temperature_
     <div class="drawer-body" id="drawer-body"></div>
   </aside>
 
+  <section class="main-container" style="padding-top:0;padding-bottom:32px">
+    <div class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <h3 style="margin:0;font-size:16px">📝 Latest Research Notes &amp; Release Logs (Hexo)</h3>
+        <a class="btn btn-sm" href="/archives/">View All Notes (3) →</a>
+      </div>
+      <div class="posts-grid">
+        
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="mono">2026-12-02</span>
+            
+              <span class="badge">#Data Visualization</span>
+            
+          </div>
+          <h4 class="post-card-title"><a href="/posts/2026/12/02/value-color-coding-and-unit-normalization/">Why Cross-Unit Heatmaps Mislead: Smart Physics Coloring &amp; UCUM Normalization</a></h4>
+          <p class="post-card-excerpt">Why applying a raw 3-color scale across heterogeneous thermoelectric properties distorts comparisons, and how TE Station fixes this with polarity badges and within-unit percentiles.</p>
+        </article>
+        
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="mono">2026-12-02</span>
+            
+              <span class="badge">#Goniopolarity</span>
+            
+          </div>
+          <h4 class="post-card-title"><a href="/posts/2026/12/02/goniopolar-transverse-thermoelectrics/">Goniopolarity (p × n) &amp; Rotated-Crystal Transverse Thermoelectrics</a></h4>
+          <p class="post-card-excerpt">How opposite-polarity conduction along orthogonal crystal axes enables zero-field transverse thermoelectrics and how to simulate optimal cut angles in TE Station&#39;s Rotated-Crystal Lab.</p>
+        </article>
+        
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="mono">2026-12-02</span>
+            
+              <span class="badge">#Release</span>
+            
+          </div>
+          <h4 class="post-card-title"><a href="/posts/2026/12/02/te-station-v1-fair-release/">TE Station v1.0.0: Launching a FAIR Anisotropic Thermoelectric Database</a></h4>
+          <p class="post-card-excerpt">Overview of the TE Station v1.0.0 release: 685 verbatim-quote grounded transport records across 169 anisotropic &amp; transverse thermoelectric material systems from 46 peer-reviewed papers.</p>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong>LeonZhang</strong> · TE Station (MIT License) · Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+      <span><a href="/datapackage.json">Frictionless DataPackage</a> · <a href="/metadata/dataset-jsonld.json">JSON-LD</a> · <a href="/archives/">Research Notes</a></span>
+    </div>
+  </footer>
+
   <div class="toast" id="toast"></div>
 
-  <script src="data/te_station_bundle.js"></script>
-  <script src="assets/app.js"></script>
+  
+  <script src="/data/te_station_bundle.js"></script>
+  <script src="/assets/app.js"></script>
+  
 </body>
 </html>

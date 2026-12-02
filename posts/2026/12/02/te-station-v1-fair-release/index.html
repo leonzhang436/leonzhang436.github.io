@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TE Station v1.0.0: Launching a FAIR Anisotropic Thermoelectric Database | TE Station</title>
+  <meta name="description" content="Overview of the TE Station v1.0.0 release: 685 verbatim-quote grounded transport records across 169 anisotropic &amp; transverse thermoelectric material systems from 46 peer-reviewed papers." />
+  <meta name="generator" content="Hexo 8.1.2" />
+
+  <!-- FAIR Signposting (RFC 9264) Machine-Actionable Links -->
+  <link rel="describedby" href="/datapackage.json" type="application/json" />
+  <link rel="describedby" href="/schema/anisotropic_te.schema.json" type="application/schema+json" />
+  <link rel="alternate" href="/metadata/dataset-jsonld.json" type="application/ld+json" />
+  <link rel="item" href="/data/anisotropic_te_full.csv" type="text/csv" />
+  <link rel="item" href="/data/anisotropic_te_records.json" type="application/json" />
+  <link rel="license" href="https://opensource.org/licenses/MIT" />
+
+  
+
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Command Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="/" class="brand-logo" title="TE Station Home" style="text-decoration:none">S<sub>ij</sub></a>
+        <div>
+          <h1 class="brand-title">
+            <a href="/" style="color:inherit;text-decoration:none">TE Station</a>
+            <span class="fair-pill">Hexo · FAIR · MIT · v1.0</span>
+          </h1>
+          <p class="brand-subtitle" id="brand-subtitle">
+            各向异性与横向热电材料开放数据库 · 100% 原文引文核验 · Powered by Hexo
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-sm " href="/">🧪 Database</a>
+        <a class="btn btn-sm btn-primary" href="/archives/">📝 Research Notes (3)</a>
+        <a class="btn btn-sm" href="/datapackage.json" target="_blank" rel="noopener">📦 datapackage.json</a>
+        <a class="btn btn-sm" href="/data/anisotropic_te_full.csv" download>⬇️ FAIR CSV</a>
+        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
+        
+        <button class="btn btn-sm" id="btn-theme">☀️ Light</button>
+        <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    
+  </header>
+
+  <main class="main-container" style="max-width:960px">
+  <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn btn-sm" href="/">← 返回 TE Station 数据库</a>
+    <a class="btn btn-sm" href="/archives/">全部研究笔记 (3)</a>
+  </div>
+
+  <article class="panel-card article-shell">
+    <header class="article-header">
+      <div class="post-meta" style="margin-bottom:10px">
+        <span class="mono">Published: 2026-12-02</span>
+        <span>Author: <strong>LeonZhang</strong></span>
+      </div>
+      <h1 style="margin:0 0 12px;font-size:26px;line-height:1.3">TE Station v1.0.0: Launching a FAIR Anisotropic Thermoelectric Database</h1>
+      
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        
+          <span class="badge">#Release</span>
+        
+          <span class="badge">#FAIR Data</span>
+        
+          <span class="badge">#Thermoelectrics</span>
+        
+      </div>
+      
+    </header>
+
+    <div class="article-body">
+      <p>Welcome to <strong>TE Station</strong> — an open-access, <strong>FAIR-compliant</strong> workstation built with <strong>Hexo</strong> for researchers investigating anisotropic and transverse thermoelectric transport.</p>
+<h2 id="Corpus-Highlights-v1-0-0"><a href="#Corpus-Highlights-v1-0-0" class="headerlink" title="Corpus Highlights (v1.0.0)"></a>Corpus Highlights (v1.0.0)</h2><p>Every record in TE Station is anchored to a SHA-256 checksummed PDF, exact page number, and deterministic verbatim quote verified by 5 domain-physics validation hooks:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Metric</th>
+<th align="left">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Verified Quantitative Records</strong></td>
+<td align="left">685</td>
+</tr>
+<tr>
+<td align="left"><strong>Unique Material Systems</strong></td>
+<td align="left">169</td>
+</tr>
+<tr>
+<td align="left"><strong>Peer-Reviewed Source Papers</strong></td>
+<td align="left">46</td>
+</tr>
+<tr>
+<td align="left"><strong>Goniopolar ($p \times n$) Candidates</strong></td>
+<td align="left">10</td>
+</tr>
+<tr>
+<td align="left"><strong>License</strong></td>
+<td align="left">MIT License</td>
+</tr>
+</tbody></table>
+<h2 id="FAIR-Machine-Actionable-Endpoints"><a href="#FAIR-Machine-Actionable-Endpoints" class="headerlink" title="FAIR Machine-Actionable Endpoints"></a>FAIR Machine-Actionable Endpoints</h2><p>All datasets and schemas are served directly via open HTTPS endpoints without authentication:</p>
+<ul>
+<li><strong>Full FAIR CSV (50 columns, W3C PROV-O &#x2F; DwC &#x2F; UCUM)</strong>: <a href="/data/anisotropic_te_full.csv"><code>/data/anisotropic_te_full.csv</code></a></li>
+<li><strong>Curated Clean CSV (27 columns)</strong>: <a href="/data/anisotropic_te_clean.csv"><code>/data/anisotropic_te_clean.csv</code></a></li>
+<li><strong>Structured JSON API</strong>: <a href="/data/anisotropic_te_records.json"><code>/data/anisotropic_te_records.json</code></a></li>
+<li><strong>Frictionless Data Package</strong>: <a href="/datapackage.json"><code>/datapackage.json</code></a></li>
+<li><strong>JSON Schema (Draft 2020-12)</strong>: <a href="/schema/anisotropic_te.schema.json"><code>/schema/anisotropic_te.schema.json</code></a></li>
+<li><strong>Corpus BibTeX</strong>: <a href="/data/papers_bibliography.bib"><code>/data/papers_bibliography.bib</code></a></li>
+</ul>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"></span><br><span class="line">df = pd.read_csv(<span class="string">&quot;https://leonzhang436.github.io/data/anisotropic_te_full.csv&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(df[[<span class="string">&quot;material_formula&quot;</span>, <span class="string">&quot;tensor_component&quot;</span>, <span class="string">&quot;value&quot;</span>, <span class="string">&quot;unit&quot;</span>, <span class="string">&quot;temperature_k&quot;</span>]].head())</span><br></pre></td></tr></table></figure>
+
+    </div>
+
+    <nav class="article-nav">
+      
+        <a class="btn btn-sm" href="/posts/2026/12/02/goniopolar-transverse-thermoelectrics/">← Goniopolarity (p × n) &amp; Rotated-Crystal Transverse Thermoelectrics</a>
+      
+      
+    </nav>
+  </article>
+</main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong>LeonZhang</strong> · TE Station (MIT License) · Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+      <span><a href="/datapackage.json">Frictionless DataPackage</a> · <a href="/metadata/dataset-jsonld.json">JSON-LD</a> · <a href="/archives/">Research Notes</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  
+  <script>
+    (function () {
+      var themeBtn = document.getElementById("btn-theme");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") || "dark";
+          var nxt = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", nxt);
+          themeBtn.textContent = nxt === "dark" ? "☀️ Light" : "🌙 Dark";
+        });
+      }
+      var citeBtn = document.getElementById("btn-cite-dataset");
+      if (citeBtn) {
+        citeBtn.addEventListener("click", function () {
+          var bib = "@misc{TEStation2026,\n  author       = {LeonZhang},\n  title        = {TE Station: Anisotropic Thermoelectric Transport Database},\n  year         = {2026},\n  publisher    = {GitHub},\n  journal      = {GitHub repository},\n  howpublished = {\\url{https://github.com/leonzhang436/leonzhang436.github.io}},\n  url          = {https://leonzhang436.github.io}\n}";
+          navigator.clipboard.writeText(bib);
+          var t = document.getElementById("toast");
+          if (t) { t.textContent = "已复制 BibTeX 引用！"; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2200); }
+        });
+      }
+    })();
+  </script>
+  
+</body>
+</html>
