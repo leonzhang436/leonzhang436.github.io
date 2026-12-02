@@ -27,3 +27,15 @@ leonzhang436.github.io/
 ├── data/               # Raw and curated thermoelectric transport datasets (CSV / JSON)
 ├── assets/             # Crystal structure diagrams, stylesheets, and frontend scripts
 └── README.md           # Project documentation
+
+🤝 Contributing
+We welcome contributions from the global thermoelectric research community to help accelerate progress in the field. If you have published anisotropic thermoelectric transport data to share:
+
+Open an Issue: Submit the publication's DOI along with key directional transport metrics.
+
+Submit a Pull Request: Fork this repository, format your data according to the schema in data/, and open a Pull Request.
+
+📄 License & Citation
+This project is licensed under the MIT License — see the LICENSE file for details.
+
+If you use data or tools from TE Station in your research, please cite both the original literature sources (DOIs) listed in the dataset and this repository:
