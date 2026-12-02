@@ -51,5 +51,3 @@ If you use data or tools from TE Station in your research, please cite both the 
 > }
 ```
 
-### Quick Tip Before Committing
-Since the license section links to `[LICENSE](LICENSE)`, remember to add a `LICENSE` file to your repository root later (GitHub makes this easy: click **Add file** → **Create new file**, name it `LICENSE`, and click the **"Choose a license template"** button to pick MIT).
