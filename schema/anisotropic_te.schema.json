@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leonzhang436.github.io/schema/anisotropic_te.schema.json",
+  "title": "TE Station — Anisotropic Thermoelectric Record Schema",
+  "description": "Formal JSON Schema (Draft 2020-12) for literature-grounded anisotropic & transverse thermoelectric transport records.",
+  "type": "object",
+  "required": [
+    "id",
+    "claim_id",
+    "pid",
+    "material_formula",
+    "property_name",
+    "tensor_component",
+    "value",
+    "unit",
+    "verbatim_quote"
+  ],
+  "properties": {
+    "material_formula": {
+      "description": "Exact chemical formula or composite designation (e.g., MoSi2, YbMnBi2, Bi, Sr2RuO4-Ru eutectic).",
+      "type": "string"
+    },
+    "material_class": {
+      "description": "Broad electronic, magnetic, or structural material class.",
+      "type": "string",
+      "enum": [
+        "semimetal",
+        "metal",
+        "semiconductor",
+        "superconductor",
+        "topological_magnet",
+        "antiferromagnet",
+        "ferromagnet",
+        "layered_oxide",
+        "organic",
+        "composite_eutectic",
+        "multilayer",
+        "other",
+        null,
+        ""
+      ]
+    },
+    "crystal_system": {
+      "description": "Crystal system of the material if reported or standard for the phase.",
+      "type": "string",
+      "enum": [
+        "triclinic",
+        "monoclinic",
+        "orthorhombic",
+        "tetragonal",
+        "trigonal",
+        "hexagonal",
+        "cubic",
+        "amorphous_or_polycrystalline",
+        "unknown",
+        null,
+        ""
+      ]
+    },
+    "space_group": {
+      "description": "Hermann-Mauguin space group symbol if reported (e.g., P4/nmm).",
+      "type": "string"
+    },
+    "sample_form": {
+      "description": "Physical sample form or theoretical model designation.",
+      "type": "string",
+      "enum": [
+        "single_crystal",
+        "eutectic_composite",
+        "polycrystal",
+        "textured_polycrystal",
+        "thin_film",
+        "tilted_multilayer",
+        "theoretical_model",
+        "unknown"
+      ]
+    },
+    "property_name": {
+      "description": "Canonical thermoelectric or coupled transport property.",
+      "type": "string",
+      "enum": [
+        "seebeck_coefficient",
+        "transverse_seebeck_coefficient",
+        "nernst_thermopower",
+        "anomalous_nernst_thermopower",
+        "peltier_coefficient",
+        "transverse_peltier_coefficient",
+        "thermoelectric_conductivity",
+        "anomalous_nernst_conductivity",
+        "electrical_conductivity",
+        "electrical_resistivity",
+        "anomalous_hall_conductivity",
+        "thermal_conductivity",
+        "power_factor",
+        "zt",
+        "transverse_zt",
+        "seebeck_over_t",
+        "seebeck_anisotropy_difference",
+        "anisotropy_ratio",
+        "alpha_over_sigma_ratio",
+        "other"
+      ]
+    },
+    "effect_mechanism": {
+      "description": "Physical origin or regime of the anisotropic/transverse TE response.",
+      "type": "string",
+      "enum": [
+        "longitudinal_anisotropy",
+        "adcp_multiband_pxn",
+        "goniopolarity_single_band",
+        "off_diagonal_rotated_tensor",
+        "ordinary_nernst",
+        "anomalous_nernst",
+        "magneto_seebeck",
+        "umkehr_effect",
+        "strain_induced_anisotropy",
+        "tilted_multilayer_composite",
+        "other",
+        "unknown",
+        null,
+        ""
+      ]
+    },
+    "tensor_component": {
+      "description": "Exact tensor component, axis label, or anisotropy expression (e.g., S_aa, S_zz, S_xy, S_zy, S_sym, rho_zz/rho_yy).",
+      "type": "string"
+    },
+    "axis_or_orientation": {
+      "description": "Orientation of thermal gradient, current, voltage, and magnetic field (e.g., grad_T || trigonal, B || binary).",
+      "type": "string"
+    },
+    "tilt_angle_deg": {
+      "description": "Cut/rotation angle theta or beta (deg) from principal axes, or B-field azimuth phi (deg).",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Signed numerical value in canonical unit (preserve minus sign for n-type/negative values).",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "value_uncertainty": {
+      "description": "Reported plus-minus uncertainty in the same unit as value.",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "description": "Canonical unit of value (e.g., uV/K, uV/K^2, mV, A/(m*K), S/m, uOhm*cm, W/(m*K), mW/(m*K^2), dimensionless).",
+      "type": "string"
+    },
+    "temperature_k": {
+      "description": "Measurement or calculation temperature in Kelvin (map room temperature to 300.0).",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "magnetic_field_t": {
+      "description": "Applied magnetic field B in Tesla (signed if polarity matters; 0.0 for zero-field).",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "is_symmetrized_in_b": {
+      "description": "True if field-symmetrized or antisymmetrized in B; False if raw single-polarity sweep.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "strain_percent": {
+      "description": "Applied or modeled lattice strain epsilon in percent (negative = compressive, positive = tensile).",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "method_type": {
+      "description": "Provenance of the numerical value (experimental vs model vs compilation).",
+      "type": "string",
+      "enum": [
+        "experimental",
+        "dft_boltzmann",
+        "semiclassical_model",
+        "fem_simulation",
+        "circuit_model",
+        "literature_compilation",
+        "other"
+      ]
+    },
+    "measurement_technique": {
+      "description": "Experimental setup or computational code (e.g., lock-in thermography, steady-state TC, Quantum ESPRESSO + BoltzTraP).",
+      "type": "string"
+    },
+    "notes": {
+      "description": "Disambiguation notes (lead subtraction, RRR, T_N, remanent vs saturation B, PDF glyph normalization).",
+      "type": "string"
+    },
+    "sha256": {
+      "description": "SHA256 of the source PDF",
+      "type": "string"
+    },
+    "page": {
+      "description": "1-indexed page number of the cited passage",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "verbatim_quote": {
+      "description": "Literal quote supporting the value",
+      "type": "string"
+    },
+    "quote_preceding_10w": {
+      "description": "Ten words preceding the quote",
+      "type": "string"
+    },
+    "quote_following_10w": {
+      "description": "Ten words following the quote",
+      "type": "string"
+    },
+    "notation_style": {
+      "description": "inline_prose | table_cell | figure_caption | abstract",
+      "type": "string"
+    },
+    "source_modality": {
+      "description": "Whether the extractor used page text, rendered image, or both",
+      "type": "string",
+      "enum": [
+        "text",
+        "image",
+        "both",
+        null,
+        ""
+      ]
+    },
+    "dwc_basisOfRecord": {
+      "description": "DwC basisOfRecord — MachineObservation for AI rows, HumanObservation for curator rows",
+      "type": "string",
+      "enum": [
+        "HumanObservation",
+        "MachineObservation",
+        "PreservedSpecimen",
+        "LivingSpecimen",
+        "FossilSpecimen",
+        "MaterialSample"
+      ]
+    },
+    "dwc_identificationVerificationStatus": {
+      "description": "DwC term distinguishing AI-predicted vs human-validated rows",
+      "type": "string",
+      "enum": [
+        "PredictedByMachine",
+        "ValidatedByHuman",
+        "Unverified"
+      ]
+    },
+    "dwc_recordedBy": {
+      "description": "Curator name or tool version (e.g. TraitTrawler v6.1)",
+      "type": "string"
+    },
+    "dwc_dataGeneralizations": {
+      "description": "Free-text note if species was fuzzy-matched or values generalized",
+      "type": "string"
+    },
+    "pav_authoredBy": {
+      "description": "ORCID or name of the original paper author(s)",
+      "type": "string"
+    },
+    "pav_curatedBy": {
+      "description": "ORCID or name of the human curator (null for AI rows)",
+      "type": "string"
+    },
+    "pav_createdBy": {
+      "description": "Tool/agent that created the digital record",
+      "type": "string"
+    },
+    "prov_wasDerivedFrom": {
+      "description": "DOI or SHA256 of the source PDF",
+      "type": "string"
+    },
+    "prov_wasGeneratedBy": {
+      "description": "Activity URI (ledger_id)",
+      "type": "string"
+    },
+    "dcterms_source": {
+      "description": "Citation string for the source paper",
+      "type": "string"
+    },
+    "dcterms_created": {
+      "description": "ISO-8601 timestamp when row was created",
+      "type": "string"
+    },
+    "doi": {
+      "description": "",
+      "type": "string"
+    },
+    "first_author": {
+      "description": "",
+      "type": "string"
+    },
+    "year": {
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "is_compilation": {
+      "description": "True if row came from a compilation/review table",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "original_citation": {
+      "description": "For compilation rows: the primary source the table cites",
+      "type": "string"
+    },
+    "canonical_species": {
+      "description": "GBIF-resolved canonical species name",
+      "type": "string"
+    },
+    "species_gbif_key": {
+      "description": "GBIF taxon usageKey",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "taxonomy_status": {
+      "description": "",
+      "type": "string",
+      "enum": [
+        "resolved",
+        "unresolved",
+        "synonym_mapped",
+        "fuzzy_matched",
+        null,
+        ""
+      ]
+    },
+    "uncertainty": {
+      "description": "Structured uncertainty (value_clarity, notation_ambiguity, pdf_quality, ...)",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "claim_id": {
+      "description": "",
+      "type": "string"
+    },
+    "ledger_id": {
+      "description": "",
+      "type": "string"
+    },
+    "source_type": {
+      "description": "Where the record came from",
+      "type": "string",
+      "enum": [
+        "full_text",
+        "table",
+        "compilation",
+        "abstract_only",
+        "human_curated_bootstrap"
+      ]
+    },
+    "id": {
+      "type": "integer",
+      "description": "Sequential record integer ID (1..685)"
+    },
+    "pid": {
+      "type": "string",
+      "description": "Globally unique persistent URN identifier (urn:uuid:<claim_id>)"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Parsed IUPAC element symbols"
+    },
+    "unit_ucum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "UCUM canonical unit code"
+    },
+    "si_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Value converted to base SI unit where applicable"
+    }
+  }
+}

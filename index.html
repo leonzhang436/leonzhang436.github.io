@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TE Station — FAIR Anisotropic &amp; Transverse Thermoelectric Materials Database</title>
+  <meta name="description" content="TE Station: Open, 100% verbatim-quote grounded, FAIR-compliant database of 685 anisotropic and transverse thermoelectric transport records across 169 material systems." />
+  <meta name="keywords" content="anisotropic thermoelectrics, transverse thermoelectric, goniopolarity, anomalous Nernst effect, Seebeck tensor, magneto-Seebeck, FAIR database, TE Station" />
+
+  <!-- FAIR Signposting (RFC 9264) Machine-Actionable Links -->
+  <link rel="describedby" href="datapackage.json" type="application/json" />
+  <link rel="describedby" href="schema/anisotropic_te.schema.json" type="application/schema+json" />
+  <link rel="alternate" href="metadata/dataset-jsonld.json" type="application/ld+json" />
+  <link rel="item" href="data/anisotropic_te_full.csv" type="text/csv" />
+  <link rel="item" href="data/anisotropic_te_records.json" type="application/json" />
+  <link rel="license" href="https://opensource.org/licenses/MIT" />
+
+  <!-- Schema.org + W3C PROV-O Dataset Metadata for Google Dataset Search (F2/F4/I1) -->
+  <script type="application/ld+json">
+  {
+    "@context": {
+      "@vocab": "https://schema.org/",
+      "prov": "http://www.w3.org/ns/prov#"
+    },
+    "@type": "Dataset",
+    "@id": "https://leonzhang436.github.io/#dataset",
+    "name": "TE Station: Anisotropic & Transverse Thermoelectric Materials Database",
+    "description": "FAIR-compliant open scientific database of 685 verified anisotropic and transverse thermoelectric transport measurements and first-principles predictions across 169 material systems from 46 peer-reviewed papers. Every row is grounded in a SHA-256 hashed PDF, page number, and deterministic verbatim quote.",
+    "url": "https://leonzhang436.github.io/",
+    "version": "1.0.0",
+    "dateModified": "2026-12-02",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "creator": {
+      "@type": "Person",
+      "name": "Leon Zhang",
+      "url": "https://github.com/leonzhang436"
+    },
+    "prov:wasGeneratedBy": "TraitTrawler v6.2 Verbatim-Grounded Extraction + 5 Domain Physics Validation Hooks",
+    "keywords": [
+      "thermoelectrics", "anisotropic Seebeck", "goniopolarity",
+      "transverse thermoelectrics", "anomalous Nernst effect", "magneto-Seebeck"
+    ],
+    "distribution": [
+      { "@type": "DataDownload", "name": "Full FAIR CSV (50 cols)", "encodingFormat": "text/csv", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_full.csv" },
+      { "@type": "DataDownload", "name": "Clean Curated CSV (27 cols)", "encodingFormat": "text/csv", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_clean.csv" },
+      { "@type": "DataDownload", "name": "Structured JSON API", "encodingFormat": "application/json", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_records.json" },
+      { "@type": "DataDownload", "name": "Frictionless Data Package", "encodingFormat": "application/json", "contentUrl": "https://leonzhang436.github.io/datapackage.json" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Command Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-logo" title="Anisotropic Thermoelectric Tensor S_ij">S<sub>ij</sub></div>
+        <div>
+          <h1 class="brand-title">
+            TE Station
+            <span class="fair-pill">FAIR · MIT · v1.0</span>
+          </h1>
+          <p class="brand-subtitle" id="brand-subtitle">
+            各向异性与横向热电材料开放数据库 · 100% 原文引文核验 · 遵循 FAIR 科学数据原则
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-sm" href="datapackage.json" target="_blank" rel="noopener" title="Frictionless Data Package JSON">📦 datapackage.json</a>
+        <a class="btn btn-sm" href="data/anisotropic_te_full.csv" download>⬇️ Full FAIR CSV</a>
+        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite BibTeX</button>
+        <button class="btn btn-sm" id="btn-lang">EN</button>
+        <button class="btn btn-sm" id="btn-theme">☀️ Light</button>
+        <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <nav class="nav-tabs-bar" aria-label="Main Views">
+      <button class="nav-tab active" data-tab="explorer">
+        <span>🔎</span> <span id="lbl-tab-explorer">数据探索台</span> <span class="tab-count" id="tab-cnt-explorer">685</span>
+      </button>
+      <button class="nav-tab" data-tab="materials">
+        <span>🧊</span> <span id="lbl-tab-materials">材料体系档案</span> <span class="tab-count" id="tab-cnt-materials">169</span>
+      </button>
+      <button class="nav-tab" data-tab="analytics">
+        <span>📈</span> <span id="lbl-tab-analytics">交互图表分析</span>
+      </button>
+      <button class="nav-tab" data-tab="lab">
+        <span>📐</span> <span id="lbl-tab-lab">倾角横热电计算器</span>
+      </button>
+      <button class="nav-tab" data-tab="fair">
+        <span>🏛️</span> <span id="lbl-tab-fair">文献库与 FAIR 中心</span> <span class="tab-count" id="tab-cnt-papers">46</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- Live Corpus KPI Strip -->
+    <section class="kpi-strip" aria-label="Database Metrics">
+      <div class="kpi-card">
+        <span class="kpi-label" id="kpi-lbl-records">当前筛选记录 / 总计</span>
+        <div class="kpi-value" id="kpi-val-records">685</div>
+        <span class="kpi-sub">100% Verbatim PDF Grounded</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" id="kpi-lbl-materials">涉及材料体系</span>
+        <div class="kpi-value" id="kpi-val-materials">169</div>
+        <span class="kpi-sub">Crystals, 2D, Topological, Multilayers</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" id="kpi-lbl-papers">溯源文献 (100% 核验)</span>
+        <div class="kpi-value" id="kpi-val-papers">46</div>
+        <span class="kpi-sub">SHA-256 Checksummed PDFs</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" id="kpi-lbl-goniopolar">Goniopolar (p×n) 候选</span>
+        <div class="kpi-value" id="kpi-val-goniopolar" style="color:var(--accent-violet)">10</div>
+        <span class="kpi-sub">Opposite-Polarity Principal Axes</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label" id="kpi-lbl-methods">实验测量 / 理论计算</span>
+        <div class="kpi-value" id="kpi-val-methods">—</div>
+        <span class="kpi-sub">5/5 Domain Physics Hooks Passed</span>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 1: DATA EXPLORER & PERIODIC TABLE FILTER
+         ================================================================== -->
+    <section class="tab-panel active" id="panel-explorer">
+      <!-- Interactive Periodic Table -->
+      <div class="ptable-panel">
+        <div class="ptable-header" id="ptable-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <strong style="font-size:13px" id="ptable-title">元素周期表组合筛选器（高亮为数据库已收录的 51 种化学元素）</strong>
+            <span class="badge" id="selected-el-summary">未选元素</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" id="btn-el-mode" title="Toggle AND (contains all) vs OR (contains any)">Match: AND</button>
+            <button class="btn btn-sm" id="btn-clear-els">Clear</button>
+          </div>
+        </div>
+        <div class="ptable-body" id="ptable-body">
+          <div class="ptable-grid" id="ptable-grid"></div>
+        </div>
+      </div>
+
+      <div class="explorer-layout">
+        <!-- Multi-Facet Sidebar -->
+        <aside class="filter-sidebar">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:13.5px">多维检索与量纲过滤</strong>
+            <button class="btn btn-sm" id="btn-reset-filters">重置 Reset</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-search">关键词检索 (化学式 / 张量 / 作者 / DOI / 引文)</label>
+            <input class="input" id="f-search" type="search" placeholder="如 YbMnBi2, S_xy, P4/nmm, Behnia..." />
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-track">研究赛道 (Research Track)</label>
+            <select class="select" id="f-track"></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-prop">物理输运量 (Property)</label>
+            <select class="select" id="f-prop"></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-class">材料类别 (Material Class)</label>
+            <select class="select" id="f-class"></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-crystal">晶系 (Crystal System)</label>
+            <select class="select" id="f-crystal"></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-form">样品形态 (Sample Form)</label>
+            <select class="select" id="f-form"></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="f-method">研究方法 (Method Type)</label>
+            <select class="select" id="f-method"></select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">温度范围 T (K)</span>
+            <div class="range-row">
+              <input class="input" id="f-tmin" type="number" placeholder="Min K" />
+              <input class="input" id="f-tmax" type="number" placeholder="Max K" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">外加磁场幅值 |B| (T)</span>
+            <div class="range-row">
+              <input class="input" id="f-bmin" type="number" step="0.1" placeholder="Min T" />
+              <input class="input" id="f-bmax" type="number" step="0.1" placeholder="Max T" />
+            </div>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;padding-top:4px">
+            <input type="checkbox" id="f-primary" />
+            <span>仅显示一手原始记录 (排除综述转引)</span>
+          </label>
+        </aside>
+
+        <!-- Results Table Card -->
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <label for="f-colormode" style="font-size:12px;color:var(--text-secondary);font-weight:600">Value 着色模式:</label>
+              <select class="select" id="f-colormode" style="width:auto;padding:5px 10px;font-size:12px">
+                <option value="smart">物理智能着色（极性 p/n + 同物理量分位数）</option>
+                <option value="prop">同物理量-同单位内部分位数色阶</option>
+                <option value="excel">Excel 原始全表三色刻度（跨单位混合对比）</option>
+              </select>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span style="font-size:12px;color:var(--text-muted)">导出当前筛选:</span>
+              <button class="btn btn-sm" data-export="csv">CSV</button>
+              <button class="btn btn-sm" data-export="json">JSON</button>
+              <button class="btn btn-sm" data-export="jsonld">JSON-LD</button>
+              <button class="btn btn-sm" data-export="bib">BibTeX</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Value Color Explanation Bar -->
+          <div class="color-legend-bar" id="color-legend-bar"></div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-sort="id">ID ⇅</th>
+                  <th data-sort="material_formula">Material ⇅</th>
+                  <th data-sort="research_track">Track ⇅</th>
+                  <th data-sort="property_name">Property / Mechanism ⇅</th>
+                  <th data-sort="tensor_component">Tensor / Axis ⇅</th>
+                  <th data-sort="value">Value ⇅</th>
+                  <th data-sort="unit">Unit ⇅</th>
+                  <th data-sort="temperature_k">Conditions ⇅</th>
+                  <th data-sort="method_type">Method ⇅</th>
+                  <th data-sort="year">Source (Click Row) ⇅</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <div style="font-size:12.5px;color:var(--text-secondary)" id="page-info"></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm" id="btn-prev-page">← Prev</button>
+              <button class="btn btn-sm" id="btn-next-page">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 2: MATERIAL DOSSIERS (169 SYSTEMS)
+         ================================================================== -->
+    <section class="tab-panel" id="panel-materials">
+      <div class="materials-toolbar">
+        <div class="pill-group">
+          <button class="filter-pill active" data-mat-pill="all">全部体系 All (169)</button>
+          <button class="filter-pill" data-mat-pill="goniopolar">⚡ Goniopolar (p×n) 候选</button>
+          <button class="filter-pill" data-mat-pill="single_crystal">💎 单晶 Single Crystal</button>
+          <button class="filter-pill" data-mat-pill="magnetic">🧲 磁性 / 拓扑磁体</button>
+          <button class="filter-pill" data-mat-pill="2d_layered">🥞 二维 / 层状体系</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="mono" style="font-size:12px;color:var(--text-secondary)" id="mat-shown-count">169 / 169</span>
+          <input class="input" id="mat-search-input" type="search" placeholder="搜索材料或空间群..." style="width:240px" />
+        </div>
+      </div>
+
+      <div class="materials-grid" id="materials-grid"></div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 3: VISUAL ANALYTICS & ASHBY SCATTER PLOT
+         ================================================================== -->
+    <section class="tab-panel" id="panel-analytics">
+      <div class="analytics-grid">
+        <div class="panel-card" style="display:flex;flex-direction:column;gap:12px">
+          <h3 class="panel-title">量纲一致科学散点图设置</h3>
+          <div class="filter-group">
+            <label class="filter-label" for="plot-y-prop">纵轴物理量 Y (自动统一至主量纲)</label>
+            <select class="select" id="plot-y-prop">
+              <option value="seebeck_coefficient">Seebeck Coefficient S_ii (μV/K)</option>
+              <option value="transverse_seebeck_coefficient">Transverse Seebeck S_xy (μV/K)</option>
+              <option value="anomalous_nernst_thermopower">Anomalous Nernst S_xy^A (μV/K)</option>
+              <option value="zt">Figure of Merit ZT (dimensionless)</option>
+              <option value="transverse_zt">Transverse z_T T (dimensionless)</option>
+              <option value="thermal_conductivity">Thermal Conductivity κ (W/m·K)</option>
+              <option value="electrical_resistivity">Electrical Resistivity ρ (μΩ·cm)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="plot-x">横轴变量 X</label>
+            <select class="select" id="plot-x">
+              <option value="temperature_k">Temperature T (K)</option>
+              <option value="magnetic_field_t">Magnetic Field B (T)</option>
+              <option value="tilt_angle_deg">Tilt / Cut Angle θ (deg)</option>
+              <option value="year">Publication Year</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" id="plot-abs-y" />
+            <span>取绝对值幅值 |Y|</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" id="plot-log-y" />
+            <span>对数坐标轴 log₁₀(Y) (仅正值点)</span>
+          </label>
+          <div style="font-size:12px;color:var(--text-secondary);background:var(--bg-elevated);padding:10px;border-radius:6px">
+            💡 <strong>交互提示：</strong> 鼠标悬停数据点可预览张量分量与条件，点击任意数据点即可打开原文 PDF 逐字引文核验抽屉。
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="svg-chart-wrap" id="scatter-svg-wrap"></div>
+        </div>
+      </div>
+
+      <div class="dist-grid" id="dist-charts"></div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 4: ROTATED-CRYSTAL TRANSVERSE TE LAB
+         ================================================================== -->
+    <section class="tab-panel" id="panel-lab">
+      <div class="analytics-grid">
+        <div class="panel-card" style="display:flex;flex-direction:column;gap:11px">
+          <h3 class="panel-title">晶体倾角横热电张量模拟</h3>
+          <div class="filter-group">
+            <label class="filter-label" for="lab-preset">从数据库载入各向异性单晶预设 (18 种)</label>
+            <select class="select" id="lab-preset"></select>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-secondary)" id="lab-preset-note"></div>
+
+          <div class="range-row">
+            <div class="filter-group">
+              <label class="filter-label" for="lab-s1">S_∥ (Axis 1, μV/K)</label>
+              <input class="input" id="lab-s1" type="number" step="0.5" value="80" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="lab-s2">S_⊥ (Axis 2, μV/K)</label>
+              <input class="input" id="lab-s2" type="number" step="0.5" value="-40" />
+            </div>
+          </div>
+
+          <div class="range-row">
+            <div class="filter-group">
+              <label class="filter-label" for="lab-k1">κ_∥ (W/m·K)</label>
+              <input class="input" id="lab-k1" type="number" step="0.1" value="2.5" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="lab-k2">κ_⊥ (W/m·K)</label>
+              <input class="input" id="lab-k2" type="number" step="0.1" value="1.2" />
+            </div>
+          </div>
+
+          <div class="range-row">
+            <div class="filter-group">
+              <label class="filter-label" for="lab-r1">ρ_∥ (μΩ·cm)</label>
+              <input class="input" id="lab-r1" type="number" step="1" value="120" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="lab-r2">ρ_⊥ (μΩ·cm)</label>
+              <input class="input" id="lab-r2" type="number" step="1" value="350" />
+            </div>
+          </div>
+
+          <div class="range-row">
+            <div class="filter-group">
+              <label class="filter-label" for="lab-temp">工作温度 T (K)</label>
+              <input class="input" id="lab-temp" type="number" step="10" value="300" />
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="lab-theta">切割倾角 θ: <strong id="lab-theta-val">45°</strong></label>
+              <input id="lab-theta" type="range" min="0" max="90" step="1" value="45" style="margin-top:8px" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px">
+            <div class="kv-item">
+              <div class="kv-k">Off-Diagonal S_yx(θ)</div>
+              <div class="kv-v mono" style="color:#38bdf8;font-size:17px" id="lab-out-syx">—</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-k">Transverse Figure of Merit z_yx T(θ)</div>
+              <div class="kv-v mono" style="color:#c084fc;font-size:17px" id="lab-out-ztt">—</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-k">Optimal Cut Angle θ_opt (Max z_yx T)</div>
+              <div class="kv-v mono" style="color:var(--accent-emerald);font-size:15px" id="lab-out-opt">—</div>
+            </div>
+          </div>
+
+          <div class="svg-chart-wrap" id="lab-svg-wrap" style="min-height:340px"></div>
+
+          <div style="margin-top:12px;font-size:12.5px;color:var(--text-secondary);line-height:1.6">
+            <strong>Rotated-Tensor Equations (Zero-Field Transverse TE):</strong>
+            <code>S_yx(θ) = (S_∥ − S_⊥) sinθ cosθ</code> ·
+            <code>κ_xx(θ) = κ_∥ cos²θ + κ_⊥ sin²θ</code> ·
+            <code>ρ_yy(θ) = ρ_∥ sin²θ + ρ_⊥ cos²θ</code> ·
+            <code>z_yx T(θ) = S_yx²(θ) T / [κ_xx(θ) ρ_yy(θ)]</code>.
+            When κ and ρ are anisotropic, optimal <code>θ_opt</code> shifts away from 45°!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TAB 5: LITERATURE CORPUS & FAIR DATA HUB
+         ================================================================== -->
+    <section class="tab-panel" id="panel-fair">
+      <!-- FAIR 4-Pillar Compliance Architecture -->
+      <div class="fair-grid">
+        <div class="fair-pillar">
+          <h3 style="margin:0 0 10px;font-size:15px"><span class="fair-letter">F</span>Findable · 可查找</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:12.5px;line-height:1.7">
+            <li><strong>F1 Persistent IDs:</strong> 每条记录具备唯一 UUID <code>urn:uuid:&lt;claim_id&gt;</code> 与可直达 URL 锚点 (<code>#record=...</code>, <code>#material=...</code>)。</li>
+            <li><strong>F2/F3 Rich Metadata:</strong> 内嵌 Google Dataset Search 兼容的 <code>Schema.org/Dataset</code> JSON-LD 与 PDF <code>SHA-256</code> 指纹。</li>
+            <li><strong>F4 Indexed Search:</strong> 支持 51 元素周期表逻辑组合、空间群、张量分量与全文逐字引文检索。</li>
+          </ul>
+        </div>
+
+        <div class="fair-pillar">
+          <h3 style="margin:0 0 10px;font-size:15px"><span class="fair-letter">A</span>Accessible · 可获取</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:12.5px;line-height:1.7">
+            <li><strong>A1 Open HTTPS Endpoints:</strong> 零鉴权静态托管于 GitHub Pages，支持浏览器、<code>curl</code>、<code>pandas</code> 直接拉取：</li>
+          </ul>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            <a class="btn btn-sm" href="data/anisotropic_te_full.csv" download>anisotropic_te_full.csv</a>
+            <a class="btn btn-sm" href="data/anisotropic_te_clean.csv" download>anisotropic_te_clean.csv</a>
+            <a class="btn btn-sm" href="data/anisotropic_te_records.json" target="_blank">records.json</a>
+            <a class="btn btn-sm" href="data/materials_index.json" target="_blank">materials_index.json</a>
+            <a class="btn btn-sm" href="data/papers_bibliography.bib" download>papers.bib</a>
+          </div>
+        </div>
+
+        <div class="fair-pillar">
+          <h3 style="margin:0 0 10px;font-size:15px"><span class="fair-letter">I</span>Interoperable · 可互操作</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:12.5px;line-height:1.7">
+            <li><strong>I1/I2 Formal Vocabularies:</strong> 遵循 <strong>Frictionless Data Package</strong>、<strong>JSON Schema 2020-12</strong>、<strong>W3C PROV-O</strong>、<strong>PAV</strong>、<strong>Darwin Core</strong> 与 <strong>UCUM/QUDT</strong> 国际量纲编码。</li>
+            <li><strong>I3 Cross-Links:</strong> 直连 DOI.org、Materials Project 与 RFC 9264 Signposting <code>&lt;link rel="describedby"&gt;</code>。</li>
+          </ul>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            <a class="btn btn-sm" href="datapackage.json" target="_blank">datapackage.json</a>
+            <a class="btn btn-sm" href="schema/anisotropic_te.schema.json" target="_blank">JSON Schema</a>
+            <a class="btn btn-sm" href="schema/units_ontology.json" target="_blank">UCUM/QUDT Units</a>
+            <a class="btn btn-sm" href="metadata/dataset-jsonld.json" target="_blank">JSON-LD</a>
+          </div>
+        </div>
+
+        <div class="fair-pillar">
+          <h3 style="margin:0 0 10px;font-size:15px"><span class="fair-letter">R</span>Reusable · 可复用</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:12.5px;line-height:1.7">
+            <li><strong>R1.1 Open License:</strong> 明确采用 <a href="LICENSE" target="_blank">MIT License</a> 开放许可协议。</li>
+            <li><strong>R1.2 Verbatim Provenance:</strong> 100% 绑定原文页码、前后各 10 词上下文窗口逐字引文，严格区分一手实验/DFT 与综述转引 (<code>is_compilation</code>)。</li>
+            <li><strong>R1.3 Domain Validation:</strong> 全量通过 5 项热电物理确定性校验钩子。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Programmatic Access Quickstart -->
+      <div class="panel-card" style="margin-bottom:18px">
+        <h3 class="panel-title">Programmatic FAIR Data Access (Python / R / cURL)</h3>
+        <pre class="code-block">import pandas as pd
+
+# Directly load the 50-column FAIR dataset with W3C PROV-O &amp; UCUM SI-normalized values
+df = pd.read_csv("https://leonzhang436.github.io/data/anisotropic_te_full.csv")
+goniopolar = df[df["effect_mechanism"].isin(["goniopolarity_single_band", "adcp_multiband_pxn"])]
+print(df[["material_formula", "tensor_component", "value", "unit", "temperature_k", "doi"]].head())</pre>
+      </div>
+
+      <!-- 46 Source Papers Table -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <strong>溯源文献语料库 Source Corpus (46 Peer-Reviewed Quantitative Papers)</strong>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input class="input" id="paper-search-input" type="search" placeholder="搜索论文标题 / 作者 / DOI / 材料..." style="width:280px" />
+            <a class="btn btn-sm" href="data/papers_bibliography.bib" download>⬇️ Download All BibTeX</a>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Paper Title &amp; Authors</th>
+                <th>Extracted Materials</th>
+                <th>Records</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="papers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Chart Tooltip -->
+  <div class="chart-tooltip" id="chart-tooltip"></div>
+
+  <!-- Slide-Over Verbatim Provenance & Material Dossier Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="provenance-drawer" id="provenance-drawer" aria-label="Record Provenance Inspector">
+    <div class="drawer-header">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">FAIR Provenance &amp; Grounding Inspector</div>
+        <h2 style="margin:3px 0 0;font-size:17px" id="drawer-title">—</h2>
+      </div>
+      <button class="btn btn-sm" id="btn-close-drawer">✕ Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/te_station_bundle.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

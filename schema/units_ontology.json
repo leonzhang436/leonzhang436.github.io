@@ -1,0 +1,186 @@
+{
+  "uV/K": {
+    "symbol_display": "μV·K⁻¹",
+    "ucum": "uV.K-1",
+    "qudt": "http://qudt.org/vocab/unit/MicroV-PER-K",
+    "dimension": "thermopower",
+    "si_factor": 1e-06,
+    "si_unit": "V/K"
+  },
+  "mV/K": {
+    "symbol_display": "mV·K⁻¹",
+    "ucum": "mV.K-1",
+    "qudt": "http://qudt.org/vocab/unit/MilliV-PER-K",
+    "dimension": "thermopower",
+    "si_factor": 0.001,
+    "si_unit": "V/K"
+  },
+  "nV/K": {
+    "symbol_display": "nV·K⁻¹",
+    "ucum": "nV.K-1",
+    "qudt": "http://qudt.org/vocab/unit/NanoV-PER-K",
+    "dimension": "thermopower",
+    "si_factor": 1e-09,
+    "si_unit": "V/K"
+  },
+  "uV/(K*T)": {
+    "symbol_display": "μV·K⁻¹·T⁻¹",
+    "ucum": "uV.K-1.T-1",
+    "qudt": null,
+    "dimension": "nernst_coefficient",
+    "si_factor": 1e-06,
+    "si_unit": "V/(K*T)"
+  },
+  "uV/K^2": {
+    "symbol_display": "μV·K⁻²",
+    "ucum": "uV.K-2",
+    "qudt": null,
+    "dimension": "temperature_normalized_thermopower",
+    "si_factor": 1e-06,
+    "si_unit": "V/K^2"
+  },
+  "nV/K^2": {
+    "symbol_display": "nV·K⁻²",
+    "ucum": "nV.K-2",
+    "qudt": null,
+    "dimension": "temperature_normalized_thermopower",
+    "si_factor": 1e-09,
+    "si_unit": "V/K^2"
+  },
+  "W/(m*K)": {
+    "symbol_display": "W·m⁻¹·K⁻¹",
+    "ucum": "W.m-1.K-1",
+    "qudt": "http://qudt.org/vocab/unit/W-PER-M-K",
+    "dimension": "thermal_conductivity",
+    "si_factor": 1.0,
+    "si_unit": "W/(m*K)"
+  },
+  "uOhm*cm": {
+    "symbol_display": "μΩ·cm",
+    "ucum": "uOhm.cm",
+    "qudt": "http://qudt.org/vocab/unit/MicroOHM-CentiM",
+    "dimension": "electrical_resistivity",
+    "si_factor": 1e-08,
+    "si_unit": "Ohm*m"
+  },
+  "mOhm*cm": {
+    "symbol_display": "mΩ·cm",
+    "ucum": "mOhm.cm",
+    "qudt": "http://qudt.org/vocab/unit/MilliOHM-CentiM",
+    "dimension": "electrical_resistivity",
+    "si_factor": 1e-05,
+    "si_unit": "Ohm*m"
+  },
+  "Ohm*cm": {
+    "symbol_display": "Ω·cm",
+    "ucum": "Ohm.cm",
+    "qudt": "http://qudt.org/vocab/unit/OHM-CentiM",
+    "dimension": "electrical_resistivity",
+    "si_factor": 0.01,
+    "si_unit": "Ohm*m"
+  },
+  "S/cm": {
+    "symbol_display": "S·cm⁻¹",
+    "ucum": "S.cm-1",
+    "qudt": "http://qudt.org/vocab/unit/S-PER-CentiM",
+    "dimension": "electrical_conductivity",
+    "si_factor": 100.0,
+    "si_unit": "S/m"
+  },
+  "S/m": {
+    "symbol_display": "S·m⁻¹",
+    "ucum": "S.m-1",
+    "qudt": "http://qudt.org/vocab/unit/S-PER-M",
+    "dimension": "electrical_conductivity",
+    "si_factor": 1.0,
+    "si_unit": "S/m"
+  },
+  "A/(m*K)": {
+    "symbol_display": "A·m⁻¹·K⁻¹",
+    "ucum": "A.m-1.K-1",
+    "qudt": null,
+    "dimension": "thermoelectric_conductivity",
+    "si_factor": 1.0,
+    "si_unit": "A/(m*K)"
+  },
+  "uW/(m*K^2)": {
+    "symbol_display": "μW·m⁻¹·K⁻²",
+    "ucum": "uW.m-1.K-2",
+    "qudt": null,
+    "dimension": "power_factor",
+    "si_factor": 1e-06,
+    "si_unit": "W/(m*K^2)"
+  },
+  "mW/(m*K^2)": {
+    "symbol_display": "mW·m⁻¹·K⁻²",
+    "ucum": "mW.m-1.K-2",
+    "qudt": null,
+    "dimension": "power_factor",
+    "si_factor": 0.001,
+    "si_unit": "W/(m*K^2)"
+  },
+  "W/(m*K^2)": {
+    "symbol_display": "W·m⁻¹·K⁻²",
+    "ucum": "W.m-1.K-2",
+    "qudt": null,
+    "dimension": "power_factor",
+    "si_factor": 1.0,
+    "si_unit": "W/(m*K^2)"
+  },
+  "uW/(cm*K^2)": {
+    "symbol_display": "μW·cm⁻¹·K⁻²",
+    "ucum": "uW.cm-1.K-2",
+    "qudt": null,
+    "dimension": "power_factor",
+    "si_factor": 0.0001,
+    "si_unit": "W/(m*K^2)"
+  },
+  "dimensionless": {
+    "symbol_display": "— (dimensionless)",
+    "ucum": "1",
+    "qudt": "http://qudt.org/vocab/unit/UNITLESS",
+    "dimension": "dimensionless",
+    "si_factor": 1.0,
+    "si_unit": "1"
+  },
+  "%": {
+    "symbol_display": "%",
+    "ucum": "%",
+    "qudt": "http://qudt.org/vocab/unit/PERCENT",
+    "dimension": "ratio_percent",
+    "si_factor": 0.01,
+    "si_unit": "1"
+  },
+  "mV": {
+    "symbol_display": "mV",
+    "ucum": "mV",
+    "qudt": "http://qudt.org/vocab/unit/MilliV",
+    "dimension": "voltage_or_peltier",
+    "si_factor": 0.001,
+    "si_unit": "V"
+  },
+  "K": {
+    "symbol_display": "K",
+    "ucum": "K",
+    "qudt": "http://qudt.org/vocab/unit/K",
+    "dimension": "temperature",
+    "si_factor": 1.0,
+    "si_unit": "K"
+  },
+  "meV": {
+    "symbol_display": "meV",
+    "ucum": "meV",
+    "qudt": "http://qudt.org/vocab/unit/MilliEV",
+    "dimension": "energy",
+    "si_factor": 1.602176634e-22,
+    "si_unit": "J"
+  },
+  "eV": {
+    "symbol_display": "eV",
+    "ucum": "eV",
+    "qudt": "http://qudt.org/vocab/unit/EV",
+    "dimension": "energy",
+    "si_factor": 1.602176634e-19,
+    "si_unit": "J"
+  }
+}

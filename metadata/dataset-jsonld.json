@@ -1,0 +1,123 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dwc": "http://rs.tdwg.org/dwc/terms/",
+    "pav": "http://purl.org/pav/"
+  },
+  "@type": "Dataset",
+  "@id": "https://leonzhang436.github.io/#dataset",
+  "name": "TE Station: Anisotropic & Transverse Thermoelectric Materials Database",
+  "alternateName": "Anisotropic TE Station Open Database",
+  "description": "FAIR-compliant open scientific database of 685 verified anisotropic and transverse thermoelectric property measurements and first-principles predictions across 169 inorganic, topological, magnetic, layered, and carbon-allotrope material systems. Every record is anchored to a SHA-256 hashed PDF, page number, and deterministic verbatim quote.",
+  "url": "https://leonzhang436.github.io",
+  "version": "1.0.0",
+  "dateCreated": "2026-11-30",
+  "dateModified": "2026-12-02",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "creator": {
+    "@type": "Person",
+    "name": "Leon Zhang",
+    "url": "https://github.com/leonzhang436"
+  },
+  "prov:wasGeneratedBy": "TraitTrawler v6.2 Automated Grounded Literature Extraction + 5 Domain Physics Validation Hooks",
+  "keywords": [
+    "thermoelectrics",
+    "anisotropic transport",
+    "Seebeck anisotropy",
+    "goniopolarity",
+    "transverse thermoelectrics",
+    "anomalous Nernst effect",
+    "magneto-Seebeck effect",
+    "FAIR data",
+    "literature mining"
+  ],
+  "measurementTechnique": [
+    "Longitudinal axial Seebeck/resistivity/thermal conductivity measurement",
+    "Off-diagonal / rotated-crystal transverse Seebeck & Peltier characterization",
+    "Anomalous Nernst & magneto-Seebeck transport",
+    "First-principles DFT + Boltzmann transport (BoltzTraP / ShengBTE)"
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "seebeck_coefficient",
+      "unitText": "uV/K"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "transverse_seebeck_coefficient",
+      "unitText": "uV/K"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "anomalous_nernst_thermopower",
+      "unitText": "uV/K"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "thermal_conductivity",
+      "unitText": "W/(m*K)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "electrical_resistivity",
+      "unitText": "uOhm*cm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "power_factor",
+      "unitText": "mW/(m*K^2)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "zt",
+      "unitText": "dimensionless"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "transverse_zt",
+      "unitText": "dimensionless"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Full FAIR CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_full.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Clean Curated CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_clean.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "JSON Records Endpoint",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_records.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Materials Index JSON",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://leonzhang436.github.io/data/materials_index.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Frictionless Data Package",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://leonzhang436.github.io/datapackage.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "BibTeX Corpus Citations",
+      "encodingFormat": "application/x-bibtex",
+      "contentUrl": "https://leonzhang436.github.io/data/papers_bibliography.bib"
+    }
+  ]
+}
