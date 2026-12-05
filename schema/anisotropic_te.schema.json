@@ -58,8 +58,11 @@
       ]
     },
     "space_group": {
-      "description": "Hermann-Mauguin space group symbol if reported (e.g., P4/nmm).",
-      "type": "string"
+      "description": "Normalized Hermann-Mauguin space group symbol if reported (e.g., P4/nmm, P2_1/m).",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "sample_form": {
       "description": "Physical sample form or theoretical model designation.",
@@ -259,7 +262,8 @@
       "enum": [
         "PredictedByMachine",
         "ValidatedByHuman",
-        "Unverified"
+        "Unverified",
+        "Needs Manual Verification (需人工核查)"
       ]
     },
     "dwc_recordedBy": {
@@ -299,8 +303,11 @@
       "type": "string"
     },
     "doi": {
-      "description": "",
-      "type": "string"
+      "description": "Canonical Crossref/DataCite DOI starting with 10.* (null for arXiv-only preprints).",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "first_author": {
       "description": "",
@@ -375,7 +382,7 @@
     },
     "id": {
       "type": "integer",
-      "description": "Sequential record integer ID (1..685)"
+      "description": "Sequential record integer ID (1..328)"
     },
     "pid": {
       "type": "string",
@@ -401,6 +408,35 @@
         "null"
       ],
       "description": "Value converted to base SI unit where applicable"
+    },
+    "point_group": {
+      "description": "Crystallographic point group derived deterministically from Hermann-Mauguin space_group (e.g., 4/mmm, -3m, mmm).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "arxiv_id": {
+      "description": "Bare arXiv identifier without 'arXiv:' prefix (e.g., 2408.14006v1) if applicable.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "si_unit": {
+      "description": "Base SI unit corresponding to si_value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verification_status": {
+      "description": "Manual curation status of the record (e.g., needs_manual_review, verified).",
+      "type": "string",
+      "enum": [
+        "needs_manual_review",
+        "verified"
+      ]
     }
   }
 }

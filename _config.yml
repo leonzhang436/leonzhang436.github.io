@@ -1,0 +1,97 @@
+# Hexo Configuration — TE Station
+# https://hexo.io/docs/configuration.html
+
+# Site
+title: TE Station
+subtitle: Anisotropic & Transverse Thermoelectric Transport Database
+description: 'Open-access, FAIR-compliant Anisotropic & Transverse Thermoelectric Materials Database (328 verbatim-grounded records across 71 confirmed crystalline systems from 36 peer-reviewed publications).'
+keywords:
+  - anisotropic thermoelectrics
+  - transverse thermoelectric
+  - goniopolarity
+  - anomalous Nernst effect
+  - Seebeck tensor
+  - FAIR database
+  - TE Station
+author: LeonZhang
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://leonzhang436.github.io
+permalink: posts/:year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+include:
+  - .nojekyll
+skip_render:
+  - 'data/**'
+  - 'schema/**'
+  - 'metadata/**'
+  - 'datapackage.json'
+  - 'LICENSE'
+  - 'robots.txt'
+  - 'sitemap.xml'
+  - '.nojekyll'
+
+# Writing
+new_post_name: :year-:month-:day-:title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: false
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+
+# Home page setting
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+# Category & Tag
+default_category: research-notes
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Theme
+theme: te-station
+
+# Deployment
+deploy:
+  type: ''

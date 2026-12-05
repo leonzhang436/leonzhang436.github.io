@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("te-station-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title><%= page.title ? page.title + ' | ' + config.title : config.title + ' — FAIR Anisotropic & Transverse Thermoelectric Materials Database' %></title>
+  <meta name="description" content="<%= page.description || config.description %>" />
+  <meta name="generator" content="Hexo <%= env.version %>" />
+
+  <!-- FAIR Signposting (RFC 9264) Machine-Actionable Links -->
+  <link rel="describedby" href="<%- url_for('/datapackage.json') %>" type="application/json" />
+  <link rel="describedby" href="<%- url_for('/schema/anisotropic_te.schema.json') %>" type="application/schema+json" />
+  <link rel="alternate" href="<%- url_for('/metadata/dataset-jsonld.json') %>" type="application/ld+json" />
+  <link rel="item" href="<%- url_for('/data/anisotropic_te_full.csv') %>" type="text/csv" />
+  <link rel="item" href="<%- url_for('/data/anisotropic_te_records.json') %>" type="application/json" />
+  <link rel="license" href="https://opensource.org/licenses/MIT" />
+
+  <% if (is_home()) { %>
+  <!-- Schema.org + W3C PROV-O Dataset Metadata for Google Dataset Search (F2/F4/I1) -->
+  <script type="application/ld+json">
+  {
+    "@context": {
+      "@vocab": "https://schema.org/",
+      "prov": "http://www.w3.org/ns/prov#"
+    },
+    "@type": "Dataset",
+    "@id": "https://leonzhang436.github.io/#dataset",
+    "name": "TE Station: Anisotropic & Transverse Thermoelectric Materials Database",
+    "description": "FAIR-compliant open scientific database of PDF-grounded anisotropic and transverse thermoelectric transport measurements and first-principles predictions (needs manual review). Built with Hexo.",
+    "url": "https://leonzhang436.github.io/",
+    "version": "1.0.0",
+    "dateModified": "2026-12-02",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "creator": {
+      "@type": "Person",
+      "name": "LeonZhang",
+      "url": "https://github.com/leonzhang436"
+    },
+    "prov:wasGeneratedBy": "TraitTrawler v6.2 Verbatim-Grounded Extraction + 5 Domain Physics Validation Hooks",
+    "distribution": [
+      { "@type": "DataDownload", "name": "Full FAIR CSV (50 cols)", "encodingFormat": "text/csv", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_full.csv" },
+      { "@type": "DataDownload", "name": "Clean Curated CSV (27 cols)", "encodingFormat": "text/csv", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_clean.csv" },
+      { "@type": "DataDownload", "name": "Structured JSON API", "encodingFormat": "application/json", "contentUrl": "https://leonzhang436.github.io/data/anisotropic_te_records.json" },
+      { "@type": "DataDownload", "name": "Frictionless Data Package", "encodingFormat": "application/json", "contentUrl": "https://leonzhang436.github.io/datapackage.json" }
+    ]
+  }
+  </script>
+  <% } %>
+
+  <link rel="stylesheet" href="<%- url_for('/assets/styles.css') %>" />
+</head>
+<body>
+  <!-- Sticky Top Command Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="<%- url_for('/') %>" class="brand-logo" title="TE Station Home" style="text-decoration:none"><span class="math-var">S</span><sub><i>ij</i></sub></a>
+        <div>
+          <h1 class="brand-title">
+            <a href="<%- url_for('/') %>" style="color:inherit;text-decoration:none"><%= config.title %></a>
+            <span class="fair-pill">Hexo · FAIR · MIT · v1.0</span>
+          </h1>
+          <p class="brand-subtitle" id="brand-subtitle">
+            各向异性与横向热电材料开放数据库 · 原文溯源 · 需人工核查 · Powered by Hexo
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-sm <%= is_home() ? 'btn-primary' : '' %>" href="<%- url_for('/') %>">🧪 Database</a>
+        <a class="btn btn-sm <%= is_archive() || is_post() ? 'btn-primary' : '' %>" href="<%- url_for('/archives/') %>">📝 Research Notes (<%= site.posts.length %>)</a>
+        <a class="btn btn-sm" href="<%- url_for('/datapackage.json') %>" target="_blank" rel="noopener">📦 datapackage.json</a>
+        <a class="btn btn-sm" href="<%- url_for('/data/anisotropic_te_full.csv') %>" download>⬇️ FAIR CSV</a>
+        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
+        <% if (is_home()) { %>
+        <button class="btn btn-sm" id="btn-lang">EN</button>
+        <% } %>
+        <button class="btn btn-sm" id="btn-theme" title="Switch Light / Dark Theme">🌙 Dark</button>
+        <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <% if (is_home()) { %>
+    <nav class="nav-tabs-bar" aria-label="Main Views">
+      <button class="nav-tab active" data-tab="explorer">
+        <span>🔎</span> <span id="lbl-tab-explorer">数据探索台</span> <span class="tab-count" id="tab-cnt-explorer">—</span>
+      </button>
+      <button class="nav-tab" data-tab="materials">
+        <span>🧊</span> <span id="lbl-tab-materials">材料体系档案</span> <span class="tab-count" id="tab-cnt-materials">—</span>
+      </button>
+      <button class="nav-tab" data-tab="fair">
+        <span>🏛️</span> <span id="lbl-tab-fair">文献库与 FAIR 中心</span> <span class="tab-count" id="tab-cnt-papers">—</span>
+      </button>
+    </nav>
+    <% } %>
+  </header>
+
+  <%- body %>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong><%= config.author %></strong> · <%= config.title %> (MIT License) · Built with <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+      <span><a href="<%- url_for('/datapackage.json') %>">Frictionless DataPackage</a> · <a href="<%- url_for('/metadata/dataset-jsonld.json') %>">JSON-LD</a> · <a href="<%- url_for('/archives/') %>">Research Notes</a></span>
+    </div>
+  </footer>
+
+  <div class="scroll-fab-group" id="scroll-fab-group" aria-label="Scroll Navigation">
+    <button class="scroll-fab-btn is-hidden" id="btn-scroll-top" type="button" title="Scroll to top / 返回顶部" aria-label="Scroll to top">↑</button>
+    <button class="scroll-fab-btn" id="btn-scroll-bottom" type="button" title="Scroll to bottom / 直达底部" aria-label="Scroll to bottom">↓</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <% if (is_home()) { %>
+  <script src="<%- url_for('/data/te_station_bundle.js') %>"></script>
+  <script src="<%- url_for('/assets/app.js') %>"></script>
+  <% } else { %>
+  <script>
+    (function () {
+      var themeBtn = document.getElementById("btn-theme");
+      function syncThemeBtn() {
+        if (!themeBtn) return;
+        var cur = document.documentElement.getAttribute("data-theme") || "light";
+        themeBtn.textContent = cur === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+      syncThemeBtn();
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") || "light";
+          var nxt = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", nxt);
+          try { localStorage.setItem("te-station-theme", nxt); } catch (e) {}
+          syncThemeBtn();
+        });
+      }
+      function safeCopy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+        }
+        fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        } catch (e) {}
+      }
+      var citeBtn = document.getElementById("btn-cite-dataset");
+      if (citeBtn) {
+        citeBtn.addEventListener("click", function () {
+          var bib = "@misc{TEStation2026,\n  author       = {LeonZhang},\n  title        = {TE Station: Anisotropic Thermoelectric Transport Database},\n  year         = {2026},\n  publisher    = {GitHub},\n  journal      = {GitHub repository},\n  howpublished = {\\url{https://github.com/leonzhang436/leonzhang436.github.io}},\n  url          = {https://leonzhang436.github.io}\n}";
+          safeCopy(bib);
+          var t = document.getElementById("toast");
+          if (t) { t.textContent = "已复制 BibTeX 引用！"; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2200); }
+        });
+      }
+      var fabGroup = document.getElementById("scroll-fab-group");
+      var btnTop = document.getElementById("btn-scroll-top");
+      var btnBot = document.getElementById("btn-scroll-bottom");
+      function updateScrollFabs() {
+        if (!fabGroup) return;
+        var docH = document.documentElement.scrollHeight;
+        var winH = window.innerHeight;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var scrollable = docH - winH > 260;
+        fabGroup.classList.toggle("visible", scrollable);
+        if (btnTop) btnTop.classList.toggle("is-hidden", y < 220);
+        if (btnBot) btnBot.classList.toggle("is-hidden", y + winH >= docH - 120);
+      }
+      if (btnTop) btnTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      if (btnBot) btnBot.addEventListener("click", function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); });
+      window.addEventListener("scroll", updateScrollFabs, { passive: true });
+      window.addEventListener("resize", updateScrollFabs, { passive: true });
+      updateScrollFabs();
+    })();
+  </script>
+  <% } %>
+</body>
+</html>

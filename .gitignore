@@ -1,4 +1,6 @@
-TE_Station/
+node_modules/
+db.json
+public/
 __pycache__/
 .DS_Store
-
+TE_Station/

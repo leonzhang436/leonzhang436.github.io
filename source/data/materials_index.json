@@ -1,0 +1,2779 @@
+[
+  {
+    "material_formula": "Au",
+    "elements": [
+      "Au"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 2,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/physrevb.92.020414",
+      "10.1103/physrevb.93.224433"
+    ],
+    "arxiv_ids": [
+      "1505.07718v1",
+      "1604.07569v2"
+    ],
+    "seebeck_min_uVK": 1.7,
+    "seebeck_max_uVK": 1.7,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Bi",
+    "elements": [
+      "Bi"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "R-3m",
+    "space_groups": [
+      "R-3m"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Magneto-Seebeck & TMS"
+    ],
+    "properties": [
+      "electrical_resistivity",
+      "seebeck_coefficient",
+      "thermal_conductivity",
+      "zt"
+    ],
+    "record_count": 6,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/PhysRevB.105.235116"
+    ],
+    "arxiv_ids": [],
+    "seebeck_min_uVK": -277.0,
+    "seebeck_max_uVK": 191.0,
+    "delta_seebeck_uVK": 468.0,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.37,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Bi0.2Sb1.8Te3",
+    "elements": [
+      "Bi",
+      "Sb",
+      "Te"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "trigonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Magneto-Seebeck & TMS",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 5,
+    "paper_count": 2,
+    "dois": [
+      "10.1038/s41467-024-53723-2",
+      "10.1039/d4ee04845h"
+    ],
+    "arxiv_ids": [
+      "2402.18019v4",
+      "2406.05393v2"
+    ],
+    "seebeck_min_uVK": 170.5,
+    "seebeck_max_uVK": 170.6,
+    "delta_seebeck_uVK": 0.1,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Bi2Te3",
+    "elements": [
+      "Bi",
+      "Te"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "trigonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Magneto-Seebeck & TMS",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 4,
+    "paper_count": 1,
+    "dois": [
+      "10.1038/s41467-024-53723-2"
+    ],
+    "arxiv_ids": [
+      "2406.05393v2"
+    ],
+    "seebeck_min_uVK": -110.3,
+    "seebeck_max_uVK": -109.7,
+    "delta_seebeck_uVK": 0.6,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "BiSb",
+    "elements": [
+      "Bi",
+      "Sb"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "transverse_zt"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.35848/1882-0786/adf700"
+    ],
+    "arxiv_ids": [
+      "2506.12319v3"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.3,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "C-BPN",
+    "elements": [
+      "C"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "orthorhombic",
+    "space_group": "Pmmm",
+    "space_groups": [
+      "Pmmm"
+    ],
+    "point_group": "mmm",
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "thermal_conductivity",
+      "zt"
+    ],
+    "record_count": 12,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2408.14006v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.76,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Cd3As2",
+    "elements": [
+      "Cd",
+      "As"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "power_factor"
+    ],
+    "record_count": 3,
+    "paper_count": 2,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Co2MnAl1-xSix",
+    "elements": [
+      "Co",
+      "Mn",
+      "Al",
+      "Si"
+    ],
+    "primary_class": "topological_magnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.35848/1882-0786/adf700"
+    ],
+    "arxiv_ids": [
+      "2506.12319v3"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 6.0,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Co2MnGa",
+    "elements": [
+      "Co",
+      "Mn",
+      "Ga"
+    ],
+    "primary_class": "topological_magnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal",
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Magneto-Seebeck & TMS",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "anomalous_nernst_conductivity",
+      "anomalous_nernst_thermopower",
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 8,
+    "paper_count": 4,
+    "dois": [
+      "10.1038/s41467-024-53723-2",
+      "10.1063/5.0046877",
+      "10.35848/1882-0786/adf700"
+    ],
+    "arxiv_ids": [
+      "2102.04183v2",
+      "2406.05393v2",
+      "2506.12319v3",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": -32.1,
+    "seebeck_max_uVK": -32.0,
+    "delta_seebeck_uVK": 0.1,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 6.9,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Co3Sn2S2",
+    "elements": [
+      "Co",
+      "Sn",
+      "S"
+    ],
+    "primary_class": "topological_magnet",
+    "crystal_system": "trigonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 3.0,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Co41.4Mn27.9Ga30.7",
+    "elements": [
+      "Co",
+      "Mn",
+      "Ga"
+    ],
+    "primary_class": "topological_magnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_conductivity"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1063/5.0046877"
+    ],
+    "arxiv_ids": [
+      "2102.04183v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Co53.0Mn23.8Ga23.2",
+    "elements": [
+      "Co",
+      "Mn",
+      "Ga"
+    ],
+    "primary_class": "topological_magnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_conductivity"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1063/5.0046877"
+    ],
+    "arxiv_ids": [
+      "2102.04183v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "CoNb3S6",
+    "elements": [
+      "Co",
+      "Nb",
+      "S"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 1.0,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "CrPS4",
+    "elements": [
+      "Cr",
+      "P",
+      "S"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "monoclinic",
+    "space_group": "C2",
+    "space_groups": [
+      "C2"
+    ],
+    "point_group": "2",
+    "sample_forms": [
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "other"
+    ],
+    "record_count": 5,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2610.19833v3"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "CsBi4Te6",
+    "elements": [
+      "Cs",
+      "Bi",
+      "Te"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "monoclinic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "seebeck_coefficient"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/physrevlett.110.227701"
+    ],
+    "arxiv_ids": [
+      "1302.5190v1"
+    ],
+    "seebeck_min_uVK": -80.0,
+    "seebeck_max_uVK": 100.0,
+    "delta_seebeck_uVK": 180.0,
+    "is_goniopolar_candidate": true,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "EuCd2As2",
+    "elements": [
+      "Eu",
+      "Cd",
+      "As"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "trigonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "other",
+      "seebeck_coefficient",
+      "zt"
+    ],
+    "record_count": 17,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "1907.13446v1"
+    ],
+    "seebeck_min_uVK": -1150.0,
+    "seebeck_max_uVK": 1423.0,
+    "delta_seebeck_uVK": 2573.0,
+    "is_goniopolar_candidate": false,
+    "max_zt": 1.79,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Fe",
+    "elements": [
+      "Fe"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "thermal_conductivity"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2401.11692v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Fe3.09Ga0.91",
+    "elements": [
+      "Fe",
+      "Ga"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 5.4,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "GaAs",
+    "elements": [
+      "Ga",
+      "As"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/physrevx.6.031026"
+    ],
+    "arxiv_ids": [
+      "1512.06852v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "GeS",
+    "elements": [
+      "Ge",
+      "S"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "orthorhombic",
+    "space_group": "Pmn2_1",
+    "space_groups": [
+      "Pmn2_1"
+    ],
+    "point_group": "mm2",
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "thermal_conductivity"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1063/1.4974200"
+    ],
+    "arxiv_ids": [
+      "1608.00362v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "GeS2",
+    "elements": [
+      "Ge",
+      "S"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "tetragonal",
+    "space_group": "P4_2/nmc",
+    "space_groups": [
+      "P4_2/nmc"
+    ],
+    "point_group": "4/mmm",
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "anisotropy_ratio",
+      "electrical_conductivity",
+      "power_factor",
+      "seebeck_coefficient",
+      "thermal_conductivity",
+      "zt"
+    ],
+    "record_count": 19,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2608.03478v1"
+    ],
+    "seebeck_min_uVK": -230.0,
+    "seebeck_max_uVK": -230.0,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.257,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "GeSe",
+    "elements": [
+      "Ge",
+      "Se"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "orthorhombic",
+    "space_group": "Pmn2_1",
+    "space_groups": [
+      "Pmn2_1"
+    ],
+    "point_group": "mm2",
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "thermal_conductivity"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1063/1.4974200"
+    ],
+    "arxiv_ids": [
+      "1608.00362v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "GeSe2",
+    "elements": [
+      "Ge",
+      "Se"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "tetragonal",
+    "space_group": "P4_2/nmc",
+    "space_groups": [
+      "P4_2/nmc"
+    ],
+    "point_group": "4/mmm",
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "anisotropy_ratio",
+      "power_factor",
+      "thermal_conductivity",
+      "zt"
+    ],
+    "record_count": 16,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2608.03478v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.066,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Hf0.02Zr0.98Te3",
+    "elements": [
+      "Hf",
+      "Zr",
+      "Te"
+    ],
+    "primary_class": "superconductor",
+    "crystal_system": "monoclinic",
+    "space_group": "P2_1/m",
+    "space_groups": [
+      "P2_1/m"
+    ],
+    "point_group": "2/m",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "other",
+      "seebeck_over_t"
+    ],
+    "record_count": 4,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2606.12598v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "HoCr6Ge6",
+    "elements": [
+      "Ho",
+      "Cr",
+      "Ge"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "hexagonal",
+    "space_group": "P6/mmm",
+    "space_groups": [
+      "P6/mmm"
+    ],
+    "point_group": "6/mmm",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "transverse_seebeck_coefficient"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 8.1,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "La1.84Sr0.16CuO4",
+    "elements": [
+      "La",
+      "Sr",
+      "Cu",
+      "O"
+    ],
+    "primary_class": "layered_oxide",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal",
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "electrical_resistivity",
+      "seebeck_anisotropy_difference"
+    ],
+    "record_count": 3,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2208.01480v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "LaCrGe3",
+    "elements": [
+      "La",
+      "Cr",
+      "Ge"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": "P6_3/mmc",
+    "space_groups": [
+      "P6_3/mmc"
+    ],
+    "point_group": "6/mmm",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Nonmagnetic Transverse (ADCP/ATML)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "anomalous_hall_conductivity",
+      "electrical_resistivity",
+      "other"
+    ],
+    "record_count": 8,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/lg4x-2xfp"
+    ],
+    "arxiv_ids": [
+      "2508.21508"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "LaPt2B",
+    "elements": [
+      "La",
+      "Pt",
+      "B"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "transverse_seebeck_coefficient"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 10.0,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "LuCo6Ge6",
+    "elements": [
+      "Lu",
+      "Co",
+      "Ge"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "hexagonal",
+    "space_group": "P6/mmm",
+    "space_groups": [
+      "P6/mmm"
+    ],
+    "point_group": "6/mmm",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "transverse_seebeck_coefficient"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 18.4,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "LuCr6Ge6",
+    "elements": [
+      "Lu",
+      "Cr",
+      "Ge"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "hexagonal",
+    "space_group": "P6/mmm",
+    "space_groups": [
+      "P6/mmm"
+    ],
+    "point_group": "6/mmm",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "transverse_seebeck_coefficient"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 7.3,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mg3+δBi2",
+    "elements": [
+      "Mg",
+      "Bi"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "P-3m1",
+    "space_groups": [
+      "P-3m1"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "other",
+      "power_factor"
+    ],
+    "record_count": 3,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mg3+δBi2:Co0.1",
+    "elements": [
+      "Mg",
+      "Bi",
+      "Co"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "P-3m1",
+    "space_groups": [
+      "P-3m1"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "other"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mg3+δBi2:Mn0.025",
+    "elements": [
+      "Mg",
+      "Bi",
+      "Mn"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "P-3m1",
+    "space_groups": [
+      "P-3m1"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "other",
+      "power_factor"
+    ],
+    "record_count": 3,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mg3+δBi2:Mn0.1",
+    "elements": [
+      "Mg",
+      "Bi",
+      "Mn"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "P-3m1",
+    "space_groups": [
+      "P-3m1"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "polycrystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "other",
+      "power_factor"
+    ],
+    "record_count": 6,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mg3+δBi2:Mn0.15",
+    "elements": [
+      "Mg",
+      "Bi",
+      "Mn"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "P-3m1",
+    "space_groups": [
+      "P-3m1"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "nernst_thermopower",
+      "other",
+      "power_factor"
+    ],
+    "record_count": 4,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mg3+δBi2:Nb0.1",
+    "elements": [
+      "Mg",
+      "Bi",
+      "Nb"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "trigonal",
+    "space_group": "P-3m1",
+    "space_groups": [
+      "P-3m1"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "polycrystal"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "other"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "MgAl2O4",
+    "elements": [
+      "Mg",
+      "Al",
+      "O"
+    ],
+    "primary_class": "other",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "thermal_conductivity"
+    ],
+    "record_count": 2,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/physrevb.93.224433",
+      "10.1103/physrevb.96.214435"
+    ],
+    "arxiv_ids": [
+      "1604.07569v2",
+      "1706.08287v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "MgO",
+    "elements": [
+      "Mg",
+      "O"
+    ],
+    "primary_class": "other",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "thermal_conductivity"
+    ],
+    "record_count": 3,
+    "paper_count": 3,
+    "dois": [
+      "10.1088/1361-6463/aafa5f",
+      "10.1103/physrevb.92.020414",
+      "10.1103/physrevb.96.214435"
+    ],
+    "arxiv_ids": [
+      "1505.07718v1",
+      "1706.08287v1",
+      "1808.05638v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mn3Ge",
+    "elements": [
+      "Mn",
+      "Ge"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 2,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/PhysRevLett.131.246302"
+    ],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 1.5,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Mn3Sn",
+    "elements": [
+      "Mn",
+      "Sn"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 2,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/PhysRevLett.131.246302"
+    ],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 0.5,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "MnBi",
+    "elements": [
+      "Mn",
+      "Bi"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal",
+      "single_crystal",
+      "textured_polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 8,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.09553v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 10.0,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "MnIr",
+    "elements": [
+      "Mn",
+      "Ir"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "thermal_conductivity"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/physrevb.93.224433"
+    ],
+    "arxiv_ids": [
+      "1604.07569v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "MoSi2",
+    "elements": [
+      "Mo",
+      "Si"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "other",
+      "seebeck_coefficient"
+    ],
+    "record_count": 10,
+    "paper_count": 1,
+    "dois": [
+      "10.1063/5.0355608"
+    ],
+    "arxiv_ids": [],
+    "seebeck_min_uVK": -13.0,
+    "seebeck_max_uVK": 8.0,
+    "delta_seebeck_uVK": 21.0,
+    "is_goniopolar_candidate": true,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "NaSn2As2",
+    "elements": [
+      "Na",
+      "Sn",
+      "As"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "trigonal",
+    "space_group": "R-3m",
+    "space_groups": [
+      "R-3m"
+    ],
+    "point_group": "-3m",
+    "sample_forms": [
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "anisotropy_ratio",
+      "other",
+      "seebeck_coefficient"
+    ],
+    "record_count": 19,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/physrevb.102.125122"
+    ],
+    "arxiv_ids": [
+      "2005.01723",
+      "2610.01755v1"
+    ],
+    "seebeck_min_uVK": -6.0,
+    "seebeck_max_uVK": 21.0,
+    "delta_seebeck_uVK": 27.0,
+    "is_goniopolar_candidate": true,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "NbP",
+    "elements": [
+      "Nb",
+      "P"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal",
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "nernst_thermopower"
+    ],
+    "record_count": 3,
+    "paper_count": 2,
+    "dois": [],
+    "arxiv_ids": [
+      "2211.10729v1",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "NbSb2",
+    "elements": [
+      "Nb",
+      "Sb"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "monoclinic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal",
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "nernst_thermopower"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Nd2Fe14B",
+    "elements": [
+      "Nd",
+      "Fe",
+      "B"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "textured_polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower",
+      "transverse_zt"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [
+      "10.1063/5.0180506"
+    ],
+    "arxiv_ids": [
+      "2310.10220v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 2.5e-05,
+    "max_abs_ane_uVK": 0.87,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Ni45Cu55",
+    "elements": [
+      "Ni",
+      "Cu"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/physrevb.92.020414"
+    ],
+    "arxiv_ids": [
+      "1505.07718v1"
+    ],
+    "seebeck_min_uVK": -30.0,
+    "seebeck_max_uVK": -30.0,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "PdCoO2",
+    "elements": [
+      "Pd",
+      "Co",
+      "O"
+    ],
+    "primary_class": "layered_oxide",
+    "crystal_system": "trigonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal",
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "electrical_resistivity",
+      "other",
+      "seebeck_anisotropy_difference",
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 8,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2208.01480v1"
+    ],
+    "seebeck_min_uVK": -30.0,
+    "seebeck_max_uVK": 4.0,
+    "delta_seebeck_uVK": 34.0,
+    "is_goniopolar_candidate": true,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Pt",
+    "elements": [
+      "Pt"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [
+      "10.1103/physrevb.92.020414"
+    ],
+    "arxiv_ids": [
+      "1505.07718v1"
+    ],
+    "seebeck_min_uVK": -5.0,
+    "seebeck_max_uVK": -5.0,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Re4Si7",
+    "elements": [
+      "Re",
+      "Si"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "monoclinic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "transverse_seebeck_coefficient",
+      "transverse_zt"
+    ],
+    "record_count": 2,
+    "paper_count": 2,
+    "dois": [
+      "10.35848/1882-0786/adf700"
+    ],
+    "arxiv_ids": [
+      "2506.12319v3",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.7,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 270.0,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Ru",
+    "elements": [
+      "Ru"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "theoretical_model",
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "electrical_conductivity",
+      "seebeck_over_t",
+      "thermal_conductivity"
+    ],
+    "record_count": 3,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/physrevb.93.224433"
+    ],
+    "arxiv_ids": [
+      "1604.07569v2"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "SmCo5",
+    "elements": [
+      "Sm",
+      "Co"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal",
+      "textured_polycrystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower",
+      "thermal_conductivity",
+      "transverse_zt"
+    ],
+    "record_count": 5,
+    "paper_count": 3,
+    "dois": [
+      "10.1039/d4ee04845h",
+      "10.1063/5.0180506",
+      "10.35848/1882-0786/adf700"
+    ],
+    "arxiv_ids": [
+      "2310.10220v2",
+      "2402.18019v4",
+      "2506.12319v3"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.00042,
+    "max_abs_ane_uVK": 5.1,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "SmMnBi2",
+    "elements": [
+      "Sm",
+      "Mn",
+      "Bi"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 1.6,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "SnS",
+    "elements": [
+      "Sn",
+      "S"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "orthorhombic",
+    "space_group": "Pnma",
+    "space_groups": [
+      "Pmn2_1",
+      "Pnma"
+    ],
+    "point_group": "mmm",
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "other",
+      "thermal_conductivity",
+      "zt"
+    ],
+    "record_count": 6,
+    "paper_count": 2,
+    "dois": [
+      "10.1063/1.4974200",
+      "10.1103/physrevb.92.115202"
+    ],
+    "arxiv_ids": [
+      "1505.02601",
+      "1608.00362v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 1.5,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "SnSe",
+    "elements": [
+      "Sn",
+      "Se"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "orthorhombic",
+    "space_group": "Pnma",
+    "space_groups": [
+      "Cmcm",
+      "Pmn2_1",
+      "Pnma"
+    ],
+    "point_group": "mmm",
+    "sample_forms": [
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "anisotropy_ratio",
+      "thermal_conductivity",
+      "zt"
+    ],
+    "record_count": 22,
+    "paper_count": 2,
+    "dois": [
+      "10.1063/1.4974200",
+      "10.1103/physrevb.92.115202"
+    ],
+    "arxiv_ids": [
+      "1505.02601",
+      "1608.00362v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 2.7,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Sr2RuO4",
+    "elements": [
+      "Sr",
+      "Ru",
+      "O"
+    ],
+    "primary_class": "layered_oxide",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "electrical_conductivity",
+      "seebeck_coefficient",
+      "seebeck_over_t"
+    ],
+    "record_count": 11,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [],
+    "seebeck_min_uVK": 25.0,
+    "seebeck_max_uVK": 29.5,
+    "delta_seebeck_uVK": 4.5,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Sr2RuO4-Ru eutectic",
+    "elements": [
+      "Sr",
+      "Ru",
+      "O"
+    ],
+    "primary_class": "composite_eutectic",
+    "crystal_system": "tetragonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "eutectic_composite"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "seebeck_coefficient"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [],
+    "seebeck_min_uVK": 24.5,
+    "seebeck_max_uVK": 25.5,
+    "delta_seebeck_uVK": 1.0,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "TPDH-graphene",
+    "elements": [
+      "C"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "orthorhombic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "other",
+      "seebeck_coefficient"
+    ],
+    "record_count": 6,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2402.09572v1"
+    ],
+    "seebeck_min_uVK": 0.0,
+    "seebeck_max_uVK": 80.0,
+    "delta_seebeck_uVK": 80.0,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "Ta",
+    "elements": [
+      "Ta"
+    ],
+    "primary_class": "metal",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "thin_film"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "seebeck_coefficient",
+      "thermal_conductivity"
+    ],
+    "record_count": 2,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/physrevb.92.020414",
+      "10.1103/physrevb.93.224433"
+    ],
+    "arxiv_ids": [
+      "1505.07718v1",
+      "1604.07569v2"
+    ],
+    "seebeck_min_uVK": -5.0,
+    "seebeck_max_uVK": -5.0,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "TaIrTe4",
+    "elements": [
+      "Ta",
+      "Ir",
+      "Te"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "orthorhombic",
+    "space_group": "Pmn2_1",
+    "space_groups": [
+      "Pmn2_1"
+    ],
+    "point_group": "mm2",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "other",
+      "transverse_seebeck_coefficient"
+    ],
+    "record_count": 3,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2610.19833v3"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 200.0,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "TaSb2",
+    "elements": [
+      "Ta",
+      "Sb"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "monoclinic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "polycrystal",
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "nernst_thermopower"
+    ],
+    "record_count": 2,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "UCo0.8Ru0.2Al",
+    "elements": [
+      "U",
+      "Co",
+      "Ru",
+      "Al"
+    ],
+    "primary_class": "ferromagnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 3,
+    "paper_count": 3,
+    "dois": [
+      "10.1080/14686996.2022.2138538"
+    ],
+    "arxiv_ids": [
+      "2203.10737v2",
+      "2401.11692v1",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 23.0,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "WSi2",
+    "elements": [
+      "W",
+      "Si"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "tetragonal",
+    "space_group": "I4/mmm",
+    "space_groups": [
+      "I4/mmm"
+    ],
+    "point_group": "4/mmm",
+    "sample_forms": [
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Nonmagnetic Transverse (ADCP/ATML)"
+    ],
+    "properties": [
+      "anisotropy_ratio",
+      "transverse_seebeck_coefficient",
+      "transverse_zt"
+    ],
+    "record_count": 11,
+    "paper_count": 2,
+    "dois": [
+      "10.1103/prxenergy.3.043007"
+    ],
+    "arxiv_ids": [
+      "2410.17687",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": 0.001,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": 6.0,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "YMn6Sn6",
+    "elements": [
+      "Y",
+      "Mn",
+      "Sn"
+    ],
+    "primary_class": "topological_magnet",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "anomalous_nernst_thermopower"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 2.4,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "YbMnBi2",
+    "elements": [
+      "Yb",
+      "Mn",
+      "Bi"
+    ],
+    "primary_class": "antiferromagnet",
+    "crystal_system": "tetragonal",
+    "space_group": "P4/nmm",
+    "space_groups": [
+      "P4/nmm"
+    ],
+    "point_group": "4/mmm",
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Magnetic Transverse (ANE/ONE)"
+    ],
+    "properties": [
+      "alpha_over_sigma_ratio",
+      "anisotropy_ratio",
+      "anomalous_nernst_thermopower",
+      "seebeck_over_t"
+    ],
+    "record_count": 13,
+    "paper_count": 4,
+    "dois": [
+      "10.1080/14686996.2022.2138538",
+      "10.1103/PhysRevLett.131.246302"
+    ],
+    "arxiv_ids": [
+      "2203.10737v2",
+      "2401.11692v1",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": 6.0,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "ZrTe3",
+    "elements": [
+      "Zr",
+      "Te"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "monoclinic",
+    "space_group": "P2_1/m",
+    "space_groups": [
+      "P2_1/m"
+    ],
+    "point_group": "2/m",
+    "sample_forms": [
+      "polycrystal",
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "electrical_resistivity",
+      "seebeck_coefficient"
+    ],
+    "record_count": 8,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "1901.07286v1"
+    ],
+    "seebeck_min_uVK": -3.0,
+    "seebeck_max_uVK": 3.5,
+    "delta_seebeck_uVK": 6.5,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "ZrTe5",
+    "elements": [
+      "Zr",
+      "Te"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "orthorhombic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal",
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Magnetic Transverse (ANE/ONE)",
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "electrical_resistivity",
+      "nernst_thermopower",
+      "power_factor"
+    ],
+    "record_count": 3,
+    "paper_count": 3,
+    "dois": [
+      "10.1103/physrevb.106.l081304"
+    ],
+    "arxiv_ids": [
+      "2206.04957v1",
+      "2211.10729v1",
+      "2611.06865v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "hTPDH-graphene",
+    "elements": [
+      "C",
+      "H"
+    ],
+    "primary_class": "semimetal",
+    "crystal_system": "orthorhombic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "anisotropy_ratio",
+      "other",
+      "seebeck_coefficient"
+    ],
+    "record_count": 8,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2402.09572v1"
+    ],
+    "seebeck_min_uVK": 200.0,
+    "seebeck_max_uVK": 200.0,
+    "delta_seebeck_uVK": 0.0,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "hydrogenated germanene",
+    "elements": [
+      "Ge",
+      "H"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "hexagonal",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "theoretical_model"
+    ],
+    "research_tracks": [
+      "Longitudinal Anisotropy"
+    ],
+    "properties": [
+      "other"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [],
+    "arxiv_ids": [
+      "2402.09572v1"
+    ],
+    "seebeck_min_uVK": null,
+    "seebeck_max_uVK": null,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "material_formula": "n-Si",
+    "elements": [
+      "Si"
+    ],
+    "primary_class": "semiconductor",
+    "crystal_system": "cubic",
+    "space_group": null,
+    "space_groups": [],
+    "point_group": null,
+    "sample_forms": [
+      "single_crystal"
+    ],
+    "research_tracks": [
+      "Other / Coupled Transport"
+    ],
+    "properties": [
+      "seebeck_coefficient"
+    ],
+    "record_count": 1,
+    "paper_count": 1,
+    "dois": [
+      "10.1088/1361-6463/ac717a"
+    ],
+    "arxiv_ids": [
+      "2203.12172"
+    ],
+    "seebeck_min_uVK": -1300.0,
+    "seebeck_max_uVK": -1300.0,
+    "delta_seebeck_uVK": null,
+    "is_goniopolar_candidate": false,
+    "max_zt": null,
+    "max_abs_ane_uVK": null,
+    "max_abs_transverse_S_uVK": null,
+    "verification_status": "needs_manual_review"
+  }
+]

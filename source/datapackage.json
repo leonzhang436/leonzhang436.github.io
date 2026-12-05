@@ -1,0 +1,76 @@
+{
+  "profile": "tabular-data-package",
+  "name": "te-station-anisotropic-thermoelectric-database",
+  "id": "https://leonzhang436.github.io/datapackage.json",
+  "title": "TE Station: Grounded Anisotropic & Transverse Thermoelectric Materials Database",
+  "description": "A 100% verbatim-quote grounded, FAIR-compliant database of 685 anisotropic and transverse thermoelectric transport records across 169 materials/systems extracted from 46 peer-reviewed publications via TraitTrawler v6.2 with 5 deterministic domain validation hooks.",
+  "version": "1.0.0",
+  "created": "2026-12-02",
+  "homepage": "https://leonzhang436.github.io",
+  "keywords": [
+    "thermoelectrics",
+    "anisotropic transport",
+    "Seebeck anisotropy",
+    "goniopolarity",
+    "transverse thermoelectrics",
+    "anomalous Nernst effect",
+    "magneto-Seebeck effect",
+    "FAIR data",
+    "literature mining"
+  ],
+  "licenses": [
+    {
+      "name": "MIT",
+      "title": "MIT License",
+      "path": "https://opensource.org/licenses/MIT"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Leon Zhang (TE Station Curator)",
+      "role": "maintainer",
+      "path": "https://github.com/leonzhang436"
+    },
+    {
+      "title": "TraitTrawler v6.2 Verification Pipeline",
+      "role": "author"
+    }
+  ],
+  "resources": [
+    {
+      "name": "anisotropic_te_full",
+      "title": "Full FAIR Anisotropic Thermoelectric Dataset (50 columns with PROV-O/DwC/PAV provenance)",
+      "path": "data/anisotropic_te_full.csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "anisotropic_te_clean",
+      "title": "Curated Clean Anisotropic Thermoelectric Dataset (27 columns)",
+      "path": "data/anisotropic_te_clean.csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "anisotropic_te_records",
+      "title": "Structured JSON Records API Endpoint",
+      "path": "data/anisotropic_te_records.json",
+      "mediatype": "application/json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "materials_index",
+      "title": "Aggregated Material Systems Dossier Index (169 systems)",
+      "path": "data/materials_index.json",
+      "mediatype": "application/json",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "papers_bibliography",
+      "title": "Source Corpus BibTeX Bibliography (46 quantitative papers)",
+      "path": "data/papers_bibliography.bib",
+      "mediatype": "application/x-bibtex",
+      "encoding": "utf-8"
+    }
+  ]
+}

@@ -1,8 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("te-station-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>Goniopolarity (p × n) &amp; Rotated-Crystal Transverse Thermoelectrics | TE Station</title>
   <meta name="description" content="How opposite-polarity conduction along orthogonal crystal axes enables zero-field transverse thermoelectrics and how to simulate optimal cut angles in TE Station&#39;s Rotated-Crystal Lab." />
   <meta name="generator" content="Hexo 8.1.2" />
@@ -24,14 +34,14 @@
   <header class="top-header">
     <div class="header-inner">
       <div class="brand-group">
-        <a href="/" class="brand-logo" title="TE Station Home" style="text-decoration:none">S<sub>ij</sub></a>
+        <a href="/" class="brand-logo" title="TE Station Home" style="text-decoration:none"><span class="math-var">S</span><sub><i>ij</i></sub></a>
         <div>
           <h1 class="brand-title">
             <a href="/" style="color:inherit;text-decoration:none">TE Station</a>
             <span class="fair-pill">Hexo · FAIR · MIT · v1.0</span>
           </h1>
           <p class="brand-subtitle" id="brand-subtitle">
-            各向异性与横向热电材料开放数据库 · 100% 原文引文核验 · Powered by Hexo
+            各向异性与横向热电材料开放数据库 · 原文溯源 · 需人工核查 · Powered by Hexo
           </p>
         </div>
       </div>
@@ -43,7 +53,7 @@
         <a class="btn btn-sm" href="/data/anisotropic_te_full.csv" download>⬇️ FAIR CSV</a>
         <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
         
-        <button class="btn btn-sm" id="btn-theme">☀️ Light</button>
+        <button class="btn btn-sm" id="btn-theme" title="Switch Light / Dark Theme">🌙 Dark</button>
         <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
@@ -109,29 +119,78 @@
     </div>
   </footer>
 
+  <div class="scroll-fab-group" id="scroll-fab-group" aria-label="Scroll Navigation">
+    <button class="scroll-fab-btn is-hidden" id="btn-scroll-top" type="button" title="Scroll to top / 返回顶部" aria-label="Scroll to top">↑</button>
+    <button class="scroll-fab-btn" id="btn-scroll-bottom" type="button" title="Scroll to bottom / 直达底部" aria-label="Scroll to bottom">↓</button>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   
   <script>
     (function () {
       var themeBtn = document.getElementById("btn-theme");
+      function syncThemeBtn() {
+        if (!themeBtn) return;
+        var cur = document.documentElement.getAttribute("data-theme") || "light";
+        themeBtn.textContent = cur === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+      syncThemeBtn();
       if (themeBtn) {
         themeBtn.addEventListener("click", function () {
-          var cur = document.documentElement.getAttribute("data-theme") || "dark";
+          var cur = document.documentElement.getAttribute("data-theme") || "light";
           var nxt = cur === "dark" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", nxt);
-          themeBtn.textContent = nxt === "dark" ? "☀️ Light" : "🌙 Dark";
+          try { localStorage.setItem("te-station-theme", nxt); } catch (e) {}
+          syncThemeBtn();
         });
+      }
+      function safeCopy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+        }
+        fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        } catch (e) {}
       }
       var citeBtn = document.getElementById("btn-cite-dataset");
       if (citeBtn) {
         citeBtn.addEventListener("click", function () {
           var bib = "@misc{TEStation2026,\n  author       = {LeonZhang},\n  title        = {TE Station: Anisotropic Thermoelectric Transport Database},\n  year         = {2026},\n  publisher    = {GitHub},\n  journal      = {GitHub repository},\n  howpublished = {\\url{https://github.com/leonzhang436/leonzhang436.github.io}},\n  url          = {https://leonzhang436.github.io}\n}";
-          navigator.clipboard.writeText(bib);
+          safeCopy(bib);
           var t = document.getElementById("toast");
           if (t) { t.textContent = "已复制 BibTeX 引用！"; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2200); }
         });
       }
+      var fabGroup = document.getElementById("scroll-fab-group");
+      var btnTop = document.getElementById("btn-scroll-top");
+      var btnBot = document.getElementById("btn-scroll-bottom");
+      function updateScrollFabs() {
+        if (!fabGroup) return;
+        var docH = document.documentElement.scrollHeight;
+        var winH = window.innerHeight;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var scrollable = docH - winH > 260;
+        fabGroup.classList.toggle("visible", scrollable);
+        if (btnTop) btnTop.classList.toggle("is-hidden", y < 220);
+        if (btnBot) btnBot.classList.toggle("is-hidden", y + winH >= docH - 120);
+      }
+      if (btnTop) btnTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      if (btnBot) btnBot.addEventListener("click", function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); });
+      window.addEventListener("scroll", updateScrollFabs, { passive: true });
+      window.addEventListener("resize", updateScrollFabs, { passive: true });
+      updateScrollFabs();
     })();
   </script>
   

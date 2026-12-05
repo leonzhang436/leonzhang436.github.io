@@ -41,7 +41,7 @@ leonzhang436.github.io/
 ├── schema/             # JSON Schema (2020-12) & UCUM/QUDT unit conversion ontology
 ├── metadata/           # Standalone W3C PROV-O + Schema.org JSON-LD metadata
 ├── assets/             # Stylesheets and zero-dependency interactive visualization engine
-├── scripts/            # Reproducible FAIR data builder pipeline
+├── tools/              # Reproducible FAIR data builder & Hexo sync scripts
 ├── LICENSE             # MIT License
 └── README.md           # Project documentation
 ```

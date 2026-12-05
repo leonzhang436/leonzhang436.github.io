@@ -1,0 +1,2552 @@
+/* ==========================================================================
+   TE Station — Interactive FAIR Anisotropic Thermoelectric Database Engine
+   Supports offline file:// via window.TE_STATION_DATA and HTTPS GitHub Pages
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const DATA = window.TE_STATION_DATA || {
+    meta: {}, records: [], materials: [], papers: [], transversePresets: [], propUnitStats: {}, unitsOntology: {}, hooks: []
+  };
+
+  // Standard 18-column Periodic Table Layout: [Z, Symbol, Row(1..9), Col(1..18)]
+  const PTABLE_ELEMENTS = [
+    [1,"H",1,1],[2,"He",1,18],
+    [3,"Li",2,1],[4,"Be",2,2],[5,"B",2,13],[6,"C",2,14],[7,"N",2,15],[8,"O",2,16],[9,"F",2,17],[10,"Ne",2,18],
+    [11,"Na",3,1],[12,"Mg",3,2],[13,"Al",3,13],[14,"Si",3,14],[15,"P",3,15],[16,"S",3,16],[17,"Cl",3,17],[18,"Ar",3,18],
+    [19,"K",4,1],[20,"Ca",4,2],[21,"Sc",4,3],[22,"Ti",4,4],[23,"V",4,5],[24,"Cr",4,6],[25,"Mn",4,7],[26,"Fe",4,8],[27,"Co",4,9],[28,"Ni",4,10],[29,"Cu",4,11],[30,"Zn",4,12],[31,"Ga",4,13],[32,"Ge",4,14],[33,"As",4,15],[34,"Se",4,16],[35,"Br",4,17],[36,"Kr",4,18],
+    [37,"Rb",5,1],[38,"Sr",5,2],[39,"Y",5,3],[40,"Zr",5,4],[41,"Nb",5,5],[42,"Mo",5,6],[43,"Tc",5,7],[44,"Ru",5,8],[45,"Rh",5,9],[46,"Pd",5,10],[47,"Ag",5,11],[48,"Cd",5,12],[49,"In",5,13],[50,"Sn",5,14],[51,"Sb",5,15],[52,"Te",5,16],[53,"I",5,17],[54,"Xe",5,18],
+    [55,"Cs",6,1],[56,"Ba",6,2],[72,"Hf",6,4],[73,"Ta",6,5],[74,"W",6,6],[75,"Re",6,7],[76,"Os",6,8],[77,"Ir",6,9],[78,"Pt",6,10],[79,"Au",6,11],[80,"Hg",6,12],[81,"Tl",6,13],[82,"Pb",6,14],[83,"Bi",6,15],[84,"Po",6,16],[85,"At",6,17],[86,"Rn",6,18],
+    [57,"La",8,3],[58,"Ce",8,4],[59,"Pr",8,5],[60,"Nd",8,6],[61,"Pm",8,7],[62,"Sm",8,8],[63,"Eu",8,9],[64,"Gd",8,10],[65,"Tb",8,11],[66,"Dy",8,12],[67,"Ho",8,13],[68,"Er",8,14],[69,"Tm",8,15],[70,"Yb",8,16],[71,"Lu",8,17],
+    [89,"Ac",9,3],[90,"Th",9,4],[91,"Pa",9,5],[92,"U",9,6],[93,"Np",9,7],[94,"Pu",9,8]
+  ];
+
+  const PROP_LABELS = {
+    seebeck_coefficient: { en: "Seebeck Coefficient (Sᵢᵢ)", zh: "纵向泽贝克系数 (Sᵢᵢ)" },
+    transverse_seebeck_coefficient: { en: "Transverse Seebeck (Sₓᵧ)", zh: "横向泽贝克系数 (Sₓᵧ)" },
+    anomalous_nernst_thermopower: { en: "Anomalous Nernst (Sₓᵧᴬ)", zh: "反常能斯特热电势 (Sₓᵧᴬ)" },
+    nernst_thermopower: { en: "Ordinary Nernst (Sₓᵧ)", zh: "普通能斯特热电势 (Sₓᵧ)" },
+    thermal_conductivity: { en: "Thermal Conductivity (κ)", zh: "热导率 (κ)" },
+    electrical_resistivity: { en: "Electrical Resistivity (ρ)", zh: "电阻率 (ρ)" },
+    electrical_conductivity: { en: "Electrical Conductivity (σ)", zh: "电导率 (σ)" },
+    power_factor: { en: "Power Factor (PF)", zh: "功率因子 (PF)" },
+    zt: { en: "Figure of Merit (ZT)", zh: "热电优值 (ZT)" },
+    transverse_zt: { en: "Transverse ZT (zₜT)", zh: "横向热电优值 (zₜT)" },
+    anisotropy_ratio: { en: "Anisotropy Ratio", zh: "各向异性比" },
+    seebeck_anisotropy_difference: { en: "Seebeck Difference (ΔS)", zh: "泽贝克各向异性差 (ΔS)" },
+    seebeck_over_t: { en: "Normalized Thermopower (S/T)", zh: "温度归一化热电势 (S/T)" },
+    peltier_coefficient: { en: "Peltier Coefficient (Π)", zh: "帕尔贴系数 (Π)" },
+    anomalous_nernst_conductivity: { en: "Anomalous Nernst Cond. (αₓᵧᴬ)", zh: "反常能斯特电导 (αₓᵧᴬ)" },
+    anomalous_hall_conductivity: { en: "Anomalous Hall Cond. (σₓᵧᴬ)", zh: "反常霍尔电导 (σₓᵧᴬ)" },
+    alpha_over_sigma_ratio: { en: "αᴬ / σᴬ Ratio", zh: "αᴬ / σᴬ 比值" },
+    other: { en: "Other Coupled Transport", zh: "其他耦合输运量" }
+  };
+
+  const PROP_LABELS_HTML = {
+    seebeck_coefficient: {
+      en: `Seebeck Coefficient (<span class="math-expr"><i>S</i><sub><i>ii</i></sub></span>)`,
+      zh: `纵向泽贝克系数 (<span class="math-expr"><i>S</i><sub><i>ii</i></sub></span>)`
+    },
+    transverse_seebeck_coefficient: {
+      en: `Transverse Seebeck (<span class="math-expr"><i>S</i><sub><i>xy</i></sub></span>)`,
+      zh: `横向泽贝克系数 (<span class="math-expr"><i>S</i><sub><i>xy</i></sub></span>)`
+    },
+    anomalous_nernst_thermopower: {
+      en: `Anomalous Nernst (<span class="math-expr"><i>S</i><sub><i>xy</i></sub><sup>A</sup></span>)`,
+      zh: `反常能斯特热电势 (<span class="math-expr"><i>S</i><sub><i>xy</i></sub><sup>A</sup></span>)`
+    },
+    nernst_thermopower: {
+      en: `Ordinary Nernst (<span class="math-expr"><i>S</i><sub><i>xy</i></sub></span>)`,
+      zh: `普通能斯特热电势 (<span class="math-expr"><i>S</i><sub><i>xy</i></sub></span>)`
+    },
+    thermal_conductivity: {
+      en: `Thermal Conductivity (<span class="math-expr"><i>κ</i></span>)`,
+      zh: `热导率 (<span class="math-expr"><i>κ</i></span>)`
+    },
+    electrical_resistivity: {
+      en: `Electrical Resistivity (<span class="math-expr"><i>ρ</i></span>)`,
+      zh: `电阻率 (<span class="math-expr"><i>ρ</i></span>)`
+    },
+    electrical_conductivity: {
+      en: `Electrical Conductivity (<span class="math-expr"><i>σ</i></span>)`,
+      zh: `电导率 (<span class="math-expr"><i>σ</i></span>)`
+    },
+    power_factor: {
+      en: `Power Factor (<span class="math-expr">PF</span>)`,
+      zh: `功率因子 (<span class="math-expr">PF</span>)`
+    },
+    zt: {
+      en: `Figure of Merit (<span class="math-expr"><i>ZT</i></span>)`,
+      zh: `热电优值 (<span class="math-expr"><i>ZT</i></span>)`
+    },
+    transverse_zt: {
+      en: `Transverse ZT (<span class="math-expr"><i>z</i><sub>T</sub><i>T</i></span>)`,
+      zh: `横向热电优值 (<span class="math-expr"><i>z</i><sub>T</sub><i>T</i></span>)`
+    },
+    anisotropy_ratio: { en: "Anisotropy Ratio", zh: "各向异性比" },
+    seebeck_anisotropy_difference: {
+      en: `Seebeck Difference (<span class="math-expr">Δ<i>S</i></span>)`,
+      zh: `泽贝克各向异性差 (<span class="math-expr">Δ<i>S</i></span>)`
+    },
+    seebeck_over_t: {
+      en: `Normalized Thermopower (<span class="math-expr"><i>S</i>/<i>T</i></span>)`,
+      zh: `温度归一化热电势 (<span class="math-expr"><i>S</i>/<i>T</i></span>)`
+    },
+    peltier_coefficient: {
+      en: `Peltier Coefficient (<span class="math-expr">Π</span>)`,
+      zh: `帕尔贴系数 (<span class="math-expr">Π</span>)`
+    },
+    anomalous_nernst_conductivity: {
+      en: `Anomalous Nernst Cond. (<span class="math-expr"><i>α</i><sub><i>xy</i></sub><sup>A</sup></span>)`,
+      zh: `反常能斯特电导 (<span class="math-expr"><i>α</i><sub><i>xy</i></sub><sup>A</sup></span>)`
+    },
+    anomalous_hall_conductivity: {
+      en: `Anomalous Hall Cond. (<span class="math-expr"><i>σ</i><sub><i>xy</i></sub><sup>A</sup></span>)`,
+      zh: `反常霍尔电导 (<span class="math-expr"><i>σ</i><sub><i>xy</i></sub><sup>A</sup></span>)`
+    },
+    alpha_over_sigma_ratio: {
+      en: `<span class="math-expr"><i>α</i><sup>A</sup>/<i>σ</i><sup>A</sup></span> Ratio`,
+      zh: `<span class="math-expr"><i>α</i><sup>A</sup>/<i>σ</i><sup>A</sup></span> 比值`
+    },
+    other: { en: "Other Coupled Transport", zh: "其他耦合输运量" }
+  };
+
+  const I18N = {
+    zh: {
+      subtitle: "各向异性与横向热电材料开放数据库 · 原文溯源 · 需人工核查 · 遵循 FAIR 科学数据原则",
+      tab_explorer: "数据探索台",
+      tab_materials: "材料体系档案",
+      tab_fair: "文献库与 FAIR 中心",
+      kpi_records: "当前筛选记录 / 总计",
+      kpi_materials: "涉及材料体系",
+      kpi_papers: "溯源文献 (原文摘录)",
+      kpi_goniopolar: "Goniopolar (p×n) 候选",
+      kpi_methods: "实验测量 / 理论计算",
+      ptable_title: (n) => `元素周期表组合筛选器（高亮为数据库已收录的 ${n} 种化学元素）`,
+      ptable_toggle_open: "收起周期表",
+      ptable_toggle_closed: "展开周期表",
+      ptable_clear: "清空",
+      sidebar_title: "多维检索与量纲过滤",
+      btn_reset: "重置 Reset",
+      f_search: "关键词检索 (化学式 / 张量 / 作者 / DOI / 引文)",
+      f_search_ph: "如 YbMnBi2, S_xy, P4/nmm, Behnia...",
+      f_track: "研究赛道 (Research Track)",
+      f_prop: "物理输运量 (Property)",
+      f_class: "材料类别 (Material Class)",
+      f_crystal: "晶系 (Crystal System)",
+      f_form: "样品形态 (Sample Form)",
+      f_method: "研究方法 (Method Type)",
+      f_temp: `温度范围 <span class="math-expr"><i>T</i></span> (K)`,
+      f_bfield: `外加磁场幅值 <span class="math-expr">|<i>B</i>|</span> (T)`,
+      f_primary: "仅显示一手原始记录 (排除综述转引)",
+      lbl_colormode: "Value 着色模式:",
+      lbl_export: "导出当前筛选:",
+      color_smart: "物理智能着色（极性 p/n + 同物理量分位数）",
+      color_prop: "同物理量-同单位内部分位数色阶",
+      color_excel: "Excel 原始全表三色刻度（跨单位混合对比）",
+      th_id: "ID",
+      th_material: "材料",
+      th_track: "赛道",
+      th_prop: "物理量 / 机制",
+      th_tensor: "张量 / 晶向",
+      th_value: "数值",
+      th_unit: "单位",
+      th_cond: "条件",
+      th_method: "方法",
+      th_source: "文献 (点击行)",
+      lbl_page_size: "每页",
+      btn_prev: "← 上一页",
+      btn_next: "下一页 →",
+      mat_only_b: `🧲 含 <span class="math-expr"><i>B</i> ≠ 0</span>`,
+      mat_only_ext: `📐 含倾角/应变 (<span class="math-expr"><i>θ</i> / <i>ε</i></span>)`,
+      mat_only_gonio: `⚡ Goniopolar (<span class="math-expr"><i>p</i> × <i>n</i></span>)`,
+      mat_sort_rich: "按参数完整度排序",
+      mat_sort_records: "按记录数降序",
+      mat_sort_alpha: "按化学式 A–Z",
+      mat_search_ph: "搜索材料、空间群或方向 (如 Bi, SnSe)...",
+      fair_f: `<span class="fair-letter">F</span>Findable · 可查找`,
+      fair_a: `<span class="fair-letter">A</span>Accessible · 可获取`,
+      fair_i: `<span class="fair-letter">I</span>Interoperable · 可互操作`,
+      fair_r: `<span class="fair-letter">R</span>Reusable · 可复用`,
+      fair_prog: "程序化 FAIR 数据访问 (Python / R / cURL)",
+      papers_title: (n) => `溯源文献语料库 Source Corpus (${n} 篇同行评审定量文献)`,
+      papers_search_ph: "搜索论文标题 / 作者 / DOI / 材料...",
+      btn_download_bib: "⬇️ 下载全部 BibTeX",
+      th_paper_year: "年份",
+      th_paper_title: "论文标题与作者",
+      th_paper_mats: "提取材料",
+      th_paper_recs: "记录数",
+      th_paper_actions: "操作",
+      drawer_kicker: "FAIR 原文溯源与引文核验抽屉",
+      drawer_close: "✕ 关闭",
+      drawer_back: "← 返回材料档案"
+    },
+    en: {
+      subtitle: "Open Anisotropic & Transverse Thermoelectric Materials Database · PDF Grounded · Needs Manual Review",
+      tab_explorer: "Data Explorer",
+      tab_materials: "Material Dossiers",
+      tab_fair: "Papers & FAIR Hub",
+      kpi_records: "Filtered / Total Records",
+      kpi_materials: "Material Systems",
+      kpi_papers: "Source Papers (PDF Grounded)",
+      kpi_goniopolar: "Goniopolar (p×n) Systems",
+      kpi_methods: "Experimental / Theory",
+      ptable_title: (n) => `Periodic Table Composition Filter (${n} Illuminated Elements in Corpus)`,
+      ptable_toggle_open: "Collapse Table",
+      ptable_toggle_closed: "Expand Table",
+      ptable_clear: "Clear",
+      sidebar_title: "Multi-Facet & Dimensional Filters",
+      btn_reset: "Reset",
+      f_search: "Keyword Search (Formula / Tensor / Author / DOI / Quote)",
+      f_search_ph: "e.g. YbMnBi2, S_xy, P4/nmm, Behnia...",
+      f_track: "Research Track",
+      f_prop: "Transport Property",
+      f_class: "Material Class",
+      f_crystal: "Crystal System",
+      f_form: "Sample Form",
+      f_method: "Method Type",
+      f_temp: `Temperature Range <span class="math-expr"><i>T</i></span> (K)`,
+      f_bfield: `Magnetic Field <span class="math-expr">|<i>B</i>|</span> (T)`,
+      f_primary: "Primary measurements only (exclude review compilations)",
+      lbl_colormode: "Value Coloring:",
+      lbl_export: "Export Filtered:",
+      color_smart: "Smart Physics Mode (p/n Polarity + Within-Property Percentile)",
+      color_prop: "Within-(Property + Unit) 3-Color Percentile",
+      color_excel: "Excel Raw Sheet 3-Color Scale (Mixed-Unit Comparison)",
+      th_id: "ID",
+      th_material: "Material",
+      th_track: "Track",
+      th_prop: "Property / Mechanism",
+      th_tensor: "Tensor / Axis",
+      th_value: "Value",
+      th_unit: "Unit",
+      th_cond: "Conditions",
+      th_method: "Method",
+      th_source: "Source (Click Row)",
+      lbl_page_size: "Rows",
+      btn_prev: "← Prev",
+      btn_next: "Next →",
+      mat_only_b: `🧲 Has <span class="math-expr"><i>B</i> ≠ 0</span>`,
+      mat_only_ext: `📐 Tilt / Strain (<span class="math-expr"><i>θ</i> / <i>ε</i></span>)`,
+      mat_only_gonio: `⚡ Goniopolar (<span class="math-expr"><i>p</i> × <i>n</i></span>)`,
+      mat_sort_rich: "Sort by Completeness",
+      mat_sort_records: "Sort by Record Count",
+      mat_sort_alpha: "Sort Formula A–Z",
+      mat_search_ph: "Search formula, space group, or axis (e.g. Bi, SnSe)...",
+      fair_f: `<span class="fair-letter">F</span>Findable`,
+      fair_a: `<span class="fair-letter">A</span>Accessible`,
+      fair_i: `<span class="fair-letter">I</span>Interoperable`,
+      fair_r: `<span class="fair-letter">R</span>Reusable`,
+      fair_prog: "Programmatic FAIR Data Access (Python / R / cURL)",
+      papers_title: (n) => `Source Literature Corpus (${n} Peer-Reviewed Quantitative Papers)`,
+      papers_search_ph: "Search paper title / author / DOI / material...",
+      btn_download_bib: "⬇️ Download All BibTeX",
+      th_paper_year: "Year",
+      th_paper_title: "Paper Title & Authors",
+      th_paper_mats: "Extracted Materials",
+      th_paper_recs: "Records",
+      th_paper_actions: "Actions",
+      drawer_kicker: "FAIR Provenance & Grounding Inspector",
+      drawer_close: "✕ Close",
+      drawer_back: "← Back to Material Dossier"
+    }
+  };
+
+  const initialTheme = (() => {
+    try {
+      const saved = localStorage.getItem("te-station-theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    return "light";
+  })();
+
+  const initialLang = (() => {
+    try {
+      const saved = localStorage.getItem("te-station-lang");
+      if (saved === "en" || saved === "zh") return saved;
+    } catch (e) {}
+    return "zh";
+  })();
+
+  const state = {
+    lang: initialLang,
+    theme: initialTheme,
+    activeTab: "explorer",
+    ptableOpen: true,
+    elMatchMode: "AND",
+    selectedElements: new Set(),
+    exactMaterial: null,
+    exactPaper: null,
+    lastDossierFormula: null,
+    dossierFormFilter: "all",
+    dossierTensorGroup: null,
+    q: "",
+    track: "",
+    prop: "",
+    matClass: "",
+    crystal: "",
+    form: "",
+    method: "",
+    primaryOnly: false,
+    tMin: "",
+    tMax: "",
+    bMin: "",
+    bMax: "",
+    colorMode: "smart",
+    sortKey: "id",
+    sortDir: "asc",
+    page: 1,
+    pageSize: 25,
+    filteredRecords: [],
+    matCategory: "single_crystal",
+    matFlags: { hasB: false, hasExt: false, goniopolar: false },
+    matSort: "rich",
+    matSearch: "",
+    paperSearch: ""
+  };
+
+  // Safe Clipboard Helper (works on HTTPS and offline file://)
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+    }
+    return fallbackCopyText(text);
+  }
+
+  function fallbackCopyText(text) {
+    return new Promise((resolve) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      } catch (e) {}
+      resolve();
+    });
+  }
+
+  // Helpers
+  function esc(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatFormulaHTML(fm) {
+    if (!fm) return "";
+    let s = esc(fm);
+    // Protect non-stoichiometric acronyms (e.g. T2SL = Type-II Superlattice) with digit-free token
+    s = s.replace(/\bT2SL\b/g, "__TTWOSL__");
+    // Greek prefixes in material names
+    s = s.replace(/\bgamma-/gi, "γ-").replace(/\bbeta-/gi, "β-").replace(/\balpha-/gi, "α-");
+    // Stoichiometry like Mg3+δ, Al1-x, Six
+    s = s.replace(/([A-Z][a-z]?)(\d+(?:\.\d+)?[+\-−][δx])/g, (_, el, sub) =>
+      `${el}<sub>${sub.replace(/-/g, "−").replace(/x/g, "<i>x</i>")}</sub>`
+    );
+    s = s.replace(/([A-Za-z\)\]])(\d+(?:\.\d+)?)/g, "$1<sub>$2</sub>");
+    s = s.replace(/\b(Si|Se|Te|Ge|Bi|Sb|Sn|Mn|Fe|Co|Ni|Ga|Al)x\b/g, "$1<sub><i>x</i></sub>");
+    s = s.replace(/__TTWOSL__/g, "T2SL");
+    return s;
+  }
+
+  function formatSpaceGroupHTML(sg) {
+    if (!sg) return "";
+    let s = esc(String(sg).trim());
+    // Overline notation: R-3m -> R<span class="sg-overline">3</span>m, P-3m1 -> P<span class="sg-overline">3</span>m1
+    s = s.replace(/-(\d)/g, '<span class="sg-overline">$1</span>');
+    // Screw-axis / underscore subscripts: P4_2/nmc -> P4<sub>2</sub>/nmc
+    s = s.replace(/_(\d+)/g, "<sub>$1</sub>");
+    return `<span class="math-expr">${s}</span>`;
+  }
+
+  function getPaperLink(obj) {
+    if (!obj) return null;
+    const arxivRaw = obj.arxiv_id || (obj.doi && /^arXiv:/i.test(obj.doi) ? obj.doi : null);
+    if (arxivRaw) {
+      const cleanId = String(arxivRaw).replace(/^arXiv:/i, "").trim();
+      return {
+        url: `https://arxiv.org/abs/${encodeURIComponent(cleanId)}`,
+        label: "arXiv ↗",
+        isArxiv: true,
+        id: cleanId
+      };
+    }
+    if (obj.doi && !/^arXiv:/i.test(obj.doi)) {
+      return {
+        url: `https://doi.org/${encodeURIComponent(obj.doi)}`,
+        label: "DOI ↗",
+        isArxiv: false,
+        id: obj.doi
+      };
+    }
+    return null;
+  }
+
+  function renderReviewBadgeHTML(status) {
+    const st = status || "needs_manual_review";
+    if (st === "verified") return "";
+    return `<span class="badge-review" title="${state.lang === "zh" ? "数据来源于原文提取，晶体归属与数值仍需人工核查" : "Extracted from source PDFs; crystal attribution & values require manual review"}">⚠️ ${state.lang === "zh" ? "需人工核查" : "Needs Manual Review"}</span>`;
+  }
+
+  function renderReviewBannerHTML(status) {
+    const st = status || "needs_manual_review";
+    if (st === "verified") return "";
+    return `<div class="review-notice-banner">⚠️ ${state.lang === "zh"
+      ? "<strong>需人工核查：</strong>数据来源于原文 PDF 提取，晶体归属与数值仍需人工复核确认。"
+      : "<strong>Needs Manual Review:</strong> Extracted from source PDFs; crystal attribution &amp; values require manual verification."}</div>`;
+  }
+
+  function getSampleFormMeta(sf) {
+    switch (sf) {
+      case "single_crystal":
+        return { cls: "badge-sf-single_crystal", en: "Single Crystal", zh: "单晶", group: "single_crystal" };
+      case "polycrystal":
+        return { cls: "badge-sf-polycrystal", en: "Polycrystal", zh: "多晶", group: "polycrystal" };
+      case "textured_polycrystal":
+        return { cls: "badge-sf-polycrystal", en: "Textured Poly", zh: "织构多晶", group: "polycrystal" };
+      case "eutectic_composite":
+        return { cls: "badge-sf-polycrystal", en: "Composite", zh: "共晶复合", group: "polycrystal" };
+      case "thin_film":
+        return { cls: "badge-sf-thin_film", en: "Thin Film", zh: "薄膜", group: "thin_film" };
+      case "tilted_multilayer":
+        return { cls: "badge-sf-thin_film", en: "Multilayer", zh: "多层膜", group: "thin_film" };
+      case "theoretical_model":
+        return { cls: "badge-sf-theoretical_model", en: "Theoretical", zh: "理论计算", group: "theoretical_model" };
+      default:
+        return { cls: "badge-sf-other", en: sf || "Other", zh: sf || "其他", group: "other" };
+    }
+  }
+
+  // Scientific Mathematical Symbol Renderer (converts ASCII/LaTeX-style tensor strings to clean HTML)
+  function formatSubText(rawSub) {
+    let s = rawSub
+      .replace(/_/g, ",")
+      .replace(/\bparallel\b/g, "∥")
+      .replace(/\bperp\b/g, "⊥")
+      .replace(/\balpha\b/g, "α")
+      .replace(/\bbeta\b/g, "β")
+      .replace(/\bgamma\b/g, "γ")
+      .replace(/\btheta\b/g, "θ")
+      .replace(/\bkappa\b/g, "κ")
+      .replace(/\bsigma\b/g, "σ")
+      .replace(/\brho\b/g, "ρ")
+      .replace(/\bomega\b/g, "ω")
+      .replace(/\bDelta\b/g, "Δ")
+      .replace(/\bdelta\b/g, "δ")
+      .replace(/\btau\b/g, "τ")
+      .replace(/\bmu\b/g, "μ")
+      .replace(/in,plane/g, "in-plane")
+      .replace(/cross,plane/g, "cross-plane")
+      .replace(/out,of,plane/g, "out-of-plane")
+      .replace(/amorphous,limit/g, "amorphous")
+      .replace(/single,crystal/g, "sc")
+      .replace(/avg,zigzag,armchair/g, "avg")
+      .replace(/2w/g, "2ω");
+    // Italicize pure spatial/tensor indices (x, y, z, xx, yy, zz, xy, yx, zy, yz, zx, xz, ii, ij, a, b, c, aa, bb, cc, ab, cb, l)
+    if (/^(?:[xyzabc]{1,2}|ii|ij|ji|l|n|p|e|H)(?:,(?:[xyzabc]{1,2}|α|β))*$/.test(s)) {
+      return `<i>${s}</i>`;
+    }
+    if (/^(?:L|ph|tot|e|mag),([xyzabc]{1,2})$/.test(s)) {
+      return s.replace(/,([xyzabc]{1,2})$/, ",<i>$1</i>");
+    }
+    return s;
+  }
+
+  function formatMathToken(tok) {
+    // Normalize common composite products like z_xy*T, z_T*T, Z_ANE*T, z_xyT, Z_perp*T
+    const ztMatch = tok.match(/^([zZ])_([A-Za-z0-9,]+)\*?T$/);
+    if (ztMatch) {
+      return `<i>${ztMatch[1]}</i><sub>${formatSubText(ztMatch[2])}</sub><i>T</i>`;
+    }
+    if (tok === "grad_T^2") return `(∇<i>T</i>)<sup>2</sup>`;
+    if (tok === "grad_T") return `∇<i>T</i>`;
+
+    // Replace Greek letter names as leading base or standalone
+    let t = tok
+      .replace(/\bDelta_/g, "Δ")
+      .replace(/\bDelta(?=T|\b)/g, "Δ")
+      .replace(/\bkappa\b|(?<=^|[^A-Za-z])kappa(?=_|\^|$)/g, "κ")
+      .replace(/\bsigma\b|(?<=^|[^A-Za-z])sigma(?=_|\^|$)/g, "σ")
+      .replace(/\brho\b|(?<=^|[^A-Za-z])rho(?=_|\^|$)/g, "ρ")
+      .replace(/\balpha\b|(?<=^|[^A-Za-z])alpha(?=_|\^|$)/g, "α")
+      .replace(/\bbeta\b|(?<=^|[^A-Za-z])beta(?=_|\^|$)/g, "β")
+      .replace(/\bgamma\b|(?<=^|[^A-Za-z])gamma(?=_|\^|$)/g, "γ")
+      .replace(/\btheta\b|(?<=^|[^A-Za-z])theta(?=_|\^|$)/g, "θ")
+      .replace(/\btau\b|(?<=^|[^A-Za-z])tau(?=_|\^|$)/g, "τ")
+      .replace(/\bomega\b|(?<=^|[^A-Za-z])omega(?=_|\^|$)/g, "ω")
+      .replace(/\beta\b|(?<=^|[^A-Za-z])eta(?=_|\^|$)/g, "η")
+      .replace(/\bnu\b|(?<=^|[^A-Za-z])nu(?=_|\^|$)/g, "ν")
+      .replace(/\bmu\b|(?<=^|[^A-Za-z])mu(?=_|\^|$)/g, "μ")
+      .replace(/\bPi\b|(?<=^|[^A-Za-z])Pi(?=_|\^|$)/g, "Π")
+      .replace(/\bSigma\b|(?<=^|[^A-Za-z])Sigma(?=_|\^|$)/g, "Σ");
+
+    // Standalone trailing subscript after ')' or '|', e.g. (σ/τ)_xx or |S|_max
+    let leadSub = t.match(/^_([A-Za-z0-9,_\-∥⊥αβγθκσρωΔδτμ]+)$/);
+    if (leadSub) {
+      return `<sub>${formatSubText(leadSub[1])}</sub>`;
+    }
+
+    // Pattern: base^sup_sub or base_sub^sup or base_sub or base^sup
+    let m = t.match(/^([Δ]?[A-Za-zκσραβγθτωηνμΠΣ]+)\^([A-Za-z0-9+\-]+)_([A-Za-z0-9,_\-∥⊥αβγθκσρωΔδτμ]+)$/);
+    if (m) {
+      const base = /^[A-ZκσραβγθτωηνμΠΣ]$|^ZT$|^Δ[A-Za-zκσραβγθτωηνμΠΣ]$/.test(m[1]) ? `<i>${m[1]}</i>` : m[1];
+      return `${base.replace("<i>Δ", "Δ<i>")}<sub>${formatSubText(m[3])}</sub><sup>${m[2]}</sup>`;
+    }
+    m = t.match(/^([Δ]?[A-Za-zκσραβγθτωηνμΠΣ]+)_([A-Za-z0-9,_\-∥⊥αβγθκσρωΔδτμ]+)\^([A-Za-z0-9+\-]+)$/);
+    if (m) {
+      const base = /^[A-ZκσραβγθτωηνμΠΣ]$|^ZT$|^Δ[A-Za-zκσραβγθτωηνμΠΣ]$/.test(m[1]) ? `<i>${m[1]}</i>` : m[1];
+      return `${base.replace("<i>Δ", "Δ<i>")}<sub>${formatSubText(m[2])}</sub><sup>${m[3]}</sup>`;
+    }
+    m = t.match(/^([Δ]?[A-Za-zκσραβγθτωηνμΠΣ]+)_([A-Za-z0-9,_\-∥⊥αβγθκσρωΔδτμ]+)$/);
+    if (m) {
+      const b = m[1];
+      let baseHtml = b;
+      if (/^(?:[A-Za-zκσραβγθτωηνμ]|ZT)$/.test(b)) baseHtml = `<i>${b}</i>`;
+      else if (/^Δ[A-Za-zκσραβγθτωηνμ]$/.test(b)) baseHtml = `Δ<i>${b.slice(1)}</i>`;
+      return `${baseHtml}<sub>${formatSubText(m[2])}</sub>`;
+    }
+    m = t.match(/^([Δ]?[A-Za-zκσραβγθτωηνμΠΣ]+)\^([A-Za-z0-9+\-]+)$/);
+    if (m) {
+      const b = m[1];
+      const baseHtml = /^(?:[A-Za-zκσραβγθτωηνμ]|ZT)$/.test(b) ? `<i>${b}</i>` : b;
+      return `${baseHtml}<sup>${m[2]}</sup>`;
+    }
+    if (/^(?:[SRTBQPVUNGEIH]|ZT|κ|σ|ρ|α|β|γ|θ|τ|ω|η|ν|μ)$/.test(t)) {
+      return `<i>${t}</i>`;
+    }
+    if (/^Δ[A-Za-zκσραβγθτωηνμ]$/.test(t)) {
+      return `Δ<i>${t.slice(1)}</i>`;
+    }
+    return t;
+  }
+
+  function formatTensorHTML(raw) {
+    if (!raw) return "—";
+    let s = esc(raw).trim();
+    // Normalize known composite strings before tokenizing
+    s = s.replace(/\bz_xy\s+T\b/g, "z_xy*T")
+         .replace(/\bz_T\s+T\b/g, "z_T*T")
+         .replace(/\btan_theta_H\b/g, "tan θ_H")
+         .replace(/\bgrad_T\^2\b/g, "grad_T^2")
+         .replace(/\bgrad_T\b/g, "grad_T");
+
+    // Tokenize preserving delimiters: spaces, /, (, ), =, +, -, *, |, <, >
+    const parts = s.split(/(\s+|\/|\(|\)|=|\+|\||&lt;|&gt;|(?<=[A-Za-z0-9\)\]])-(?=[A-Za-z0-9\(\[]))/);
+    const out = parts.map((p) => {
+      if (!p) return "";
+      if (p === "-") return " − ";
+      if (p === "=") return " = ";
+      if (p === "+") return " + ";
+      if (p === "&lt;") return " < ";
+      if (p === "&gt;") return " > ";
+      if (/^[\s/()|]+$/.test(p)) return p;
+      // Handle inner '*' unless it's z_...*T
+      if (p.includes("*") && !/^[zZ]_[A-Za-z0-9,]+\*T$/.test(p)) {
+        return p.split("*").map((sub) => formatMathToken(sub)).join("·");
+      }
+      return formatMathToken(p);
+    }).join("");
+    return `<span class="math-expr">${out}</span>`;
+  }
+
+  function formatAxisHTML(axis) {
+    if (!axis) return "";
+    let s = esc(axis);
+    s = s.replace(/\bgrad_T_AEE\b/g, "∇<i>T</i><sub>AEE</sub>")
+         .replace(/\bgrad_T\b/g, "∇<i>T</i>")
+         .replace(/\bmu_0\*H\b/g, "<i>μ</i><sub>0</sub><i>H</i>")
+         .replace(/\bmu_0\b/g, "<i>μ</i><sub>0</sub>")
+         .replace(/\|\|/g, "∥")
+         .replace(/\bperp\b/g, "⊥")
+         .replace(/\bGamma\b/g, "Γ")
+         .replace(/\bDelta\b/g, "Δ")
+         .replace(/\btheta\b/g, "<i>θ</i>")
+         .replace(/\bV_T\b/g, "<i>V</i><sub>T</sub>")
+         .replace(/\bV_H\b/g, "<i>V</i><sub>H</sub>")
+         .replace(/\bE_M\b/g, "<i>E</i><sub>M</sub>")
+         .replace(/\bE_y\b/g, "<i>E</i><sub><i>y</i></sub>")
+         .replace(/\bJ_c\b/g, "<i>J</i><sub>c</sub>")
+         .replace(/\bn_H\b/g, "<i>n</i><sub>H</sub>")
+         .replace(/\bB\s*=\s*0\b/g, "<i>B</i> = 0")
+         .replace(/\bB\s*=\s*(-?\d+(?:\.\d+)?)\s*T\b/g, "<i>B</i> = $1 T");
+    return s;
+  }
+
+  function formatPropName(p) {
+    const item = PROP_LABELS[p];
+    if (!item) return p || "—";
+    return item[state.lang] || item.en;
+  }
+
+  function formatPropNameHTML(p) {
+    const item = PROP_LABELS_HTML[p];
+    if (!item) return esc(p || "—");
+    return item[state.lang] || item.en;
+  }
+
+  function formatUnitDisplay(u) {
+    if (!u) return "—";
+    const info = DATA.unitsOntology[u];
+    return info ? info.symbol_display : u;
+  }
+
+  function formatNum(v) {
+    if (v === null || v === undefined || Number.isNaN(v)) return "—";
+    const abs = Math.abs(v);
+    if (abs !== 0 && (abs >= 1e5 || abs < 1e-3)) return v.toExponential(2);
+    if (Number.isInteger(v)) return String(v);
+    return Number(v.toPrecision(4)).toString();
+  }
+
+  function excelThreeColor(pct) {
+    // Exact reproduction of Excel's #F8696B (0.0) -> #FFEB84 (0.5) -> #63BE7B (1.0)
+    const p = Math.max(0, Math.min(1, pct ?? 0.5));
+    let r, g, b;
+    if (p <= 0.5) {
+      const t = p / 0.5;
+      r = Math.round(248 + (255 - 248) * t);
+      g = Math.round(105 + (235 - 105) * t);
+      b = Math.round(107 + (132 - 107) * t);
+    } else {
+      const t = (p - 0.5) / 0.5;
+      r = Math.round(255 + (99 - 255) * t);
+      g = Math.round(235 + (190 - 235) * t);
+      b = Math.round(132 + (123 - 132) * t);
+    }
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Element counts across records
+  const elementRecordCounts = {};
+  const elementMaterialCounts = {};
+  DATA.records.forEach((r) => {
+    (r.elements || []).forEach((e) => {
+      elementRecordCounts[e] = (elementRecordCounts[e] || 0) + 1;
+    });
+  });
+  DATA.materials.forEach((m) => {
+    (m.elements || []).forEach((e) => {
+      elementMaterialCounts[e] = (elementMaterialCounts[e] || 0) + 1;
+    });
+  });
+
+  // Build Periodic Table
+  function renderPeriodicTable() {
+    const grid = document.getElementById("ptable-grid");
+    if (!grid) return;
+    const cellMap = {};
+    PTABLE_ELEMENTS.forEach(([z, sym, row, col]) => {
+      cellMap[`${row}-${col}`] = { z, sym };
+    });
+    let html = "";
+    for (let r = 1; r <= 9; r++) {
+      if (r === 7) continue; // Compact 8-row visual with lanthanides/actinides separated
+      for (let c = 1; c <= 18; c++) {
+        if (r === 8 && c === 2) {
+          html += `<div class="ptable-spacer" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-muted)">La–Lu</div>`;
+          continue;
+        }
+        if (r === 9 && c === 2) {
+          html += `<div class="ptable-spacer" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-muted)">Ac–Pu</div>`;
+          continue;
+        }
+        const item = cellMap[`${r}-${c}`];
+        if (!item) {
+          html += `<div class="ptable-spacer"></div>`;
+          continue;
+        }
+        const matCnt = elementMaterialCounts[item.sym] || 0;
+        const recCnt = elementRecordCounts[item.sym] || 0;
+        const avail = matCnt > 0;
+        const sel = state.selectedElements.has(item.sym);
+        const title = avail
+          ? `${item.sym} (Z=${item.z}): ${matCnt} materials, ${recCnt} records`
+          : `${item.sym} (Z=${item.z}): 0 records`;
+        html += `<div class="el-cell ${avail ? "available" : ""} ${sel ? "selected" : ""}" data-el="${item.sym}" data-avail="${avail ? "1" : "0"}" title="${esc(title)}">
+          <span class="el-num">${item.z}</span>
+          <span class="el-sym">${item.sym}</span>
+          <span class="el-cnt">${avail ? matCnt : ""}</span>
+        </div>`;
+      }
+    }
+    grid.innerHTML = html;
+
+    grid.querySelectorAll(".el-cell.available").forEach((el) => {
+      el.addEventListener("click", () => {
+        const sym = el.getAttribute("data-el");
+        if (state.selectedElements.has(sym)) state.selectedElements.delete(sym);
+        else state.selectedElements.add(sym);
+        state.page = 1;
+        renderPeriodicTable();
+        applyFilters();
+      });
+    });
+
+    const badge = document.getElementById("selected-el-summary");
+    if (badge) {
+      if (state.selectedElements.size === 0) {
+        badge.textContent = state.lang === "zh" ? "未选元素（点击元素格子即可筛选）" : "No elements selected (click tiles to filter)";
+      } else {
+        const joiner = state.elMatchMode === "AND" ? " + " : " | ";
+        badge.innerHTML = `<strong>${Array.from(state.selectedElements).join(joiner)}</strong>`;
+      }
+    }
+  }
+
+  // Populate select dropdowns dynamically
+  function populateSelects() {
+    const fillSelect = (id, values, formatter) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const counts = {};
+      DATA.records.forEach((r) => {
+        const k = r[values] || "";
+        if (k) counts[k] = (counts[k] || 0) + 1;
+      });
+      const sorted = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      const current = sel.value;
+      const allText = state.lang === "zh" ? "全部" : "All";
+      sel.innerHTML = `<option value="">${allText} (${sorted.length})</option>` +
+        sorted.map((k) => `<option value="${esc(k)}">${esc(formatter ? formatter(k) : k)} (${counts[k]})</option>`).join("");
+      sel.value = current;
+    };
+
+    fillSelect("f-track", "research_track");
+    fillSelect("f-prop", "property_name", formatPropName);
+    fillSelect("f-class", "material_class");
+    fillSelect("f-crystal", "crystal_system");
+    fillSelect("f-form", "sample_form");
+    fillSelect("f-method", "method_type");
+  }
+
+  function renderActiveFilterChips() {
+    const bar = document.getElementById("active-filter-chips");
+    if (!bar) return;
+    const chips = [];
+    if (state.exactMaterial) {
+      chips.push(`<span class="active-filter-chip">
+        <span>${state.lang === "zh" ? "精确材料" : "Exact Material"}: <strong>${formatFormulaHTML(state.exactMaterial)}</strong></span>
+        <button class="active-filter-chip-close" type="button" data-clear-chip="material" title="Remove filter">✕</button>
+      </span>`);
+    }
+    if (state.exactPaper) {
+      chips.push(`<span class="active-filter-chip">
+        <span>${state.lang === "zh" ? "精确文献" : "Exact Paper"}: <strong>${esc(state.exactPaper.label)}</strong></span>
+        <button class="active-filter-chip-close" type="button" data-clear-chip="paper" title="Remove filter">✕</button>
+      </span>`);
+    }
+    if (chips.length === 0) {
+      bar.style.display = "none";
+      bar.innerHTML = "";
+    } else {
+      bar.style.display = "flex";
+      bar.innerHTML = chips.join("");
+      bar.querySelectorAll("[data-clear-chip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const which = btn.getAttribute("data-clear-chip");
+          if (which === "material") state.exactMaterial = null;
+          if (which === "paper") state.exactPaper = null;
+          state.page = 1;
+          applyFilters();
+        });
+      });
+    }
+  }
+
+  // Apply Explorer filters & sorting
+  function applyFilters() {
+    const q = state.q.trim().toLowerCase();
+    const tMin = state.tMin !== "" ? parseFloat(state.tMin) : null;
+    const tMax = state.tMax !== "" ? parseFloat(state.tMax) : null;
+    const bMin = state.bMin !== "" ? parseFloat(state.bMin) : null;
+    const bMax = state.bMax !== "" ? parseFloat(state.bMax) : null;
+    const selEls = Array.from(state.selectedElements);
+
+    const res = DATA.records.filter((r) => {
+      if (state.exactMaterial && r.material_formula !== state.exactMaterial) return false;
+      if (state.exactPaper) {
+        const ep = state.exactPaper;
+        if (ep.doi) {
+          if (r.doi !== ep.doi) return false;
+        } else if (ep.arxiv_id) {
+          const rArx = r.arxiv_id || (r.doi && /^arXiv:/i.test(r.doi) ? r.doi.replace(/^arXiv:/i, "") : null);
+          if (rArx !== ep.arxiv_id) return false;
+        } else if (ep.sha256) {
+          if (r.sha256 !== ep.sha256) return false;
+        } else if (ep.first_author) {
+          if (r.first_author !== ep.first_author || (ep.year && r.year !== ep.year)) return false;
+        }
+      }
+      if (selEls.length > 0) {
+        const rEls = r.elements || [];
+        if (state.elMatchMode === "AND") {
+          if (!selEls.every((e) => rEls.includes(e))) return false;
+        } else {
+          if (!selEls.some((e) => rEls.includes(e))) return false;
+        }
+      }
+      if (state.track && r.research_track !== state.track) return false;
+      if (state.prop && r.property_name !== state.prop) return false;
+      if (state.matClass && r.material_class !== state.matClass) return false;
+      if (state.crystal && r.crystal_system !== state.crystal) return false;
+      if (state.form && r.sample_form !== state.form) return false;
+      if (state.method && r.method_type !== state.method) return false;
+      if (state.primaryOnly && r.is_compilation) return false;
+
+      if (tMin !== null && (r.temperature_k === null || r.temperature_k < tMin)) return false;
+      if (tMax !== null && (r.temperature_k === null || r.temperature_k > tMax)) return false;
+      if (bMin !== null && (r.magnetic_field_t === null || Math.abs(r.magnetic_field_t) < bMin)) return false;
+      if (bMax !== null && (r.magnetic_field_t === null || Math.abs(r.magnetic_field_t) > bMax)) return false;
+
+      if (q) {
+        const hay = [
+          r.material_formula, r.tensor_component, r.axis_or_orientation,
+          r.space_group, r.point_group, r.first_author, r.doi, r.arxiv_id,
+          r.effect_mechanism, r.verbatim_quote, r.notes, r.claim_id
+        ].filter(Boolean).join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    // Sort
+    const key = state.sortKey;
+    const dir = state.sortDir === "asc" ? 1 : -1;
+    res.sort((a, b) => {
+      if (key === "value") {
+        if (
+          a.property_name === b.property_name &&
+          a.si_unit && a.si_unit === b.si_unit &&
+          a.si_value !== null && a.si_value !== undefined &&
+          b.si_value !== null && b.si_value !== undefined
+        ) {
+          return (a.si_value - b.si_value) * dir;
+        }
+      }
+      const va = a[key];
+      const vb = b[key];
+      if (va === null || va === undefined || va === "") return 1;
+      if (vb === null || vb === undefined || vb === "") return -1;
+      if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
+      return String(va).localeCompare(String(vb)) * dir;
+    });
+
+    state.filteredRecords = res;
+    renderActiveFilterChips();
+    updateKPIs();
+    renderColorLegend();
+    renderExplorerTable();
+  }
+
+  function updateKPIs() {
+    const recs = state.filteredRecords;
+    const uniqMats = new Set(recs.map((r) => r.material_formula)).size;
+    const uniqPapers = new Set(recs.map((r) => r.doi || r.sha256)).size;
+    const expCnt = recs.filter((r) => r.method_type === "experimental").length;
+    const dftCnt = recs.filter((r) => r.method_type === "dft_boltzmann").length;
+
+    document.getElementById("kpi-val-records").innerHTML = `${recs.length} <span style="font-size:13px;color:var(--text-muted)">/ ${DATA.meta.totalRecords}</span>`;
+    document.getElementById("kpi-val-materials").innerHTML = `${uniqMats} <span style="font-size:13px;color:var(--text-muted)">/ ${DATA.meta.uniqueMaterials}</span>`;
+    document.getElementById("kpi-val-papers").innerHTML = `${uniqPapers} <span style="font-size:13px;color:var(--text-muted)">/ ${DATA.meta.totalPapers}</span>`;
+    const zeroFieldGonioCount = Object.values(MATERIAL_PROFILES).filter((p) => p.isZeroFieldGoniopolar).length;
+    document.getElementById("kpi-val-goniopolar").textContent = zeroFieldGonioCount;
+    document.getElementById("kpi-val-methods").innerHTML = `${expCnt} <span style="font-size:13px;color:var(--text-muted)">Exp</span> · ${dftCnt} <span style="font-size:13px;color:var(--text-muted)">DFT</span>`;
+
+    document.getElementById("tab-cnt-explorer").textContent = recs.length;
+    document.getElementById("tab-cnt-materials").textContent = DATA.materials.length;
+    document.getElementById("tab-cnt-papers").textContent = DATA.papers.length;
+  }
+
+  function renderColorLegend() {
+    const bar = document.getElementById("color-legend-bar");
+    if (!bar) return;
+    if (state.colorMode === "smart") {
+      bar.innerHTML = `<div class="legend-items">
+        <strong>${state.lang === "zh" ? "Value 物理智能着色图例：" : "Smart Physics Value Coloring:"}</strong>
+        <span class="legend-swatch"><span class="dot" style="background:var(--accent-coral)"></span> ${state.lang === "zh" ? `<span class="math-expr"><i>p</i></span> 型正热电势 (<span class="math-expr">+<i>S</i></span> / +Nernst)` : `<span class="math-expr"><i>p</i></span>-type (<span class="math-expr">+<i>S</i></span> / +Nernst)`}</span>
+        <span class="legend-swatch"><span class="dot" style="background:var(--accent-primary)"></span> ${state.lang === "zh" ? `<span class="math-expr"><i>n</i></span> 型负热电势 (<span class="math-expr">−<i>S</i></span> / −Nernst)` : `<span class="math-expr"><i>n</i></span>-type (<span class="math-expr">−<i>S</i></span> / −Nernst)`}</span>
+        <span class="legend-swatch"><span class="dot" style="background:var(--accent-emerald)"></span> ${state.lang === "zh" ? "标量输运量：仅在【同一物理量 + 同一单位】内部计算分位数进度条" : "Scalars: Percentile bar strictly within same (Property + Unit)"}</span>
+      </div>`;
+    } else if (state.colorMode === "prop") {
+      bar.innerHTML = `<div class="legend-items">
+        <strong>${state.lang === "zh" ? "同物理量-同单位三色刻度：" : "Within-(Property + Unit) 3-Color Scale:"}</strong>
+        <span class="legend-swatch"><span class="dot" style="background:#F8696B"></span> Min (0%)</span>
+        <span class="legend-swatch"><span class="dot" style="background:#FFEB84"></span> Median (P50)</span>
+        <span class="legend-swatch"><span class="dot" style="background:#63BE7B"></span> Max (100%)</span>
+        <span style="color:var(--text-muted)">${state.lang === "zh" ? "（消除了不同量纲混合导致的伪高低对比）" : "(Eliminates cross-unit distortion)"}</span>
+      </div>`;
+    } else {
+      bar.innerHTML = `<div class="legend-items">
+        <strong>${state.lang === "zh" ? "Excel 原始三色刻度复现：" : "Excel Raw Sheet 3-Color Scale:"}</strong>
+        <span class="legend-swatch"><span class="dot" style="background:#F8696B"></span> Min (−3000)</span>
+        <span class="legend-swatch"><span class="dot" style="background:#FFEB84"></span> P50 (~3)</span>
+        <span class="legend-swatch"><span class="dot" style="background:#63BE7B"></span> Max (1.6×10⁷)</span>
+        <span style="color:var(--accent-amber)">${state.lang === "zh" ? "⚠️ 注意：原始 Excel 模式混合了不同物理量与单位，建议使用物理智能着色" : "⚠️ Mixes heterogeneous units; Smart Physics Mode is recommended"}</span>
+      </div>`;
+    }
+  }
+
+  function renderValueCell(r) {
+    const valStr = formatNum(r.value) + (r.value_uncertainty !== null ? ` ± ${formatNum(r.value_uncertainty)}` : "");
+    if (state.colorMode === "smart") {
+      if (r.is_signed_polarity && r.value !== null && r.value !== 0) {
+        const isP = r.value > 0;
+        const pct = Math.round((r.prop_pct ?? 0.5) * 100);
+        const barColor = isP ? "#fb7185" : "#38bdf8";
+        return `<div class="val-box">
+          <div class="val-num-row">
+            <span style="color:${isP ? "var(--ptype-fg)" : "var(--ntype-fg)"}">${r.value > 0 ? "+" : ""}${esc(valStr)}</span>
+            <span class="badge ${isP ? "badge-ptype" : "badge-ntype"}">${isP ? "p+" : "n−"}</span>
+          </div>
+          <div class="val-heatbar-track" title="Within-(${esc(r.property_name)}, ${esc(r.unit)}) percentile: ${pct}%">
+            <div class="val-heatbar-fill" style="width:${Math.max(6, pct)}%;background:${barColor}"></div>
+          </div>
+        </div>`;
+      }
+      const pct = Math.round((r.prop_pct ?? 0.5) * 100);
+      return `<div class="val-box">
+        <div class="val-num-row">
+          <span>${esc(valStr)}</span>
+          <span style="font-size:10px;color:var(--text-muted)">P${pct}</span>
+        </div>
+        <div class="val-heatbar-track" title="Within-(${esc(r.property_name)}, ${esc(r.unit)}) percentile: ${pct}%">
+          <div class="val-heatbar-fill" style="width:${Math.max(6, pct)}%;background:var(--accent-emerald)"></div>
+        </div>
+      </div>`;
+    }
+
+    const pct = state.colorMode === "prop" ? (r.prop_pct ?? 0.5) : (r.global_pct ?? 0.5);
+    const bg = excelThreeColor(pct);
+    return `<div style="background:${bg};color:#0f172a;padding:4px 8px;border-radius:5px;font-family:var(--font-mono);font-weight:700;display:inline-block;min-width:96px;text-align:right" title="Percentile: ${Math.round(pct * 100)}%">
+      ${esc(valStr)}
+    </div>`;
+  }
+
+  function renderExplorerTable() {
+    const tbody = document.getElementById("explorer-tbody");
+    const pageInfo = document.getElementById("page-info");
+    if (!tbody) return;
+
+    const total = state.filteredRecords.length;
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const start = (state.page - 1) * state.pageSize;
+    const slice = state.filteredRecords.slice(start, start + state.pageSize);
+
+    if (slice.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:36px;color:var(--text-muted)">
+        ${state.lang === "zh" ? "没有匹配的记录，请尝试放宽筛选条件或重置筛选器。" : "No matching records found. Try relaxing or resetting filters."}
+      </td></tr>`;
+    } else {
+      tbody.innerHTML = slice.map((r) => {
+        const condParts = [];
+        if (r.temperature_k !== null) condParts.push(`<span class="math-expr"><i>T</i></span>=${formatNum(r.temperature_k)} K`);
+        if (r.magnetic_field_t !== null) condParts.push(`<span class="math-expr"><i>B</i></span>=${r.magnetic_field_t > 0 ? "+" : ""}${formatNum(r.magnetic_field_t)} T`);
+        if (r.tilt_angle_deg !== null) condParts.push(`<span class="math-expr"><i>θ</i></span>=${formatNum(r.tilt_angle_deg)}°`);
+        if (r.strain_percent !== null) condParts.push(`<span class="math-expr"><i>ε</i></span>=${formatNum(r.strain_percent)}%`);
+
+        return `<tr data-rec-id="${r.id}">
+          <td class="mono" style="color:var(--text-muted);font-size:11.5px">#${r.id}</td>
+          <td class="formula-cell">${formatFormulaHTML(r.material_formula)}
+            ${r.space_group ? `<div style="font-size:10.5px;font-weight:400;color:var(--text-muted)">${esc(r.crystal_system)} · ${formatSpaceGroupHTML(r.space_group)}</div>` : `<div style="font-size:10.5px;font-weight:400;color:var(--text-muted)">${esc(r.crystal_system)}</div>`}
+          </td>
+          <td><span class="badge">${esc(r.research_track)}</span></td>
+          <td>
+            <div style="font-weight:600">${formatPropNameHTML(r.property_name)}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${esc(r.effect_mechanism)}</div>
+          </td>
+          <td>
+            <span class="tensor-sym">${formatTensorHTML(r.tensor_component)}</span>
+            ${r.axis_or_orientation ? `<div style="font-size:10.5px;color:var(--text-muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.axis_or_orientation)}">${formatAxisHTML(r.axis_or_orientation)}</div>` : ""}
+          </td>
+          <td>${renderValueCell(r)}</td>
+          <td class="mono" style="font-size:12px">${esc(formatUnitDisplay(r.unit))}</td>
+          <td class="mono" style="font-size:11.5px">${condParts.length ? condParts.join(" · ") : "—"}</td>
+          <td>
+            <span class="badge">${esc(r.method_type)}</span>
+            ${r.is_compilation ? `<span class="badge" title="Compiled from review/table citing primary ref">Comp.</span>` : ""}
+          </td>
+          <td style="font-size:12px;white-space:nowrap">
+            <div>${esc(r.first_author || "—")} (${r.year || "—"})</div>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:2px">
+              <span style="font-size:10.5px;color:var(--accent-emerald)">p.${r.page || "?"} Quote</span>
+              ${renderReviewBadgeHTML(r.verification_status)}
+            </div>
+          </td>
+        </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll("tr[data-rec-id]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const id = parseInt(tr.getAttribute("data-rec-id"), 10);
+          const rec = DATA.records.find((x) => x.id === id);
+          if (rec) openProvenanceDrawer(rec);
+        });
+      });
+    }
+
+    if (pageInfo) {
+      pageInfo.textContent = total === 0
+        ? "0 / 0"
+        : `${start + 1}–${Math.min(total, start + state.pageSize)} / ${total} (${state.lang === "zh" ? "第" : "Page"} ${state.page}/${totalPages})`;
+    }
+    document.getElementById("btn-prev-page").disabled = state.page <= 1;
+    document.getElementById("btn-next-page").disabled = state.page >= totalPages;
+    const jumpIn = document.getElementById("page-jump-input");
+    if (jumpIn) {
+      jumpIn.max = String(totalPages);
+      jumpIn.placeholder = `1–${totalPages}`;
+    }
+  }
+
+  // Provenance & Verbatim Grounding Drawer
+  function openProvenanceDrawer(r, fromDossierFormula) {
+    const drawer = document.getElementById("provenance-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    const body = document.getElementById("drawer-body");
+    const title = document.getElementById("drawer-title");
+    if (!drawer || !body) return;
+
+    state.lastDossierFormula = fromDossierFormula || null;
+    const backBtn = document.getElementById("btn-drawer-back");
+    if (backBtn) {
+      backBtn.style.display = state.lastDossierFormula ? "inline-flex" : "none";
+      backBtn.textContent = I18N[state.lang].drawer_back;
+    }
+
+    window.history.replaceState(null, "", `#record=${encodeURIComponent(r.claim_id)}`);
+    title.innerHTML = `<span style="color:var(--accent-primary)">${formatFormulaHTML(r.material_formula)}</span> · <span class="tensor-sym">${formatTensorHTML(r.tensor_component)}</span> ${renderReviewBadgeHTML(r.verification_status)}`;
+
+    const mpUrl = `https://next-gen.materialsproject.org/materials?formula=${encodeURIComponent(r.material_formula)}`;
+    const scholarUrl = `https://scholar.google.com/scholar?q=${encodeURIComponent((r.material_formula || "") + " " + (r.doi || r.arxiv_id || r.first_author || "thermoelectric"))}`;
+    const paperLink = getPaperLink(r);
+    const shareUrl = `${window.location.origin}${window.location.pathname}#record=${encodeURIComponent(r.claim_id)}`;
+
+    const sfMeta = getSampleFormMeta(r.sample_form);
+    const bFieldStr = (r.magnetic_field_t !== null && r.magnetic_field_t !== undefined)
+      ? `${r.magnetic_field_t > 0 ? "+" : ""}${formatNum(r.magnetic_field_t)} T`
+      : "—";
+
+    const unc = r.uncertainty || {};
+    const hooksHtml = DATA.hooks.map((h) => `<div style="display:flex;align-items:flex-start;gap:7px;font-size:12px;margin-bottom:5px">
+      <span style="color:var(--accent-emerald);font-weight:700">✓</span>
+      <div><strong>${esc(h.name)}</strong>: <span style="color:var(--text-secondary)">${esc(h.desc)}</span></div>
+    </div>`).join("");
+
+    body.innerHTML = `
+      ${renderReviewBannerHTML(r.verification_status)}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" id="btn-copy-pid">🔗 ${state.lang === "zh" ? "复制持久引用链接 (PID)" : "Copy Persistent Link"}</button>
+        <button class="btn btn-sm" id="btn-copy-rec-json">{ } ${state.lang === "zh" ? "复制 JSON-LD 记录" : "Copy Record JSON-LD"}</button>
+        ${paperLink ? `<a class="btn btn-sm" href="${paperLink.url}" target="_blank" rel="noopener">📄 ${paperLink.isArxiv ? "arXiv ↗" : (state.lang === "zh" ? "DOI 原文 ↗" : "DOI ↗")}</a>` : ""}
+        <a class="btn btn-sm" href="${mpUrl}" target="_blank" rel="noopener">🧊 Materials Project ↗</a>
+        <a class="btn btn-sm" href="${scholarUrl}" target="_blank" rel="noopener">🎓 Scholar ↗</a>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv-item">
+          <div class="kv-k">Property & Tensor</div>
+          <div class="kv-v">${formatPropNameHTML(r.property_name)} · <span class="tensor-sym">${formatTensorHTML(r.tensor_component)}</span></div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Extracted Value (Canonical / SI)</div>
+          <div class="kv-v mono">${formatNum(r.value)}${r.value_uncertainty !== null ? " ± " + formatNum(r.value_uncertainty) : ""} ${esc(formatUnitDisplay(r.unit))}
+            ${r.si_value !== null && r.si_unit ? `<div style="font-size:11px;color:var(--text-muted)">SI: ${r.si_value.toExponential(3)} ${esc(r.si_unit)} (UCUM: ${esc(r.unit_ucum || "—")})</div>` : ""}
+          </div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Crystallography & Sample</div>
+          <div class="kv-v">${esc(r.crystal_system)} ${r.space_group ? `(${formatSpaceGroupHTML(r.space_group)})` : ""}${r.point_group ? ` · PG ${formatSpaceGroupHTML(r.point_group)}` : ""} <span class="badge-sf ${sfMeta.cls}">${esc(sfMeta[state.lang])}</span></div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Physical Conditions</div>
+          <div class="kv-v mono"><span class="math-expr"><i>T</i></span> = ${r.temperature_k ?? "—"} K | <span class="math-expr"><i>B</i></span> = ${bFieldStr} ${r.tilt_angle_deg !== null ? `| <span class="math-expr"><i>θ</i></span> = ${r.tilt_angle_deg}°` : ""}${r.strain_percent !== null ? ` | <span class="math-expr"><i>ε</i></span> = ${r.strain_percent}%` : ""}</div>
+        </div>
+        <div class="kv-item" style="grid-column: span 2">
+          <div class="kv-k">Orientation & Mechanism</div>
+          <div class="kv-v">${r.axis_or_orientation ? formatAxisHTML(r.axis_or_orientation) : "Principal / standard orientation"} · <span class="badge">${esc(r.effect_mechanism)}</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--accent-emerald);margin-bottom:6px">
+          📜 Verbatim PDF Grounding Evidence (Page ${r.page || "?"})
+        </div>
+        <div class="quote-box">
+          ${r.quote_preceding_10w ? `<span style="color:var(--text-muted)">…${esc(r.quote_preceding_10w)} </span>` : ""}
+          <span class="quote-highlight">${esc(r.verbatim_quote)}</span>
+          ${r.quote_following_10w ? `<span style="color:var(--text-muted)"> ${esc(r.quote_following_10w)}…</span>` : ""}
+        </div>
+        ${r.notes ? `<div style="margin-top:8px;font-size:12.5px;color:var(--text-secondary);background:var(--bg-elevated);padding:10px 12px;border-radius:6px"><strong>Curator / Extraction Note:</strong> ${esc(r.notes)}</div>` : ""}
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv-item" style="grid-column: span 2">
+          <div class="kv-k">Bibliographic Provenance (dcterms:source / DOI)</div>
+          <div class="kv-v" style="font-weight:500;font-size:12.5px">
+            ${esc(r.paper_title || r.dcterms_source || "—")}
+            ${r.dcterms_source ? `<div style="color:var(--text-secondary);margin-top:3px">${esc(r.dcterms_source)}</div>` : ""}
+            ${r.is_compilation && r.original_citation ? `<div style="color:var(--accent-amber);margin-top:4px;font-size:12px">↳ Primary Citation: ${esc(r.original_citation)}</div>` : ""}
+          </div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Persistent Claim PID (F1)</div>
+          <div class="kv-v mono" style="font-size:11.5px">${esc(r.pid)}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Source PDF SHA-256 Checksum</div>
+          <div class="kv-v mono" style="font-size:11px">${esc(r.sha256 ? r.sha256.slice(0, 24) + "…" : "—")}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">W3C PROV-O / DwC Status</div>
+          <div class="kv-v" style="font-size:11.5px">${esc(r.dwc_basisOfRecord)} · ${esc(r.source_modality || "text")} (${esc(r.notation_style || "prose")})</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Extraction Confidence</div>
+          <div class="kv-v mono" style="font-size:11.5px">Clarity: ${unc.value_clarity ?? "—"} | PDF: ${unc.pdf_quality ?? "—"}</div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-elevated);padding:12px 14px;border-radius:8px;border:1px solid var(--border-subtle)">
+        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--text-secondary);margin-bottom:8px">
+          Deterministic Domain Validation Hooks Passed (5/5)
+        </div>
+        ${hooksHtml}
+      </div>
+    `;
+
+    document.getElementById("btn-copy-pid").addEventListener("click", () => {
+      copyText(shareUrl);
+      showToast(state.lang === "zh" ? "已复制持久引用链接！" : "Persistent record URL copied!");
+    });
+
+    document.getElementById("btn-copy-rec-json").addEventListener("click", () => {
+      const ld = {
+        "@context": { "@vocab": "https://schema.org/", "prov": "http://www.w3.org/ns/prov#", "qudt": "http://qudt.org/schema/qudt/" },
+        "@type": "Observation",
+        "@id": shareUrl,
+        "identifier": r.pid,
+        "about": { "@type": "ChemicalSubstance", "name": r.material_formula },
+        "measuredProperty": r.property_name,
+        "tensorComponent": r.tensor_component,
+        "value": r.value,
+        "unitText": r.unit,
+        "unitCode": r.unit_ucum,
+        "prov:wasDerivedFrom": paperLink ? paperLink.url : r.sha256,
+        "verbatimQuote": r.verbatim_quote,
+        "page": r.page
+      };
+      copyText(JSON.stringify(ld, null, 2));
+      showToast(state.lang === "zh" ? "已复制 JSON-LD 元数据！" : "JSON-LD copied to clipboard!");
+    });
+
+    drawer.classList.add("open");
+    backdrop.classList.add("open");
+  }
+
+  function closeDrawer() {
+    document.getElementById("provenance-drawer").classList.remove("open");
+    document.getElementById("drawer-backdrop").classList.remove("open");
+    state.lastDossierFormula = null;
+    const backBtn = document.getElementById("btn-drawer-back");
+    if (backBtn) backBtn.style.display = "none";
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  // ========================================================================
+  // TAB 2: Material Dossiers — Classified by Material Type & Condition Tensors
+  // ========================================================================
+  const RECORDS_BY_MATERIAL = {};
+  DATA.records.forEach((r) => {
+    if (!RECORDS_BY_MATERIAL[r.material_formula]) RECORDS_BY_MATERIAL[r.material_formula] = [];
+    RECORDS_BY_MATERIAL[r.material_formula].push(r);
+  });
+
+  const MATERIAL_CATEGORIES = [
+    { id: "single_crystal", zh: "单晶", en: "Single Crystal" },
+    { id: "2d_layered", zh: "二维 / 层状", en: "2D & Layered" },
+    { id: "thin_film", zh: "薄膜", en: "Thin Film" },
+    { id: "multilayer", zh: "多层膜 / 异质结", en: "Multilayer / ATML" },
+    { id: "polycrystal_composite", zh: "多晶 / 复合", en: "Polycrystal / Composite" },
+    { id: "magnetic_topo", zh: "磁性 / 拓扑", en: "Magnetic / Topological" },
+    { id: "semiconductor_bulk", zh: "半导体", en: "Semiconductor" },
+    { id: "all", zh: "全部材料", en: "All Materials" }
+  ];
+
+  const LAYERED_2D_FORMULAS = new Set([
+    "MoS2","MoSe2","WS2","WSe2","ZrS2","ZrSe2","HfS2","HfSe2",
+    "GeS","GeSe","GeS2","GeSe2","SnS","SnSe","β-PdS2","β-PdSe2","β-PdTe2",
+    "CrPS4","CoNb3S6","EuCd2As2","NaSn2As2","YbMnBi2"
+  ]);
+
+  function getMaterialCategories(m) {
+    const fm = m.material_formula || "";
+    const forms = new Set(m.sample_forms || []);
+    const cls = m.primary_class || "";
+    const cats = new Set();
+    if (forms.has("single_crystal")) cats.add("single_crystal");
+    if (forms.has("tilted_multilayer") || cls === "multilayer") cats.add("multilayer");
+    if (forms.has("thin_film") && cls !== "multilayer") cats.add("thin_film");
+    if (forms.has("polycrystal") || forms.has("textured_polycrystal") || forms.has("eutectic_composite") || cls === "composite_eutectic") {
+      cats.add("polycrystal_composite");
+    }
+    const is2D =
+      cls === "layered_oxide" ||
+      /(graphene|graphyne|graphdiyne|graphenylene|germanene|janus|pentagonal|c-bpn|cbn)/i.test(fm) ||
+      LAYERED_2D_FORMULAS.has(fm);
+    if (is2D) cats.add("2d_layered");
+    if (["ferromagnet", "antiferromagnet", "topological_magnet"].includes(cls)) cats.add("magnetic_topo");
+    if (cls === "semiconductor") cats.add("semiconductor_bulk");
+    return cats;
+  }
+
+  function getRecordConditionBucket(r) {
+    const b = r.magnetic_field_t;
+    const th = r.tilt_angle_deg;
+    const st = r.strain_percent;
+    const mech = r.effect_mechanism || "";
+    if (b !== null && b !== undefined && b !== 0) return "b_nonzero";
+    if (st !== null && st !== undefined && st !== 0) return "ext";
+    if (th !== null && th !== undefined && th !== 0) return "ext";
+    if (mech === "tunneling_magneto_seebeck" || mech === "spin_valve_magneto_seebeck") return "ext";
+    if (b === null || b === undefined) return "b_unspec";
+    return "b_zero";
+  }
+
+  function getParamGroup(r) {
+    const p = r.property_name || "";
+    if (["seebeck_coefficient", "transverse_seebeck_coefficient", "anomalous_nernst_thermopower", "nernst_thermopower", "seebeck_anisotropy_difference", "seebeck_over_t"].includes(p)) {
+      return "S";
+    }
+    if (p === "thermal_conductivity") return "kappa";
+    if (p === "electrical_resistivity" || p === "electrical_conductivity") return "rho_sigma";
+    if (p === "zt" || p === "transverse_zt") return "ZT";
+    return "other";
+  }
+
+  const PARAM_GROUP_META = [
+    { key: "S", sym: "<i>S</i>" },
+    { key: "kappa", sym: "<i>κ</i>" },
+    { key: "rho_sigma", sym: "<i>ρ</i>/<i>σ</i>" },
+    { key: "ZT", sym: "<i>ZT</i>" },
+    { key: "other", sym: "···" }
+  ];
+
+  function extractShortAxisTag(r) {
+    const axis = (r.axis_or_orientation || "").toLowerCase();
+    const comp = (r.tensor_component || "").toLowerCase();
+    if (!axis) return "";
+    if (axis.includes("trigonal")) return "Trigonal";
+    if (axis.includes("binary")) return "Binary";
+    if (axis.includes("bisectrix")) return "Bisectrix";
+    if (axis.includes("cross-plane") || axis.includes("out-of-plane")) return "Out-of-Plane";
+    if (axis.includes("in-plane")) return "In-Plane";
+    if (axis.includes("zigzag")) return "Zigzag";
+    if (axis.includes("armchair")) return "Armchair";
+    if ((axis.includes("polycrystal") || axis.includes("isotropic")) && !comp.includes("iso") && !comp.includes("poly")) return "Poly";
+    if (/\b(?:a-axis|along a|parallel to a|\|\|\s*a|\[100\])\b/.test(axis) && !/(?:^|_)a(?:a)?$/.test(comp)) return "a-axis";
+    if (/\b(?:b-axis|along b|parallel to b|\|\|\s*b|\[010\])\b/.test(axis) && !/(?:^|_)b(?:b)?$/.test(comp)) return "b-axis";
+    if (/\b(?:c-axis|along c|parallel to c|\|\|\s*c|\[001\])\b/.test(axis) && !/(?:^|_)c(?:c)?$/.test(comp)) return "c-axis";
+    return "";
+  }
+
+  function formatCompactUnit(u) {
+    if (!u || u === "dimensionless") return "";
+    return formatUnitDisplay(u);
+  }
+
+  // Precompute enriched profile for each material (condition buckets, true B=0 goniopolarity, completeness score)
+  const MATERIAL_PROFILES = {};
+  DATA.materials.forEach((m) => {
+    const mrecs = RECORDS_BY_MATERIAL[m.material_formula] || [];
+    const buckets = { b_zero: [], b_nonzero: [], b_unspec: [], ext: [] };
+    const coreGroups = new Set();
+    const b0Seebeck = [];
+    mrecs.forEach((r) => {
+      const bk = getRecordConditionBucket(r);
+      buckets[bk].push(r);
+      const pg = getParamGroup(r);
+      if (pg !== "other") coreGroups.add(pg);
+      if (bk === "b_zero" && r.property_name === "seebeck_coefficient" && r.unit === "uV/K" && r.value !== null) {
+        b0Seebeck.push(r.value);
+      }
+    });
+    const isZeroFieldGoniopolar = typeof m.is_goniopolar_candidate === "boolean"
+      ? m.is_goniopolar_candidate
+      : (b0Seebeck.length >= 2 && Math.min(...b0Seebeck) < 0 && Math.max(...b0Seebeck) > 0);
+    const regimeCount =
+      (buckets.b_zero.length > 0 ? 1 : 0) +
+      (buckets.b_nonzero.length > 0 ? 1 : 0) +
+      (buckets.b_unspec.length > 0 ? 1 : 0) +
+      (buckets.ext.length > 0 ? 1 : 0);
+    const richnessScore = coreGroups.size * 26 + (regimeCount >= 2 ? 22 : 0) + (isZeroFieldGoniopolar ? 10 : 0) + Math.min(mrecs.length, 25);
+
+    MATERIAL_PROFILES[m.material_formula] = {
+      categories: getMaterialCategories(m),
+      buckets,
+      hasB: buckets.b_nonzero.length > 0,
+      hasExt: buckets.ext.length > 0,
+      isZeroFieldGoniopolar,
+      coreGroupCount: coreGroups.size,
+      richnessScore
+    };
+  });
+
+  function pickRepresentativeRecords(recs, maxItems) {
+    // Deduplicate by (tensor_component, shortAxis, field/angle/strain) preferring T ~ 300 K
+    const byKey = new Map();
+    recs.forEach((r) => {
+      if (r.value === null || r.value === undefined) return;
+      const ax = extractShortAxisTag(r);
+      const condSig = `${r.magnetic_field_t ?? ""}|${r.tilt_angle_deg ?? ""}|${r.strain_percent ?? ""}`;
+      const key = `${r.tensor_component}||${ax}||${condSig}`;
+      const prev = byKey.get(key);
+      const score = (rec) => {
+        if (rec.temperature_k === 300) return 0;
+        if (rec.temperature_k !== null) return Math.abs(rec.temperature_k - 300);
+        return 500;
+      };
+      if (!prev || score(r) < score(prev)) {
+        byKey.set(key, r);
+      }
+    });
+    const list = Array.from(byKey.values());
+    list.sort((a, b) => {
+      const ta = a.temperature_k === 300 ? 0 : 1;
+      const tb = b.temperature_k === 300 ? 0 : 1;
+      if (ta !== tb) return ta - tb;
+      return Math.abs(b.value) - Math.abs(a.value);
+    });
+    return {
+      items: list.slice(0, maxItems),
+      overflow: Math.max(0, list.length - maxItems)
+    };
+  }
+
+  function renderConditionRowsHTML(recs, condMode, maxGroups) {
+    const grouped = { S: [], kappa: [], rho_sigma: [], ZT: [], other: [] };
+    recs.forEach((r) => {
+      grouped[getParamGroup(r)].push(r);
+    });
+
+    const rows = [];
+    for (const meta of PARAM_GROUP_META) {
+      const gRecs = grouped[meta.key];
+      if (!gRecs || gRecs.length === 0) continue;
+      if (meta.key === "other" && rows.length >= 3) continue;
+      if (rows.length >= maxGroups) break;
+
+      const { items: picked, overflow } = pickRepresentativeRecords(gRecs, 4);
+      if (picked.length === 0) continue;
+
+      const itemsHtml = picked.map((r) => {
+        const axTag = extractShortAxisTag(r);
+        const unitTxt = formatCompactUnit(r.unit);
+        const signPrefix = (r.is_signed_polarity && r.value > 0) ? "+" : "";
+        const valColor = r.is_signed_polarity && r.value !== 0
+          ? (r.value > 0 ? "color:var(--ptype-fg)" : "color:var(--ntype-fg)")
+          : "";
+        let condTag = "";
+        if (condMode === "b_nonzero" && r.magnetic_field_t !== null) {
+          condTag = `${r.magnetic_field_t > 0 ? "+" : ""}${formatNum(r.magnetic_field_t)} T`;
+        } else if (condMode === "ext") {
+          if (r.tilt_angle_deg !== null && r.tilt_angle_deg !== 0) condTag = `θ=${formatNum(r.tilt_angle_deg)}°`;
+          else if (r.strain_percent !== null && r.strain_percent !== 0) condTag = `ε=${formatNum(r.strain_percent)}%`;
+          else if (r.effect_mechanism && r.effect_mechanism.includes("magneto_seebeck")) condTag = "P/AP";
+        } else if (axTag) {
+          condTag = axTag;
+        }
+        return `<span class="mat-datum" title="${esc((r.axis_or_orientation || r.tensor_component) + (r.temperature_k !== null ? ` @ ${r.temperature_k} K` : ""))}">
+          <span class="tensor-sym" style="font-size:12px">${formatTensorHTML(r.tensor_component)}</span>
+          <span class="mat-datum-val" style="${valColor}">${signPrefix}${formatNum(r.value)}</span>
+          ${unitTxt ? `<span class="mat-datum-unit">${esc(unitTxt)}</span>` : ""}
+          ${condTag ? `<span class="mat-axis-tag">${esc(condTag)}</span>` : ""}
+        </span>`;
+      }).join("") + (overflow > 0 ? `<span class="mat-more-badge" title="${overflow} more">+${overflow}</span>` : "");
+
+      rows.push(`<div class="mat-param-row">
+        <span class="mat-param-key">${meta.sym}</span>
+        <div class="mat-param-items">${itemsHtml}</div>
+      </div>`);
+    }
+    return rows.join("");
+  }
+
+  function renderMaterialCategoryTabs() {
+    const bar = document.getElementById("mat-cat-bar");
+    if (!bar) return;
+    bar.innerHTML = MATERIAL_CATEGORIES.map((cat) => {
+      const cnt = cat.id === "all"
+        ? DATA.materials.length
+        : DATA.materials.filter((m) => MATERIAL_PROFILES[m.material_formula].categories.has(cat.id)).length;
+      const label = state.lang === "zh" ? `${cat.en} · ${cat.zh}` : cat.en;
+      const active = state.matCategory === cat.id ? "active" : "";
+      return `<button class="mat-cat-tab ${active}" role="tab" aria-selected="${active ? "true" : "false"}" data-mat-cat="${cat.id}">
+        <span>${esc(label)}</span>
+        <span class="mat-cat-cnt">${cnt}</span>
+      </button>`;
+    }).join("");
+
+    bar.querySelectorAll(".mat-cat-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.matCategory = btn.getAttribute("data-mat-cat");
+        renderMaterialCategoryTabs();
+        renderMaterialsTab();
+      });
+    });
+  }
+
+  function renderMaterialsTab() {
+    renderMaterialCategoryTabs();
+    const grid = document.getElementById("materials-grid");
+    if (!grid) return;
+    const q = state.matSearch.trim().toLowerCase();
+    const cat = state.matCategory;
+
+    let list = DATA.materials.filter((m) => {
+      const prof = MATERIAL_PROFILES[m.material_formula];
+      if (cat !== "all" && !prof.categories.has(cat)) return false;
+      if (state.matFlags.hasB && !prof.hasB) return false;
+      if (state.matFlags.hasExt && !prof.hasExt) return false;
+      if (state.matFlags.goniopolar && !prof.isZeroFieldGoniopolar) return false;
+      if (q) {
+        const mrecs = RECORDS_BY_MATERIAL[m.material_formula] || [];
+        const axes = mrecs.map((r) => `${r.tensor_component || ""} ${r.axis_or_orientation || ""}`).join(" ");
+        const hay = `${m.material_formula} ${m.primary_class} ${m.crystal_system} ${m.space_group || ""} ${m.elements.join(" ")} ${axes}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list = list.slice().sort((a, b) => {
+      if (state.matSort === "alpha") return a.material_formula.localeCompare(b.material_formula);
+      if (state.matSort === "records") return b.record_count - a.record_count || a.material_formula.localeCompare(b.material_formula);
+      const pa = MATERIAL_PROFILES[a.material_formula];
+      const pb = MATERIAL_PROFILES[b.material_formula];
+      return pb.richnessScore - pa.richnessScore || b.record_count - a.record_count || a.material_formula.localeCompare(b.material_formula);
+    });
+
+    document.getElementById("mat-shown-count").textContent = `${list.length} / ${DATA.materials.length}`;
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted)">
+        ${state.lang === "zh" ? "当前分类与筛选条件下暂无材料，请切换分类选项卡或放宽筛选。" : "No materials match the active category and filters."}
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((m) => {
+      const prof = MATERIAL_PROFILES[m.material_formula];
+      const b0 = prof.buckets.b_zero;
+      const bnz = prof.buckets.b_nonzero;
+      const bun = prof.buckets.b_unspec;
+      const ext = prof.buckets.ext;
+
+      const tempsOf = (arr) => {
+        const ts = [...new Set(arr.map((r) => r.temperature_k).filter((t) => t !== null))].sort((x, y) => x - y);
+        if (ts.length === 0) return "";
+        if (ts.length === 1) return `${formatNum(ts[0])} K`;
+        return `${formatNum(ts[0])}–${formatNum(ts[ts.length - 1])} K`;
+      };
+
+      let condHtml = "";
+      if (b0.length > 0) {
+        const rows = renderConditionRowsHTML(b0, "b_zero", 4);
+        const tStr = tempsOf(b0);
+        if (rows) {
+          condHtml += `<div class="mat-cond-block">
+            <div class="mat-cond-head">
+              <span><span class="math-expr"><i>B</i> = 0</span> ${state.lang === "zh" ? "本征热电张量" : "Intrinsic Tensor"}</span>
+              ${tStr ? `<span class="mono" style="font-size:10.5px;color:var(--text-muted)">${esc(tStr)}</span>` : ""}
+            </div>
+            <div class="mat-param-list">${rows}</div>
+          </div>`;
+        }
+      }
+
+      if (bnz.length > 0) {
+        const rows = renderConditionRowsHTML(bnz, "b_nonzero", 2);
+        const tStr = tempsOf(bnz);
+        if (rows) {
+          condHtml += `<div class="mat-cond-block cond-bnonzero">
+            <div class="mat-cond-head">
+              <span><span class="math-expr"><i>B</i> ≠ 0</span> ${state.lang === "zh" ? "磁场调控张量" : "Finite-Field Tensor"}</span>
+              ${tStr ? `<span class="mono" style="font-size:10.5px;color:var(--text-muted)">${esc(tStr)}</span>` : ""}
+            </div>
+            <div class="mat-param-list">${rows}</div>
+          </div>`;
+        }
+      }
+
+      if (bun.length > 0) {
+        const rows = renderConditionRowsHTML(bun, "b_unspec", 3);
+        const tStr = tempsOf(bun);
+        if (rows) {
+          condHtml += `<div class="mat-cond-block cond-bunspec">
+            <div class="mat-cond-head">
+              <span><span class="math-expr"><i>B</i> = —</span> ${state.lang === "zh" ? "未指定磁场" : "Unspecified Field"}</span>
+              ${tStr ? `<span class="mono" style="font-size:10.5px;color:var(--text-muted)">${esc(tStr)}</span>` : ""}
+            </div>
+            <div class="mat-param-list">${rows}</div>
+          </div>`;
+        }
+      }
+
+      if (ext.length > 0) {
+        const rows = renderConditionRowsHTML(ext, "ext", 2);
+        const hasTilt = ext.some((r) => r.tilt_angle_deg !== null && r.tilt_angle_deg !== 0);
+        const hasStrain = ext.some((r) => r.strain_percent !== null && r.strain_percent !== 0);
+        const extTitle = hasTilt && hasStrain
+          ? (state.lang === "zh" ? `倾角 / 应变 (<span class="math-expr"><i>θ</i>, <i>ε</i></span>)` : `Tilt / Strain (<span class="math-expr"><i>θ</i>, <i>ε</i></span>)`)
+          : hasTilt
+            ? (state.lang === "zh" ? `晶体倾角 (<span class="math-expr"><i>θ</i> ≠ 0</span>)` : `Tilted Cut (<span class="math-expr"><i>θ</i> ≠ 0</span>)`)
+            : hasStrain
+              ? (state.lang === "zh" ? `应变调控 (<span class="math-expr"><i>ε</i> ≠ 0</span>)` : `Strained (<span class="math-expr"><i>ε</i> ≠ 0</span>)`)
+              : (state.lang === "zh" ? "磁化构型 / 其他条件 (P·AP)" : "Magnetic Config / Other");
+        if (rows) {
+          condHtml += `<div class="mat-cond-block cond-ext">
+            <div class="mat-cond-head">
+              <span>${extTitle}</span>
+              <span class="mono" style="font-size:10.5px;color:var(--text-muted)">${ext.length}</span>
+            </div>
+            <div class="mat-param-list">${rows}</div>
+          </div>`;
+        }
+      }
+
+      const csys = m.crystal_system && m.crystal_system !== "unknown" ? esc(m.crystal_system) : "";
+      const sgList = Array.isArray(m.space_groups) && m.space_groups.length > 0
+        ? m.space_groups.map(formatSpaceGroupHTML).join(", ")
+        : (m.space_group ? formatSpaceGroupHTML(m.space_group) : "");
+      const pgHtml = m.point_group ? `PG ${formatSpaceGroupHTML(m.point_group)}` : "";
+      const formLabels = (m.sample_forms || []).map((sf) => esc(getSampleFormMeta(sf)[state.lang])).join(" / ");
+      const metaBits = [csys, sgList, pgHtml, m.primary_class ? esc(m.primary_class) : "", formLabels].filter(Boolean);
+
+      return `<div class="mat-card" data-formula="${esc(m.material_formula)}">
+        <div class="mat-card-top">
+          <div class="mat-title-wrap">
+            <div class="mat-title">${formatFormulaHTML(m.material_formula)}</div>
+            <span class="mat-meta-line">${metaBits.join(" · ")}</span>
+          </div>
+          <div class="mat-top-badges">
+            ${renderReviewBadgeHTML(m.verification_status)}
+            ${prof.isZeroFieldGoniopolar ? `<span class="badge badge-goniopolar" title="Zero-field opposite-polarity principal axes"><i>p</i>×<i>n</i></span>` : ""}
+            <span class="badge mono">${m.record_count}</span>
+          </div>
+        </div>
+        <div class="mat-cond-stack">${condHtml}</div>
+        <div class="mat-card-foot">
+          <span>${m.paper_count} ${state.lang === "zh" ? "篇溯源文献" : (m.paper_count > 1 ? "source papers" : "source paper")}</span>
+          <span style="color:var(--accent-primary);font-weight:500">${state.lang === "zh" ? "完整张量档案 →" : "Full Tensor Dossier →"}</span>
+        </div>
+      </div>`;
+    }).join("");
+
+    grid.querySelectorAll(".mat-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const fm = card.getAttribute("data-formula");
+        openMaterialDossier(fm);
+      });
+    });
+  }
+
+  const TENSOR_PROP_GROUPS = [
+    {
+      key: "S",
+      symHtml: `<span class="math-expr"><b><i>S</i></b></span>`,
+      zh: "塞贝克 / 能斯特张量 𝐒",
+      en: "Seebeck / Nernst Tensor S",
+      props: new Set(["seebeck_coefficient", "transverse_seebeck_coefficient", "anomalous_nernst_thermopower", "nernst_thermopower"])
+    },
+    {
+      key: "kappa",
+      symHtml: `<span class="math-expr"><b><i>κ</i></b></span>`,
+      zh: "热导率张量 𝜿",
+      en: "Thermal Conductivity κ",
+      props: new Set(["thermal_conductivity"])
+    },
+    {
+      key: "rho",
+      symHtml: `<span class="math-expr"><b><i>ρ</i></b></span>`,
+      zh: "电阻率张量 𝝆",
+      en: "Electrical Resistivity ρ",
+      props: new Set(["electrical_resistivity"])
+    },
+    {
+      key: "sigma",
+      symHtml: `<span class="math-expr"><b><i>σ</i></b></span>`,
+      zh: "电导率张量 𝝈",
+      en: "Electrical Conductivity σ",
+      props: new Set(["electrical_conductivity"])
+    },
+    {
+      key: "ZT",
+      symHtml: `<span class="math-expr"><b><i>ZT</i></b></span>`,
+      zh: "热电优值 𝐙𝐓",
+      en: "Figure of Merit ZT",
+      props: new Set(["zt", "transverse_zt"])
+    }
+  ];
+
+  const TENSOR_IDX_LABELS = [
+    ["xx", "xy", "xz"],
+    ["yx", "yy", "yz"],
+    ["zx", "zy", "zz"]
+  ];
+
+  function mapRecordToTensorCells(r) {
+    const comp = (r.tensor_component || "").toLowerCase();
+    const axis = (r.axis_or_orientation || "").toLowerCase();
+    const prop = r.property_name || "";
+    const isTransverse =
+      prop === "transverse_seebeck_coefficient" ||
+      prop === "anomalous_nernst_thermopower" ||
+      prop === "nernst_thermopower" ||
+      prop === "transverse_zt";
+
+    // 1. Explicit off-diagonal components
+    if (/(?:^|_)yx(?:$|_|t|\/)/.test(comp) || /(?:^|_)ba(?:$|_|\/)/.test(comp)) return { cell: [1, 0], inPlane: false };
+    if (/(?:^|_)xz(?:$|_|\/)/.test(comp) || /(?:^|_)ac(?:$|_|\/)/.test(comp)) return { cell: [0, 2], inPlane: false };
+    if (/(?:^|_)zx(?:$|_|\/)/.test(comp) || /(?:^|_)ca(?:$|_|\/)/.test(comp)) return { cell: [2, 0], inPlane: false };
+    if (/(?:^|_)yz(?:$|_|\/)/.test(comp) || /(?:^|_)bc(?:$|_|\/)/.test(comp)) return { cell: [1, 2], inPlane: false };
+    if (/(?:^|_)zy(?:$|_|\/)/.test(comp) || /(?:^|_)cb(?:$|_|\/)/.test(comp)) return { cell: [2, 1], inPlane: false };
+    if (/(?:^|_)xy(?:$|_|t|\/)/.test(comp) || isTransverse) return { cell: [0, 1], inPlane: false };
+
+    // 2. Explicit principal diagonal axes (z/c/trigonal/out-of-plane -> (2,2))
+    if (
+      axis.includes("trigonal") ||
+      axis.includes("out-of-plane") || axis.includes("cross-plane") ||
+      comp.includes("out_of_plane") || comp.includes("cross_plane") || comp.includes("perp") ||
+      /(?:^|_)(?:zz|cc|c|z)(?:$|_)/.test(comp) ||
+      /\b(?:c-axis|along c|parallel to c|\|\|\s*c|\[001\])\b/.test(axis)
+    ) {
+      return { cell: [2, 2], inPlane: false };
+    }
+
+    // (y/b/bisectrix/armchair -> (1,1))
+    if (
+      axis.includes("bisectrix") || axis.includes("armchair") || comp.includes("armchair") ||
+      /(?:^|_)(?:yy|bb|b|y)(?:$|_)/.test(comp) ||
+      /\b(?:b-axis|along b|parallel to b|\|\|\s*b|\[010\])\b/.test(axis)
+    ) {
+      return { cell: [1, 1], inPlane: false };
+    }
+
+    // (in-plane / ab-plane -> (0,0) and uniaxial-equivalent (1,1))
+    if (
+      axis.includes("in-plane") || comp.includes("in_plane") || comp.includes("in-plane") ||
+      /(?:^|_)ab(?:$|_)/.test(comp) || comp.includes("parallel") || axis.includes("basal")
+    ) {
+      return { cell: [0, 0], inPlane: true };
+    }
+
+    // (x/a/binary/zigzag -> (0,0))
+    if (
+      axis.includes("binary") || axis.includes("zigzag") || comp.includes("zigzag") ||
+      /(?:^|_)(?:xx|aa|a|x)(?:$|_)/.test(comp) ||
+      /\b(?:a-axis|along a|parallel to a|\|\|\s*a|\[100\])\b/.test(axis)
+    ) {
+      return { cell: [0, 0], inPlane: false };
+    }
+
+    // Fallback (isotropic / polycrystal / unspecified diagonal -> (0,0))
+    return { cell: [0, 0], inPlane: false };
+  }
+
+  function renderDossierTensorMatrix(m, formula, filteredRecs, selectedGroupKey) {
+    const card = document.getElementById("dossier-tensor-card");
+    if (!card) return;
+
+    const availGroups = TENSOR_PROP_GROUPS.map((g) => ({
+      ...g,
+      recs: filteredRecs.filter((r) => g.props.has(r.property_name) && r.value !== null && r.value !== undefined)
+    })).filter((g) => g.recs.length > 0);
+
+    if (availGroups.length === 0) {
+      card.style.display = "none";
+      card.innerHTML = "";
+      return;
+    }
+
+    const activeGroup = availGroups.find((g) => g.key === selectedGroupKey) || availGroups[0];
+    state.dossierTensorGroup = activeGroup.key;
+
+    // Build 3x3 cell buckets
+    const grid = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => []));
+    const inPlaneFlag = { has00: false };
+
+    activeGroup.recs.forEach((r) => {
+      const mapped = mapRecordToTensorCells(r);
+      const [ri, ci] = mapped.cell;
+      grid[ri][ci].push(r);
+      if (ri === 0 && ci === 0 && mapped.inPlane) inPlaneFlag.has00 = true;
+    });
+
+    // Pick best representative per cell (prefer B=0, then T closest to 300K, then largest |value|)
+    const pickBest = (arr) => {
+      if (!arr || arr.length === 0) return null;
+      const sorted = arr.slice().sort((a, b) => {
+        const ba = a.magnetic_field_t === 0 ? 0 : (a.magnetic_field_t === null ? 1 : 2);
+        const bb = b.magnetic_field_t === 0 ? 0 : (b.magnetic_field_t === null ? 1 : 2);
+        if (ba !== bb) return ba - bb;
+        const ta = a.temperature_k !== null ? Math.abs(a.temperature_k - 300) : 500;
+        const tb = b.temperature_k !== null ? Math.abs(b.temperature_k - 300) : 500;
+        if (ta !== tb) return ta - tb;
+        return Math.abs(b.value) - Math.abs(a.value);
+      });
+      return { rec: sorted[0], count: sorted.length };
+    };
+
+    const csys = (m.crystal_system || "").toLowerCase();
+    const isUniaxial = ["trigonal", "tetragonal", "hexagonal"].includes(csys);
+    const isHighSymDiag = ["trigonal", "tetragonal", "hexagonal", "orthorhombic", "cubic"].includes(csys);
+
+    const cells = Array.from({ length: 3 }, (_, r) =>
+      Array.from({ length: 3 }, (_, c) => {
+        const picked = pickBest(grid[r][c]);
+        return picked ? { ...picked, isSym: false, symNote: "" } : null;
+      })
+    );
+
+    // Uniaxial crystal symmetry: S_xx = S_yy (in-plane)
+    if (isUniaxial || inPlaneFlag.has00) {
+      if (cells[0][0] && !cells[1][1]) {
+        cells[1][1] = { rec: cells[0][0].rec, count: 1, isSym: true, symNote: "= xx" };
+      } else if (cells[1][1] && !cells[0][0]) {
+        cells[0][0] = { rec: cells[1][1].rec, count: 1, isSym: true, symNote: "= yy" };
+      }
+    }
+
+    const tabsHtml = availGroups.map((g) => `
+      <button class="tensor-prop-tab ${g.key === activeGroup.key ? "active" : ""}" type="button" data-tensor-group="${g.key}">
+        ${g.symHtml} <span style="opacity:0.7;font-size:10.5px">(${g.recs.length})</span>
+      </button>
+    `).join("");
+
+    let cellsHtml = "";
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const isDiag = r === c;
+        const idxLbl = TENSOR_IDX_LABELS[r][c];
+        const cell = cells[r][c];
+        if (cell) {
+          const rec = cell.rec;
+          const unitTxt = formatCompactUnit(rec.unit);
+          const signPrefix = (rec.is_signed_polarity && rec.value > 0) ? "+" : "";
+          const polCls = rec.is_signed_polarity && rec.value !== 0
+            ? (rec.value > 0 ? "is-ptype" : "is-ntype")
+            : "";
+          const metaBits = [];
+          if (cell.isSym && cell.symNote) metaBits.push(cell.symNote);
+          if (rec.temperature_k !== null) metaBits.push(`${formatNum(rec.temperature_k)} K`);
+          if (rec.magnetic_field_t !== null && rec.magnetic_field_t !== 0) {
+            metaBits.push(`B=${rec.magnetic_field_t > 0 ? "+" : ""}${formatNum(rec.magnetic_field_t)}T`);
+          } else if (rec.magnetic_field_t === 0 && !isDiag) {
+            metaBits.push("B=0");
+          }
+          if (!cell.isSym && cell.count > 1) metaBits.push(`+${cell.count - 1}`);
+          const titleTip = `${rec.tensor_component}${rec.axis_or_orientation ? " · " + rec.axis_or_orientation : ""} (${rec.first_author || ""} ${rec.year || ""})`;
+          cellsHtml += `<div class="tensor-cell has-val ${isDiag ? "is-diag" : ""} ${cell.isSym ? "is-sym" : ""} ${polCls}" data-tensor-rec="${rec.id}" title="${esc(titleTip)}">
+            <span class="tensor-cell-idx">${idxLbl}</span>
+            <div class="tensor-cell-val">${signPrefix}${formatNum(rec.value)}${unitTxt ? ` <span class="tensor-cell-unit">${esc(unitTxt)}</span>` : ""}</div>
+            <div class="tensor-cell-meta">${esc(metaBits.join(" · "))}</div>
+          </div>`;
+        } else {
+          const symZero = !isDiag && isHighSymDiag;
+          cellsHtml += `<div class="tensor-cell ${isDiag ? "is-diag" : ""} is-empty ${symZero ? "is-sym" : ""}" title="${symZero ? "Zero by B=0 crystal point-group symmetry" : "No measurement recorded"}">
+            <span class="tensor-cell-idx">${idxLbl}</span>
+            <div class="tensor-cell-val">${symZero ? "0" : "—"}</div>
+            <div class="tensor-cell-meta">${symZero ? (state.lang === "zh" ? "B=0 对称禁戒" : "B=0 sym.") : ""}</div>
+          </div>`;
+        }
+      }
+    }
+
+    // Build crystallographic axis legend footer
+    const sgListHtml = Array.isArray(m.space_groups) && m.space_groups.length > 0
+      ? m.space_groups.map(formatSpaceGroupHTML).join(", ")
+      : (m.space_group ? formatSpaceGroupHTML(m.space_group) : "");
+    const pgHtml = m.point_group ? formatSpaceGroupHTML(m.point_group) : "";
+    let axisNoteHtml = "";
+    if (formula === "Bi") {
+      axisNoteHtml = state.lang === "zh"
+        ? `<strong>晶轴约定</strong> (${sgListHtml || formatSpaceGroupHTML("R-3m")}, 点群 ${pgHtml || formatSpaceGroupHTML("-3m")}): <span class="math-expr"><i>x</i></span> = Binary (二重轴) · <span class="math-expr"><i>y</i></span> = Bisectrix (二等分轴) · <span class="math-expr"><i>z</i></span> = <strong>Trigonal (三重轴取向, 3-fold rotational axis)</strong>`
+        : `<strong>Crystal Axes</strong> (${sgListHtml || formatSpaceGroupHTML("R-3m")}, PG ${pgHtml || formatSpaceGroupHTML("-3m")}): <span class="math-expr"><i>x</i></span> = Binary (2-fold) · <span class="math-expr"><i>y</i></span> = Bisectrix · <span class="math-expr"><i>z</i></span> = <strong>Trigonal (3-fold rotational axis / 三重轴取向)</strong>`;
+    } else if (isUniaxial) {
+      const symInfo = [csys, sgListHtml, pgHtml ? `PG ${pgHtml}` : ""].filter(Boolean).join(" · ");
+      axisNoteHtml = state.lang === "zh"
+        ? `<strong>晶轴约定</strong> (${symInfo}): <span class="math-expr"><i>x</i>, <i>y</i></span> = 面内 (<span class="math-expr"><i>a</i>, <i>b</i></span>, 单轴对称 <span class="math-expr"><i>xx</i> = <i>yy</i></span>) · <span class="math-expr"><i>z</i></span> = <span class="math-expr"><i>c</i></span> 轴 (面外 / 唯一高次轴)`
+        : `<strong>Crystal Axes</strong> (${symInfo}): <span class="math-expr"><i>x</i>, <i>y</i></span> = in-plane (<span class="math-expr"><i>a</i>, <i>b</i></span>, uniaxial <span class="math-expr"><i>xx</i> = <i>yy</i></span>) · <span class="math-expr"><i>z</i></span> = <span class="math-expr"><i>c</i></span>-axis (out-of-plane / unique axis)`;
+    } else {
+      const symInfo = [csys !== "unknown" ? csys : "", sgListHtml, pgHtml ? `PG ${pgHtml}` : ""].filter(Boolean).join(" · ");
+      axisNoteHtml = state.lang === "zh"
+        ? `<strong>晶轴约定</strong>${symInfo ? ` (${symInfo})` : ""}: <span class="math-expr"><i>x</i></span> = <span class="math-expr"><i>a</i></span> / 面内 · <span class="math-expr"><i>y</i></span> = <span class="math-expr"><i>b</i></span> · <span class="math-expr"><i>z</i></span> = <span class="math-expr"><i>c</i></span> / 面外（点击任意数值单元格核验原文）`
+        : `<strong>Crystal Axes</strong>${symInfo ? ` (${symInfo})` : ""}: <span class="math-expr"><i>x</i></span> = <span class="math-expr"><i>a</i></span> / in-plane · <span class="math-expr"><i>y</i></span> = <span class="math-expr"><i>b</i></span> · <span class="math-expr"><i>z</i></span> = <span class="math-expr"><i>c</i></span> / out-of-plane (click any populated cell for verbatim PDF quote)`;
+    }
+
+    card.style.display = "block";
+    card.innerHTML = `
+      <div class="dossier-tensor-head">
+        <strong style="font-size:12.5px">📐 ${state.lang === "zh" ? "3×3 二阶热电张量矩阵" : "3×3 Rank-2 Thermoelectric Tensor"} · ${esc(activeGroup[state.lang])}</strong>
+        <div class="tensor-prop-tabs">${tabsHtml}</div>
+      </div>
+      <div class="tensor-matrix-wrap">
+        <div class="tensor-matrix-grid">${cellsHtml}</div>
+      </div>
+      <div class="tensor-axis-note">${axisNoteHtml}</div>
+    `;
+
+    card.querySelectorAll(".tensor-prop-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderDossierTensorMatrix(m, formula, filteredRecs, btn.getAttribute("data-tensor-group"));
+      });
+    });
+
+    card.querySelectorAll(".tensor-cell.has-val[data-tensor-rec]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const rec = DATA.records.find((x) => x.id === parseInt(el.getAttribute("data-tensor-rec"), 10));
+        if (rec) openProvenanceDrawer(rec, formula);
+      });
+    });
+  }
+
+  function openMaterialDossier(formula, formFilter) {
+    const m = DATA.materials.find((x) => x.material_formula === formula);
+    if (!m) return;
+    const allMrecs = RECORDS_BY_MATERIAL[formula] || [];
+    const prof = MATERIAL_PROFILES[formula];
+
+    state.dossierFormFilter = formFilter || "all";
+    state.lastDossierFormula = null;
+    const backBtn = document.getElementById("btn-drawer-back");
+    if (backBtn) backBtn.style.display = "none";
+
+    const drawer = document.getElementById("provenance-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    const body = document.getElementById("drawer-body");
+    const title = document.getElementById("drawer-title");
+
+    window.history.replaceState(null, "", `#material=${encodeURIComponent(formula)}`);
+    title.innerHTML = `🧊 Material Dossier: <span style="color:var(--accent-primary)">${formatFormulaHTML(formula)}</span> ${renderReviewBadgeHTML(m.verification_status)}`;
+
+    // Distinct sample forms for quick filter pills
+    const formCounts = {};
+    allMrecs.forEach((r) => {
+      const g = getSampleFormMeta(r.sample_form).group;
+      formCounts[g] = (formCounts[g] || 0) + 1;
+    });
+    const formGroupsPresent = Object.keys(formCounts);
+
+    const activeRecs = state.dossierFormFilter === "all"
+      ? allMrecs
+      : allMrecs.filter((r) => getSampleFormMeta(r.sample_form).group === state.dossierFormFilter);
+
+    const activeBuckets = { b_zero: [], b_nonzero: [], b_unspec: [], ext: [] };
+    activeRecs.forEach((r) => activeBuckets[getRecordConditionBucket(r)].push(r));
+
+    const buildCondSection = (recs, headerHtml, clsName, showField) => {
+      if (!recs || recs.length === 0) return "";
+      const order = { S: 0, kappa: 1, rho_sigma: 2, ZT: 3, other: 4 };
+      const sorted = recs.slice().sort((a, b) =>
+        (order[getParamGroup(a)] - order[getParamGroup(b)]) ||
+        String(a.tensor_component).localeCompare(String(b.tensor_component))
+      );
+      return `<div class="dossier-cond-section">
+        <div class="dossier-cond-title ${clsName || ""}">
+          <span>${headerHtml}</span>
+          <span class="badge mono">${sorted.length}</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" style="font-size:12px">
+            <thead>
+              <tr>
+                <th>Tensor</th>
+                <th>${state.lang === "zh" ? "形态" : "Form"}</th>
+                <th>Direction / Axis</th>
+                <th>Value</th>
+                <th>${showField ? "T / Cond." : "T (K)"}</th>
+                <th>Ref</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sorted.map((r) => {
+                const sfMeta = getSampleFormMeta(r.sample_form);
+                const condBits = [];
+                if (r.temperature_k !== null) condBits.push(`${formatNum(r.temperature_k)} K`);
+                if (r.magnetic_field_t !== null && r.magnetic_field_t !== 0) condBits.push(`B=${r.magnetic_field_t > 0 ? "+" : ""}${formatNum(r.magnetic_field_t)} T`);
+                if (r.tilt_angle_deg !== null && r.tilt_angle_deg !== 0) condBits.push(`θ=${formatNum(r.tilt_angle_deg)}°`);
+                if (r.strain_percent !== null && r.strain_percent !== 0) condBits.push(`ε=${formatNum(r.strain_percent)}%`);
+                const valColor = r.is_signed_polarity && r.value !== 0
+                  ? (r.value > 0 ? "color:var(--ptype-fg)" : "color:var(--ntype-fg)")
+                  : "";
+                return `<tr data-sub-rec="${r.id}">
+                  <td>
+                    <span class="tensor-sym">${formatTensorHTML(r.tensor_component)}</span>
+                    <div style="font-size:10.5px;color:var(--text-muted)">${formatPropNameHTML(r.property_name)}</div>
+                  </td>
+                  <td style="white-space:nowrap"><span class="badge-sf ${sfMeta.cls}">${esc(sfMeta[state.lang])}</span></td>
+                  <td class="dossier-axis-cell" title="${esc(r.axis_or_orientation || "")}"><div class="dossier-axis-clamp">${r.axis_or_orientation ? formatAxisHTML(r.axis_or_orientation) : "—"}</div></td>
+                  <td class="mono" style="white-space:nowrap">
+                    <strong style="${valColor}">${r.is_signed_polarity && r.value > 0 ? "+" : ""}${formatNum(r.value)}</strong>
+                    <span style="font-size:11px;color:var(--text-secondary)">${esc(formatCompactUnit(r.unit))}</span>
+                  </td>
+                  <td class="mono" style="font-size:11px;white-space:nowrap">${condBits.length ? esc(condBits.join(" · ")) : "—"}</td>
+                  <td style="white-space:nowrap">${esc(r.first_author || "")} (${r.year || ""})</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    };
+
+    const sectionsHtml =
+      buildCondSection(
+        activeBuckets.b_zero,
+        `<span class="math-expr"><i>B</i> = 0</span> ${state.lang === "zh" ? "本征热电张量 (κ, S, ρ/σ, ZT 等)" : "Intrinsic Zero-Field Tensor (κ, S, ρ/σ, ZT)"}`,
+        "",
+        false
+      ) +
+      buildCondSection(
+        activeBuckets.b_nonzero,
+        `<span class="math-expr"><i>B</i> ≠ 0</span> ${state.lang === "zh" ? "外加磁场热电张量" : "Finite Magnetic-Field Tensor"}`,
+        "cond-bnonzero",
+        true
+      ) +
+      buildCondSection(
+        activeBuckets.b_unspec,
+        `<span class="math-expr"><i>B</i> = —</span> ${state.lang === "zh" ? "未指定磁场记录 (如 ANE/Nernst/综述汇总)" : "Unspecified Magnetic Field"}`,
+        "cond-bunspec",
+        true
+      ) +
+      buildCondSection(
+        activeBuckets.ext,
+        state.lang === "zh" ? `其他外部条件 (<span class="math-expr"><i>θ</i></span> 倾角 / <span class="math-expr"><i>ε</i></span> 应变 / 磁化构型)` : `Other External Conditions (Tilt θ / Strain ε / Magnetic Config)`,
+        "cond-ext",
+        true
+      );
+
+    const sgListHtml = Array.isArray(m.space_groups) && m.space_groups.length > 0
+      ? m.space_groups.map(formatSpaceGroupHTML).join(", ")
+      : (m.space_group ? formatSpaceGroupHTML(m.space_group) : "");
+    const pgHtml = m.point_group ? ` · PG ${formatSpaceGroupHTML(m.point_group)}` : "";
+
+    const formPillsHtml = formGroupsPresent.length > 1
+      ? `<div class="dossier-filter-bar">
+          <div class="pill-group">
+            <button class="filter-pill ${state.dossierFormFilter === "all" ? "active" : ""}" data-dossier-form="all">
+              ${state.lang === "zh" ? "全部形态" : "All Forms"} (${allMrecs.length})
+            </button>
+            ${formGroupsPresent.map((grp) => {
+              const meta = getSampleFormMeta(grp);
+              return `<button class="filter-pill ${state.dossierFormFilter === grp ? "active" : ""}" data-dossier-form="${esc(grp)}">
+                ${esc(meta[state.lang])} (${formCounts[grp]})
+              </button>`;
+            }).join("")}
+          </div>
+        </div>`
+      : "";
+
+    body.innerHTML = `
+      ${renderReviewBannerHTML(m.verification_status)}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" id="btn-filter-this-mat">🔍 ${state.lang === "zh" ? "在探索台中精确筛选该材料" : "Exact Filter in Explorer"} (${allMrecs.length})</button>
+        <a class="btn btn-sm" href="https://next-gen.materialsproject.org/materials?formula=${encodeURIComponent(formula)}" target="_blank" rel="noopener">Materials Project ↗</a>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv-item">
+          <div class="kv-k">Crystal System, Space Group &amp; Point Group</div>
+          <div class="kv-v">${esc(m.crystal_system)}${sgListHtml ? ` (${sgListHtml})` : ""}${pgHtml}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Material Class &amp; Elements</div>
+          <div class="kv-v">${esc(m.primary_class)} · <code>${esc(m.elements.join("-"))}</code></div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Sample Forms</div>
+          <div class="kv-v" style="display:flex;gap:5px;flex-wrap:wrap">${(m.sample_forms || []).map((sf) => {
+            const sm = getSampleFormMeta(sf);
+            return `<span class="badge-sf ${sm.cls}">${esc(sm[state.lang])}</span>`;
+          }).join("")}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-k">Condition Coverage</div>
+          <div class="kv-v mono" style="font-size:11.5px">
+            <span class="math-expr"><i>B</i>=0</span> (${prof.buckets.b_zero.length}) ·
+            <span class="math-expr"><i>B</i>≠0</span> (${prof.buckets.b_nonzero.length}) ·
+            <span class="math-expr"><i>B</i>=—</span> (${prof.buckets.b_unspec.length}) ·
+            <span class="math-expr"><i>θ</i>/<i>ε</i></span> (${prof.buckets.ext.length})
+          </div>
+        </div>
+      </div>
+
+      ${formPillsHtml}
+
+      <div class="dossier-tensor-card" id="dossier-tensor-card" style="display:none"></div>
+
+      <div style="font-size:11.5px;color:var(--text-muted)">
+        ${state.lang === "zh" ? "点击上方张量矩阵单元格或下方任意参数行，即可核验原文 PDF 页码与逐字引文。" : "Click any populated tensor cell above or measurement row below to inspect its verbatim PDF quote."}
+      </div>
+
+      ${sectionsHtml}
+    `;
+
+    renderDossierTensorMatrix(m, formula, activeRecs, state.dossierTensorGroup);
+
+    body.querySelectorAll("[data-dossier-form]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openMaterialDossier(formula, btn.getAttribute("data-dossier-form"));
+      });
+    });
+
+    document.getElementById("btn-filter-this-mat").addEventListener("click", () => {
+      closeDrawer();
+      state.exactMaterial = formula;
+      state.exactPaper = null;
+      state.q = "";
+      state.page = 1;
+      const searchIn = document.getElementById("f-search");
+      if (searchIn) searchIn.value = "";
+      switchTab("explorer");
+      applyFilters();
+    });
+
+    body.querySelectorAll("tr[data-sub-rec]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const rec = DATA.records.find((x) => x.id === parseInt(tr.getAttribute("data-sub-rec"), 10));
+        if (rec) openProvenanceDrawer(rec, formula);
+      });
+    });
+
+    drawer.classList.add("open");
+    backdrop.classList.add("open");
+  }
+
+  // ========================================================================
+  // TAB 3: Papers Corpus & FAIR Hub
+  // ========================================================================
+  function renderPapersAndFair() {
+    const tbody = document.getElementById("papers-tbody");
+    if (!tbody) return;
+    const q = state.paperSearch.trim().toLowerCase();
+    const list = DATA.papers.filter((p) => {
+      if (!q) return true;
+      const hay = `${p.title || ""} ${p.first_author || ""} ${p.year || ""} ${p.doi || ""} ${p.arxiv_id || ""} ${p.materials.join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    tbody.innerHTML = list.map((p, idx) => {
+      const link = getPaperLink(p);
+      return `<tr>
+      <td class="mono">${p.year || "—"}</td>
+      <td>
+        <div style="font-weight:600">${esc(p.title)}</div>
+        <div style="font-size:11.5px;color:var(--text-secondary)">${esc((p.authors || []).slice(0, 5).join(", "))}${(p.authors || []).length > 5 ? " et al." : ""}</div>
+      </td>
+      <td style="max-width:240px">
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          ${p.materials.slice(0, 5).map((m) => `<span class="badge mono">${formatFormulaHTML(m)}</span>`).join("")}
+          ${p.materials.length > 5 ? `<span class="badge">+${p.materials.length - 5}</span>` : ""}
+        </div>
+      </td>
+      <td class="mono">${p.record_count}</td>
+      <td style="white-space:nowrap">
+        ${link ? `<a class="btn btn-sm" href="${link.url}" target="_blank" rel="noopener">${link.label}</a>` : ""}
+        <button class="btn btn-sm btn-paper-filter" data-paper-idx="${idx}">${state.lang === "zh" ? "精确筛选" : "Filter"}</button>
+      </td>
+    </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll(".btn-paper-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = list[parseInt(btn.getAttribute("data-paper-idx"), 10)];
+        if (!p) return;
+        const link = getPaperLink(p);
+        state.exactPaper = {
+          doi: (p.doi && !/^arXiv:/i.test(p.doi)) ? p.doi : null,
+          arxiv_id: link && link.isArxiv ? link.id : (p.arxiv_id || null),
+          sha256: p.sha256 || null,
+          first_author: p.first_author || null,
+          year: p.year || null,
+          label: `${p.first_author || "Paper"} (${p.year || "—"})`
+        };
+        state.exactMaterial = null;
+        state.q = "";
+        state.page = 1;
+        const searchIn = document.getElementById("f-search");
+        if (searchIn) searchIn.value = "";
+        switchTab("explorer");
+        applyFilters();
+      });
+    });
+  }
+
+  // ========================================================================
+  // Export Filtered Subset (CSV, JSON, JSON-LD, BibTeX)
+  // ========================================================================
+  function downloadBlob(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportFiltered(fmt) {
+    const recs = state.filteredRecords;
+    if (fmt === "json") {
+      downloadBlob(`te_station_filtered_${recs.length}.json`, JSON.stringify(recs, null, 2), "application/json;charset=utf-8");
+      showToast(`Exported ${recs.length} records as JSON`);
+    } else if (fmt === "csv") {
+      const cols = ["id","claim_id","pid","material_formula","research_track","material_class","crystal_system","space_group","sample_form","property_name","effect_mechanism","tensor_component","axis_or_orientation","tilt_angle_deg","value","value_uncertainty","unit","unit_ucum","si_value","si_unit","temperature_k","magnetic_field_t","method_type","is_compilation","first_author","year","doi","page","verbatim_quote"];
+      const escCsv = (v) => {
+        if (v === null || v === undefined) return "";
+        const s = String(v);
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [cols.join(",")].concat(recs.map((r) => cols.map((c) => escCsv(r[c])).join(",")));
+      downloadBlob(`te_station_filtered_${recs.length}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+      showToast(`Exported ${recs.length} records as CSV`);
+    } else if (fmt === "jsonld") {
+      const doc = {
+        "@context": { "@vocab": "https://schema.org/", "prov": "http://www.w3.org/ns/prov#" },
+        "@type": "Dataset",
+        "name": "TE Station Filtered Subset",
+        "license": "https://opensource.org/licenses/MIT",
+        "hasPart": recs.map((r) => {
+          const pl = getPaperLink(r);
+          return {
+            "@type": "Observation",
+            "identifier": r.pid,
+            "about": r.material_formula,
+            "measuredProperty": r.property_name,
+            "tensorComponent": r.tensor_component,
+            "value": r.value,
+            "unitText": r.unit,
+            "prov:wasDerivedFrom": pl ? pl.url : r.sha256
+          };
+        })
+      };
+      downloadBlob(`te_station_filtered_${recs.length}.jsonld`, JSON.stringify(doc, null, 2), "application/ld+json;charset=utf-8");
+      showToast(`Exported ${recs.length} records as JSON-LD`);
+    } else if (fmt === "bib") {
+      const recKeys = new Set();
+      recs.forEach((r) => {
+        if (r.doi) recKeys.add(`doi:${r.doi}`);
+        if (r.arxiv_id) recKeys.add(`arxiv:${r.arxiv_id}`);
+        if (r.sha256) recKeys.add(`sha:${r.sha256}`);
+      });
+      const matched = DATA.papers.filter((p) =>
+        (p.doi && recKeys.has(`doi:${p.doi}`)) ||
+        (p.arxiv_id && recKeys.has(`arxiv:${p.arxiv_id}`)) ||
+        (p.sha256 && recKeys.has(`sha:${p.sha256}`))
+      );
+      const bib = matched.map((p, i) => {
+        const key = (p.first_author || "Ref").replace(/\W+/g, "") + (p.year || "") + "_" + (i + 1);
+        const link = getPaperLink(p);
+        const idLines = link
+          ? (link.isArxiv
+              ? `  eprint = {${link.id}},\n  archivePrefix = {arXiv},\n  url = {${link.url}}`
+              : `  doi = {${link.id}}`)
+          : "";
+        return `@article{${key},\n  author = {${(p.authors || [p.first_author]).join(" and ")}},\n  title = {${p.title || ""}},\n  year = {${p.year || ""}}${idLines ? ",\n" + idLines : ""}\n}`;
+      }).join("\n\n");
+      downloadBlob(`te_station_citations_${matched.length}.bib`, bib, "application/x-bibtex;charset=utf-8");
+      showToast(`Exported ${matched.length} BibTeX citations`);
+    }
+  }
+
+  // ========================================================================
+  // Navigation, I18N, Theme & Deep-Link Routing
+  // ========================================================================
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+    });
+    document.querySelectorAll(".tab-panel").forEach((p) => {
+      p.classList.toggle("active", p.id === `panel-${tabId}`);
+    });
+    if (tabId === "materials") renderMaterialsTab();
+    if (tabId === "fair") renderPapersAndFair();
+  }
+
+  function syncPtableToggleUI() {
+    const t = I18N[state.lang];
+    const body = document.getElementById("ptable-body");
+    const btn = document.getElementById("btn-ptable-toggle");
+    const lbl = document.getElementById("lbl-ptable-toggle");
+    if (body) body.classList.toggle("collapsed", !state.ptableOpen);
+    if (btn) {
+      btn.classList.toggle("collapsed", !state.ptableOpen);
+      btn.setAttribute("aria-expanded", state.ptableOpen ? "true" : "false");
+    }
+    if (lbl) lbl.textContent = state.ptableOpen ? t.ptable_toggle_open : t.ptable_toggle_closed;
+  }
+
+  function applyLanguage() {
+    const t = I18N[state.lang];
+    const elCount = Object.keys(elementMaterialCounts).length;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+    const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+    const langBtn = document.getElementById("btn-lang");
+    if (langBtn) langBtn.textContent = state.lang === "zh" ? "EN" : "中文";
+
+    setText("brand-subtitle", t.subtitle);
+    setText("lbl-tab-explorer", t.tab_explorer);
+    setText("lbl-tab-materials", t.tab_materials);
+    setText("lbl-tab-fair", t.tab_fair);
+
+    setText("kpi-lbl-records", t.kpi_records);
+    setText("kpi-lbl-materials", t.kpi_materials);
+    setText("kpi-lbl-papers", t.kpi_papers);
+    setText("kpi-lbl-goniopolar", t.kpi_goniopolar);
+    setText("kpi-lbl-methods", t.kpi_methods);
+
+    setText("ptable-title", t.ptable_title(elCount));
+    setText("btn-clear-els", t.ptable_clear);
+    syncPtableToggleUI();
+
+    // Sidebar & Explorer
+    setText("lbl-sidebar-title", t.sidebar_title);
+    setText("btn-reset-filters", t.btn_reset);
+    setText("lbl-f-search", t.f_search);
+    setPh("f-search", t.f_search_ph);
+    setText("lbl-f-track", t.f_track);
+    setText("lbl-f-prop", t.f_prop);
+    setText("lbl-f-class", t.f_class);
+    setText("lbl-f-crystal", t.f_crystal);
+    setText("lbl-f-form", t.f_form);
+    setText("lbl-f-method", t.f_method);
+    setHtml("lbl-f-temp", t.f_temp);
+    setHtml("lbl-f-bfield", t.f_bfield);
+    setText("lbl-f-primary", t.f_primary);
+
+    setText("lbl-colormode", t.lbl_colormode);
+    setText("lbl-export", t.lbl_export);
+    const cm = document.getElementById("f-colormode");
+    if (cm) {
+      cm.options[0].text = t.color_smart;
+      cm.options[1].text = t.color_prop;
+      cm.options[2].text = t.color_excel;
+    }
+
+    setText("th-id", t.th_id);
+    setText("th-material", t.th_material);
+    setText("th-track", t.th_track);
+    setText("th-prop", t.th_prop);
+    setText("th-tensor", t.th_tensor);
+    setText("th-value", t.th_value);
+    setText("th-unit", t.th_unit);
+    setText("th-cond", t.th_cond);
+    setText("th-method", t.th_method);
+    setText("th-source", t.th_source);
+    setText("lbl-page-size", t.lbl_page_size);
+    setText("btn-prev-page", t.btn_prev);
+    setText("btn-next-page", t.btn_next);
+
+    // Materials toolbar
+    setHtml("btn-mat-only-b", t.mat_only_b);
+    setHtml("btn-mat-only-ext", t.mat_only_ext);
+    setHtml("btn-mat-only-gonio", t.mat_only_gonio);
+    const ms = document.getElementById("mat-sort-select");
+    if (ms) {
+      ms.options[0].text = t.mat_sort_rich;
+      ms.options[1].text = t.mat_sort_records;
+      ms.options[2].text = t.mat_sort_alpha;
+    }
+    setPh("mat-search-input", t.mat_search_ph);
+
+    // FAIR & Papers
+    setHtml("lbl-fair-f", t.fair_f);
+    setHtml("lbl-fair-a", t.fair_a);
+    setHtml("lbl-fair-i", t.fair_i);
+    setHtml("lbl-fair-r", t.fair_r);
+    setText("fair-el-count", String(elCount));
+    setText("lbl-fair-prog", t.fair_prog);
+    setText("lbl-papers-title", t.papers_title(DATA.papers.length));
+    setPh("paper-search-input", t.papers_search_ph);
+    setText("btn-download-bib", t.btn_download_bib);
+    setText("th-paper-year", t.th_paper_year);
+    setText("th-paper-title", t.th_paper_title);
+    setText("th-paper-mats", t.th_paper_mats);
+    setText("th-paper-recs", t.th_paper_recs);
+    setText("th-paper-actions", t.th_paper_actions);
+
+    // Drawer chrome
+    setText("lbl-drawer-kicker", t.drawer_kicker);
+    setText("btn-close-drawer", t.drawer_close);
+    setText("btn-drawer-back", t.drawer_back);
+
+    populateSelects();
+    renderPeriodicTable();
+    applyFilters();
+    renderMaterialsTab();
+    renderPapersAndFair();
+  }
+
+  function handleHashRouting() {
+    const h = window.location.hash || "";
+    if (h.startsWith("#record=")) {
+      const cid = decodeURIComponent(h.slice("#record=".length));
+      const rec = DATA.records.find((r) => r.claim_id === cid || String(r.id) === cid);
+      if (rec) openProvenanceDrawer(rec);
+    } else if (h.startsWith("#material=")) {
+      const fm = decodeURIComponent(h.slice("#material=".length));
+      openMaterialDossier(fm);
+    } else if (h.startsWith("#tab=")) {
+      const tb = decodeURIComponent(h.slice("#tab=".length));
+      if (["explorer", "materials", "fair"].includes(tb)) switchTab(tb);
+    }
+  }
+
+  function syncThemeUI() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const btn = document.getElementById("btn-theme");
+    if (btn) btn.textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+
+  function initScrollFabs() {
+    const fabGroup = document.getElementById("scroll-fab-group");
+    const btnTop = document.getElementById("btn-scroll-top");
+    const btnBot = document.getElementById("btn-scroll-bottom");
+    if (!fabGroup) return;
+    const update = () => {
+      const docH = document.documentElement.scrollHeight;
+      const winH = window.innerHeight;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const scrollable = docH - winH > 260;
+      fabGroup.classList.toggle("visible", scrollable);
+      if (btnTop) btnTop.classList.toggle("is-hidden", y < 220);
+      if (btnBot) btnBot.classList.toggle("is-hidden", y + winH >= docH - 120);
+    };
+    if (btnTop) btnTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    if (btnBot) btnBot.addEventListener("click", () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  function init() {
+    syncThemeUI();
+    applyLanguage();
+    initScrollFabs();
+
+    // Tab clicks
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    // Periodic table toggle & AND/OR
+    const togglePtable = () => {
+      state.ptableOpen = !state.ptableOpen;
+      syncPtableToggleUI();
+    };
+    document.getElementById("ptable-header").addEventListener("click", (ev) => {
+      if (ev.target.closest("button")) return;
+      togglePtable();
+    });
+    const ptableToggleBtn = document.getElementById("btn-ptable-toggle");
+    if (ptableToggleBtn) ptableToggleBtn.addEventListener("click", togglePtable);
+
+    document.getElementById("btn-el-mode").addEventListener("click", () => {
+      state.elMatchMode = state.elMatchMode === "AND" ? "OR" : "AND";
+      document.getElementById("btn-el-mode").textContent = `Match: ${state.elMatchMode}`;
+      state.page = 1;
+      renderPeriodicTable();
+      applyFilters();
+    });
+    document.getElementById("btn-clear-els").addEventListener("click", () => {
+      state.selectedElements.clear();
+      state.page = 1;
+      renderPeriodicTable();
+      applyFilters();
+    });
+
+    // Sidebar filter listeners
+    const bindInput = (id, key, isCheckbox) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(isCheckbox ? "change" : "input", () => {
+        state[key] = isCheckbox ? el.checked : el.value;
+        state.page = 1;
+        applyFilters();
+      });
+    };
+    bindInput("f-search", "q");
+    bindInput("f-track", "track");
+    bindInput("f-prop", "prop");
+    bindInput("f-class", "matClass");
+    bindInput("f-crystal", "crystal");
+    bindInput("f-form", "form");
+    bindInput("f-method", "method");
+    bindInput("f-primary", "primaryOnly", true);
+    bindInput("f-tmin", "tMin");
+    bindInput("f-tmax", "tMax");
+    bindInput("f-bmin", "bMin");
+    bindInput("f-bmax", "bMax");
+    bindInput("f-colormode", "colorMode");
+
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      state.selectedElements.clear();
+      state.exactMaterial = null;
+      state.exactPaper = null;
+      state.q = ""; state.track = ""; state.prop = ""; state.matClass = "";
+      state.crystal = ""; state.form = ""; state.method = "";
+      state.primaryOnly = false; state.tMin = ""; state.tMax = ""; state.bMin = ""; state.bMax = "";
+      state.page = 1;
+      ["f-search","f-track","f-prop","f-class","f-crystal","f-form","f-method","f-tmin","f-tmax","f-bmin","f-bmax"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("f-primary").checked = false;
+      renderPeriodicTable();
+      applyFilters();
+    });
+
+    // Table column sorting
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.getAttribute("data-sort");
+        if (state.sortKey === k) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        else { state.sortKey = k; state.sortDir = k === "value" ? "desc" : "asc"; }
+        applyFilters();
+      });
+    });
+
+    // Pagination (Prev, Next, Page Size, Quick Jump)
+    document.getElementById("btn-prev-page").addEventListener("click", () => {
+      if (state.page > 1) { state.page--; renderExplorerTable(); }
+    });
+    document.getElementById("btn-next-page").addEventListener("click", () => {
+      state.page++; renderExplorerTable();
+    });
+    const pageSizeSel = document.getElementById("page-size-select");
+    if (pageSizeSel) {
+      pageSizeSel.addEventListener("change", () => {
+        state.pageSize = parseInt(pageSizeSel.value, 10) || 25;
+        state.page = 1;
+        renderExplorerTable();
+      });
+    }
+    const doPageJump = () => {
+      const inp = document.getElementById("page-jump-input");
+      if (!inp) return;
+      const target = parseInt(inp.value, 10);
+      const totalPages = Math.max(1, Math.ceil(state.filteredRecords.length / state.pageSize));
+      if (!Number.isNaN(target) && target >= 1) {
+        state.page = Math.min(totalPages, Math.max(1, target));
+        inp.value = "";
+        renderExplorerTable();
+      }
+    };
+    const jumpBtn = document.getElementById("btn-page-jump");
+    if (jumpBtn) jumpBtn.addEventListener("click", doPageJump);
+    const jumpInp = document.getElementById("page-jump-input");
+    if (jumpInp) {
+      jumpInp.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); doPageJump(); }
+      });
+    }
+
+    // Export buttons
+    document.querySelectorAll("[data-export]").forEach((btn) => {
+      btn.addEventListener("click", () => exportFiltered(btn.getAttribute("data-export")));
+    });
+
+    // Materials condition flags, sort & search
+    document.querySelectorAll(".filter-pill[data-mat-flag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const flag = btn.getAttribute("data-mat-flag");
+        state.matFlags[flag] = !state.matFlags[flag];
+        btn.classList.toggle("active", state.matFlags[flag]);
+        renderMaterialsTab();
+      });
+    });
+    const matSortSel = document.getElementById("mat-sort-select");
+    if (matSortSel) {
+      matSortSel.addEventListener("change", () => {
+        state.matSort = matSortSel.value;
+        renderMaterialsTab();
+      });
+    }
+    document.getElementById("mat-search-input").addEventListener("input", (ev) => {
+      state.matSearch = ev.target.value;
+      renderMaterialsTab();
+    });
+
+    // Papers search
+    document.getElementById("paper-search-input").addEventListener("input", (ev) => {
+      state.paperSearch = ev.target.value;
+      renderPapersAndFair();
+    });
+
+    // Theme & Language & Cite
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("te-station-theme", state.theme); } catch (e) {}
+      syncThemeUI();
+    });
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      try { localStorage.setItem("te-station-lang", state.lang); } catch (e) {}
+      applyLanguage();
+    });
+    document.getElementById("btn-cite-dataset").addEventListener("click", () => {
+      const bib = `@misc{TEStation2026,\n  author       = {LeonZhang},\n  title        = {TE Station: Anisotropic Thermoelectric Transport Database},\n  year         = {2026},\n  publisher    = {GitHub},\n  journal      = {GitHub repository},\n  howpublished = {\\url{https://github.com/leonzhang436/leonzhang436.github.io}},\n  url          = {https://leonzhang436.github.io}\n}`;
+      copyText(bib);
+      showToast(state.lang === "zh" ? "已复制数据库 BibTeX 引用至剪贴板！" : "Dataset BibTeX copied to clipboard!");
+    });
+
+    // Drawer close & back
+    const backBtn = document.getElementById("btn-drawer-back");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        if (state.lastDossierFormula) openMaterialDossier(state.lastDossierFormula, state.dossierFormFilter);
+      });
+    }
+    document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+    document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") closeDrawer();
+    });
+
+    handleHashRouting();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

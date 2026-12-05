@@ -23,6 +23,14 @@
     "si_factor": 1e-09,
     "si_unit": "V/K"
   },
+  "k_B/e": {
+    "symbol_display": "k_B/e",
+    "ucum": "uV.K-1",
+    "qudt": null,
+    "dimension": "thermopower",
+    "si_factor": 8.617333262e-05,
+    "si_unit": "V/K"
+  },
   "uV/(K*T)": {
     "symbol_display": "μV·K⁻¹·T⁻¹",
     "ucum": "uV.K-1.T-1",
@@ -55,6 +63,14 @@
     "si_factor": 1.0,
     "si_unit": "W/(m*K)"
   },
+  "nW/K": {
+    "symbol_display": "nW·K⁻¹",
+    "ucum": "nW.K-1",
+    "qudt": "http://qudt.org/vocab/unit/NanoW-PER-K",
+    "dimension": "thermal_conductance",
+    "si_factor": 1e-09,
+    "si_unit": "W/K"
+  },
   "uOhm*cm": {
     "symbol_display": "μΩ·cm",
     "ucum": "uOhm.cm",
@@ -78,6 +94,30 @@
     "dimension": "electrical_resistivity",
     "si_factor": 0.01,
     "si_unit": "Ohm*m"
+  },
+  "uOhm*cm^2": {
+    "symbol_display": "μΩ·cm²",
+    "ucum": "uOhm.cm2",
+    "qudt": null,
+    "dimension": "resistance_area_product",
+    "si_factor": 1e-10,
+    "si_unit": "Ohm*m^2"
+  },
+  "Ohm": {
+    "symbol_display": "Ω",
+    "ucum": "Ohm",
+    "qudt": "http://qudt.org/vocab/unit/OHM",
+    "dimension": "electrical_resistance",
+    "si_factor": 1.0,
+    "si_unit": "Ohm"
+  },
+  "mOhm": {
+    "symbol_display": "mΩ",
+    "ucum": "mOhm",
+    "qudt": "http://qudt.org/vocab/unit/MilliOHM",
+    "dimension": "electrical_resistance",
+    "si_factor": 0.001,
+    "si_unit": "Ohm"
   },
   "S/cm": {
     "symbol_display": "S·cm⁻¹",
@@ -151,6 +191,30 @@
     "si_factor": 0.01,
     "si_unit": "1"
   },
+  "%/100K": {
+    "symbol_display": "%·(100 K)⁻¹",
+    "ucum": "%/(100.K)",
+    "qudt": null,
+    "dimension": "temperature_coefficient",
+    "si_factor": 0.0001,
+    "si_unit": "K^-1"
+  },
+  "%/eV": {
+    "symbol_display": "%·eV⁻¹",
+    "ucum": "%/eV",
+    "qudt": null,
+    "dimension": "energy_sensitivity",
+    "si_factor": 6.24150907446e+16,
+    "si_unit": "J^-1"
+  },
+  "V": {
+    "symbol_display": "V",
+    "ucum": "V",
+    "qudt": "http://qudt.org/vocab/unit/V",
+    "dimension": "voltage",
+    "si_factor": 1.0,
+    "si_unit": "V"
+  },
   "mV": {
     "symbol_display": "mV",
     "ucum": "mV",
@@ -159,6 +223,94 @@
     "si_factor": 0.001,
     "si_unit": "V"
   },
+  "uV": {
+    "symbol_display": "μV",
+    "ucum": "uV",
+    "qudt": "http://qudt.org/vocab/unit/MicroV",
+    "dimension": "voltage",
+    "si_factor": 1e-06,
+    "si_unit": "V"
+  },
+  "nV": {
+    "symbol_display": "nV",
+    "ucum": "nV",
+    "qudt": "http://qudt.org/vocab/unit/NanoV",
+    "dimension": "voltage",
+    "si_factor": 1e-09,
+    "si_unit": "V"
+  },
+  "uV/mm": {
+    "symbol_display": "μV·mm⁻¹",
+    "ucum": "uV.mm-1",
+    "qudt": null,
+    "dimension": "electric_field",
+    "si_factor": 0.001,
+    "si_unit": "V/m"
+  },
+  "nA": {
+    "symbol_display": "nA",
+    "ucum": "nA",
+    "qudt": "http://qudt.org/vocab/unit/NanoA",
+    "dimension": "electric_current",
+    "si_factor": 1e-09,
+    "si_unit": "A"
+  },
+  "mW": {
+    "symbol_display": "mW",
+    "ucum": "mW",
+    "qudt": "http://qudt.org/vocab/unit/MilliW",
+    "dimension": "power",
+    "si_factor": 0.001,
+    "si_unit": "W"
+  },
+  "uW": {
+    "symbol_display": "μW",
+    "ucum": "uW",
+    "qudt": "http://qudt.org/vocab/unit/MicroW",
+    "dimension": "power",
+    "si_factor": 1e-06,
+    "si_unit": "W"
+  },
+  "mW/cm^2": {
+    "symbol_display": "mW·cm⁻²",
+    "ucum": "mW.cm-2",
+    "qudt": "http://qudt.org/vocab/unit/MilliW-PER-CentiM2",
+    "dimension": "power_density",
+    "si_factor": 10.0,
+    "si_unit": "W/m^2"
+  },
+  "uW/cm^2": {
+    "symbol_display": "μW·cm⁻²",
+    "ucum": "uW.cm-2",
+    "qudt": "http://qudt.org/vocab/unit/MicroW-PER-CentiM2",
+    "dimension": "power_density",
+    "si_factor": 0.01,
+    "si_unit": "W/m^2"
+  },
+  "mW/(cm^2*(K/mm)^2)": {
+    "symbol_display": "mW·cm⁻²·(K·mm⁻¹)⁻²",
+    "ucum": "mW.cm-2.K-2.mm2",
+    "qudt": null,
+    "dimension": "normalized_power_density",
+    "si_factor": 1e-05,
+    "si_unit": "W/K^2"
+  },
+  "uV*m^2/W": {
+    "symbol_display": "μV·m²·W⁻¹",
+    "ucum": "uV.m2.W-1",
+    "qudt": null,
+    "dimension": "heat_flux_sensitivity",
+    "si_factor": 1e-06,
+    "si_unit": "V*m^2/W"
+  },
+  "1e-7 V*m^2/W": {
+    "symbol_display": "10⁻⁷ V·m²·W⁻¹",
+    "ucum": "10*-7.V.m2.W-1",
+    "qudt": null,
+    "dimension": "heat_flux_sensitivity",
+    "si_factor": 1e-07,
+    "si_unit": "V*m^2/W"
+  },
   "K": {
     "symbol_display": "K",
     "ucum": "K",
@@ -166,6 +318,30 @@
     "dimension": "temperature",
     "si_factor": 1.0,
     "si_unit": "K"
+  },
+  "T": {
+    "symbol_display": "T",
+    "ucum": "T",
+    "qudt": "http://qudt.org/vocab/unit/T",
+    "dimension": "magnetic_flux_density",
+    "si_factor": 1.0,
+    "si_unit": "T"
+  },
+  "deg": {
+    "symbol_display": "°",
+    "ucum": "deg",
+    "qudt": "http://qudt.org/vocab/unit/DEG",
+    "dimension": "plane_angle",
+    "si_factor": 0.017453292519943295,
+    "si_unit": "rad"
+  },
+  "Angstrom": {
+    "symbol_display": "Å",
+    "ucum": "Ao",
+    "qudt": "http://qudt.org/vocab/unit/ANGSTROM",
+    "dimension": "length",
+    "si_factor": 1e-10,
+    "si_unit": "m"
   },
   "meV": {
     "symbol_display": "meV",
@@ -182,5 +358,45 @@
     "dimension": "energy",
     "si_factor": 1.602176634e-19,
     "si_unit": "J"
+  },
+  "cm^2/(V*s)": {
+    "symbol_display": "cm²·V⁻¹·s⁻¹",
+    "ucum": "cm2.V-1.s-1",
+    "qudt": "http://qudt.org/vocab/unit/CentiM2-PER-V-SEC",
+    "dimension": "carrier_mobility",
+    "si_factor": 0.0001,
+    "si_unit": "m^2/(V*s)"
+  },
+  "10^13 W/(m*K*s)": {
+    "symbol_display": "10¹³ W·m⁻¹·K⁻¹·s⁻¹",
+    "ucum": "10*13.W.m-1.K-1.s-1",
+    "qudt": null,
+    "dimension": "thermal_conductivity_per_tau",
+    "si_factor": 10000000000000.0,
+    "si_unit": "W/(m*K*s)"
+  },
+  "10^20 Ohm^-1 m^-1 s^-1": {
+    "symbol_display": "10²⁰ Ω⁻¹·m⁻¹·s⁻¹",
+    "ucum": "10*20.Ohm-1.m-1.s-1",
+    "qudt": null,
+    "dimension": "electrical_conductivity_per_tau",
+    "si_factor": 1e+20,
+    "si_unit": "S/(m*s)"
+  },
+  "1e19/(Ohm*m*s)": {
+    "symbol_display": "10¹⁹ Ω⁻¹·m⁻¹·s⁻¹",
+    "ucum": "10*19.Ohm-1.m-1.s-1",
+    "qudt": null,
+    "dimension": "electrical_conductivity_per_tau",
+    "si_factor": 1e+19,
+    "si_unit": "S/(m*s)"
+  },
+  "1e10 W/(m*K^2*s)": {
+    "symbol_display": "10¹⁰ W·m⁻¹·K⁻²·s⁻¹",
+    "ucum": "10*10.W.m-1.K-2.s-1",
+    "qudt": null,
+    "dimension": "power_factor_per_tau",
+    "si_factor": 10000000000.0,
+    "si_unit": "W/(m*K^2*s)"
   }
 }
