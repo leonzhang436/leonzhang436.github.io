@@ -699,38 +699,54 @@ def build_transverse_preset(fm, mrecs, mat_entry, is_goniopolar):
     valid_groups.sort()
     _, _, _, temp_k, sform, ax1, s1, ax2, s2 = valid_groups[0]
 
-    # Collect measured zero-field thermal conductivity & electrical resistivity (aligned to axes if possible)
+    # Collect measured zero-field thermal conductivity & electrical resistivity (prefer matching temp_k, aligned to axes)
+    kap_by_ax_t = {}
     kap_by_ax = {}
+    kap_all_t = []
     kap_all = []
     for r in mrecs:
         if r["property_name"] == "thermal_conductivity" and r["unit"] == "W/(m*K)" and r["value"] and r["value"] > 0:
             if r["magnetic_field_t"] in (0.0, None) and r["sample_form"] != "polycrystal":
+                t_match = (temp_k is not None and r.get("temperature_k") == temp_k)
                 kap_all.append(r["value"])
+                if t_match:
+                    kap_all_t.append(r["value"])
                 m_ax = re.match(r"^kappa_(aa|bb|cc|xx|yy|zz|ab|a|b|c|x|y|z)$", (r.get("tensor_component") or "").strip())
                 if m_ax:
                     k_ax = m_ax.group(1)
                     if len(k_ax) == 2 and k_ax[0] == k_ax[1]:
                         k_ax = k_ax[0]
                     kap_by_ax.setdefault(k_ax, r["value"])
+                    if t_match:
+                        kap_by_ax_t.setdefault(k_ax, r["value"])
 
+    rho_by_ax_t = {}
     rho_by_ax = {}
+    rho_all_t = []
     rho_all = []
     for r in mrecs:
         if r["property_name"] == "electrical_resistivity" and r["value"] and r["value"] > 0:
             rv = rho_to_uohm_cm(r["value"], r["unit"])
             if rv is not None and r["magnetic_field_t"] in (0.0, None) and r["sample_form"] != "polycrystal":
+                t_match = (temp_k is not None and r.get("temperature_k") == temp_k)
                 rho_all.append(rv)
+                if t_match:
+                    rho_all_t.append(rv)
                 m_ax = re.match(r"^rho_(aa|bb|cc|xx|yy|zz|ab|a|b|c|x|y|z)$", (r.get("tensor_component") or "").strip())
                 if m_ax:
                     r_ax = m_ax.group(1)
                     if len(r_ax) == 2 and r_ax[0] == r_ax[1]:
                         r_ax = r_ax[0]
                     rho_by_ax.setdefault(r_ax, rv)
+                    if t_match:
+                        rho_by_ax_t.setdefault(r_ax, rv)
 
-    k1 = kap_by_ax.get(ax1, kap_all[0] if kap_all else 3.0)
-    k2 = kap_by_ax.get(ax2, kap_all[-1] if len(kap_all) >= 2 else (kap_all[0] if kap_all else 3.0))
-    r1 = rho_by_ax.get(ax1, rho_all[0] if rho_all else 100.0)
-    r2 = rho_by_ax.get(ax2, rho_all[-1] if len(rho_all) >= 2 else (rho_all[0] if rho_all else 100.0))
+    kap_pool = kap_all_t or kap_all
+    rho_pool = rho_all_t or rho_all
+    k1 = kap_by_ax_t.get(ax1, kap_by_ax.get(ax1, kap_pool[0] if kap_pool else 3.0))
+    k2 = kap_by_ax_t.get(ax2, kap_by_ax.get(ax2, kap_pool[-1] if len(kap_pool) >= 2 else (kap_pool[0] if kap_pool else 3.0)))
+    r1 = rho_by_ax_t.get(ax1, rho_by_ax.get(ax1, rho_pool[0] if rho_pool else 100.0))
+    r2 = rho_by_ax_t.get(ax2, rho_by_ax.get(ax2, rho_pool[-1] if len(rho_pool) >= 2 else (rho_pool[0] if rho_pool else 100.0)))
 
     return {
         "material_formula": fm,
@@ -1083,6 +1099,13 @@ def main():
         {"id": "unit_property_consistency", "name": "Dimensional & Canonical Unit Consistency", "desc": "Validates dimensional compatibility between canonical property_name and unit (mapped to UCUM / QUDT)."}
     ]
 
+    # Embed Pure Bi SCS/CCS Tensor Archive if present
+    pure_bi_archive = None
+    pure_bi_path = os.path.join(OUT_DIR, "data", "pure_bi", "pure_bi_archive.json")
+    if os.path.exists(pure_bi_path):
+        with open(pure_bi_path, "r", encoding="utf-8") as f:
+            pure_bi_archive = json.load(f)
+
     # Pre-bundle JS for instant zero-CORS loading both online & via local file://
     bundle_payload = {
         "meta": {
@@ -1103,6 +1126,7 @@ def main():
         "propUnitStats": prop_unit_stats,
         "unitsOntology": UNITS_ONTOLOGY,
         "hooks": hooks_meta,
+        "pureBiArchive": pure_bi_archive,
     }
     with open(os.path.join(OUT_DIR, "data", "te_station_bundle.js"), "w", encoding="utf-8") as f:
         f.write("// Auto-generated TE Station FAIR Data Bundle (supports offline file:// and HTTPS)\n")

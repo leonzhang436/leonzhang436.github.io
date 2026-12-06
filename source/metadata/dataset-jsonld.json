@@ -10,7 +10,7 @@
   "@id": "https://leonzhang436.github.io/#dataset",
   "name": "TE Station: Anisotropic & Transverse Thermoelectric Materials Database",
   "alternateName": "Anisotropic TE Station Open Database",
-  "description": "FAIR-compliant open scientific database of 328 PDF-grounded anisotropic and transverse thermoelectric property records across 71 confirmed crystalline material systems (extracted from 36 publications; crystal attribution and values awaiting manual review).",
+  "description": "FAIR-compliant open scientific database of 606 PDF-grounded anisotropic and transverse thermoelectric property records across 71 confirmed crystalline material systems (extracted from 37 publications; crystal attribution and values awaiting manual review).",
   "url": "https://leonzhang436.github.io",
   "version": "1.2.0",
   "dateCreated": "2026-11-30",

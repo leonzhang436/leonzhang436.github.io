@@ -382,7 +382,7 @@
     },
     "id": {
       "type": "integer",
-      "description": "Sequential record integer ID (1..328)"
+      "description": "Sequential record integer ID (1..606)"
     },
     "pid": {
       "type": "string",

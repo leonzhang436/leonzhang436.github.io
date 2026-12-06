@@ -58,14 +58,16 @@
       "Magneto-Seebeck & TMS"
     ],
     "properties": [
+      "anisotropy_ratio",
       "electrical_resistivity",
       "seebeck_coefficient",
       "thermal_conductivity",
       "zt"
     ],
-    "record_count": 6,
-    "paper_count": 1,
+    "record_count": 284,
+    "paper_count": 2,
     "dois": [
+      "10.1088/0256-307X/43/2/020802",
       "10.1103/PhysRevB.105.235116"
     ],
     "arxiv_ids": [],
@@ -73,7 +75,7 @@
     "seebeck_max_uVK": 191.0,
     "delta_seebeck_uVK": 468.0,
     "is_goniopolar_candidate": false,
-    "max_zt": 0.37,
+    "max_zt": 0.571,
     "max_abs_ane_uVK": null,
     "max_abs_transverse_S_uVK": null,
     "verification_status": "needs_manual_review"

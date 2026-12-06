@@ -117,6 +117,7 @@
       subtitle: "各向异性与横向热电材料开放数据库 · 原文溯源 · 需人工核查 · 遵循 FAIR 科学数据原则",
       tab_explorer: "数据探索台",
       tab_materials: "材料体系档案",
+      tab_bi: "纯 Bi 张量档案库",
       tab_fair: "文献库与 FAIR 中心",
       kpi_records: "当前筛选记录 / 总计",
       kpi_materials: "涉及材料体系",
@@ -186,6 +187,7 @@
       subtitle: "Open Anisotropic & Transverse Thermoelectric Materials Database · PDF Grounded · Needs Manual Review",
       tab_explorer: "Data Explorer",
       tab_materials: "Material Dossiers",
+      tab_bi: "Pure Bi Tensor Archive",
       tab_fair: "Papers & FAIR Hub",
       kpi_records: "Filtered / Total Records",
       kpi_materials: "Material Systems",
@@ -303,7 +305,17 @@
     matFlags: { hasB: false, hasExt: false, goniopolar: false },
     matSort: "rich",
     matSearch: "",
-    paperSearch: ""
+    paperSearch: "",
+    biTemp: 300,
+    biProp: "rho",
+    biScsMode: "nominal",
+    biCcsSource: "Gallo1963",
+    biFigView: "interactive",
+    biEnabledSources: new Set(["Qin2026", "Gallo1963", "Yim1972", "Lenoir1996"]),
+    biTableFrame: "all",
+    biTableSource: "all",
+    biTableFig: "all",
+    dossierBiFrame: "ccs"
   };
 
   // Safe Clipboard Helper (works on HTTPS and offline file://)
@@ -874,6 +886,12 @@
 
     document.getElementById("tab-cnt-explorer").textContent = recs.length;
     document.getElementById("tab-cnt-materials").textContent = DATA.materials.length;
+    const biCntEl = document.getElementById("tab-cnt-bi");
+    if (biCntEl) {
+      biCntEl.textContent = (DATA.pureBiArchive && DATA.pureBiArchive.counts)
+        ? DATA.pureBiArchive.counts.total_records
+        : (RECORDS_BY_MATERIAL["Bi"] || []).length;
+    }
     document.getElementById("tab-cnt-papers").textContent = DATA.papers.length;
   }
 
@@ -1860,9 +1878,14 @@
     });
     const formGroupsPresent = Object.keys(formCounts);
 
-    const activeRecs = state.dossierFormFilter === "all"
+    const activeRecs = (state.dossierFormFilter === "all"
       ? allMrecs
-      : allMrecs.filter((r) => getSampleFormMeta(r.sample_form).group === state.dossierFormFilter);
+      : allMrecs.filter((r) => getSampleFormMeta(r.sample_form).group === state.dossierFormFilter)
+    ).filter((r) => {
+      if (formula !== "Bi" || !state.dossierBiFrame || state.dossierBiFrame === "all") return true;
+      const isScs = String(r.tensor_component || "").includes("SCS");
+      return state.dossierBiFrame === "scs" ? isScs : !isScs;
+    });
 
     const activeBuckets = { b_zero: [], b_nonzero: [], b_unspec: [], ext: [] };
     activeRecs.forEach((r) => activeBuckets[getRecordConditionBucket(r)].push(r));
@@ -1970,12 +1993,42 @@
         </div>`
       : "";
 
+    const biCtaHtml = (formula === "Bi" && DATA.pureBiArchive)
+      ? `<div class="bi-dossier-cta">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>
+              <strong style="font-size:13px">⚛️ ${state.lang === "zh" ? "纯 Bi 完整 SCS / CCS 张量档案库（4 篇文献 · 278 条图件数据）" : "Pure Bi SCS / CCS Tensor Archive (4 Papers · 278 Figure-Grounded Records)"}</strong>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px">
+                ${state.lang === "zh"
+                  ? "含 Qin et al. (2026) SCS 3×3 有效张量矩阵、Gallo / Yim / Lenoir CCS diag(Taa,Taa,Tcc) 固有张量、Fig. 2(a)–(c) 交互对比与分类一键导出 CSV。"
+                  : "Includes Qin et al. (2026) 3×3 SCS effective tensors, Gallo / Yim / Lenoir CCS diag(Taa,Taa,Tcc) intrinsic tensors, interactive Fig. 2(a)–(c) plots, and categorized 1-click CSV exports."}
+              </div>
+            </div>
+            <button class="btn btn-sm btn-primary" id="btn-open-bi-archive-tab" type="button">
+              🔭 ${state.lang === "zh" ? "进入纯 Bi 张量档案库 →" : "Open Pure Bi Tensor Archive →"}
+            </button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span style="font-size:11.5px;color:var(--text-secondary);font-weight:600">${state.lang === "zh" ? "切换下方矩阵坐标系:" : "Matrix Frame:"}</span>
+            <button class="filter-pill ${state.dossierBiFrame === "ccs" ? "active" : ""}" data-bi-dossier-frame="ccs" type="button">CCS (Binary/Trigonal)</button>
+            <button class="filter-pill ${state.dossierBiFrame === "scs" ? "active" : ""}" data-bi-dossier-frame="scs" type="button">SCS (Out/In-plane)</button>
+            <button class="filter-pill ${state.dossierBiFrame === "all" ? "active" : ""}" data-bi-dossier-frame="all" type="button">${state.lang === "zh" ? "全部" : "All"}</button>
+            <span style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">
+              <a class="btn btn-sm" href="data/pure_bi/bi_scs_effective_tensors.csv" download>⬇️ SCS 3×3 CSV</a>
+              <a class="btn btn-sm" href="data/pure_bi/bi_ccs_intrinsic_tensors.csv" download>⬇️ CCS diag CSV</a>
+              <a class="btn btn-sm" href="data/pure_bi/bi_all_4papers_master.csv" download>⬇️ 4 文献总表 CSV</a>
+            </span>
+          </div>
+        </div>`
+      : "";
+
     body.innerHTML = `
       ${renderReviewBannerHTML(m.verification_status)}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-sm btn-primary" id="btn-filter-this-mat">🔍 ${state.lang === "zh" ? "在探索台中精确筛选该材料" : "Exact Filter in Explorer"} (${allMrecs.length})</button>
         <a class="btn btn-sm" href="https://next-gen.materialsproject.org/materials?formula=${encodeURIComponent(formula)}" target="_blank" rel="noopener">Materials Project ↗</a>
       </div>
+      ${biCtaHtml}
 
       <div class="kv-grid">
         <div class="kv-item">
@@ -2023,6 +2076,22 @@
       });
     });
 
+    body.querySelectorAll("[data-bi-dossier-frame]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.dossierBiFrame = btn.getAttribute("data-bi-dossier-frame") || "ccs";
+        openMaterialDossier(formula, state.dossierFormFilter);
+      });
+    });
+
+    const openBiTabBtn = document.getElementById("btn-open-bi-archive-tab");
+    if (openBiTabBtn) {
+      openBiTabBtn.addEventListener("click", () => {
+        closeDrawer();
+        switchTab("bi-archive");
+        window.history.replaceState(null, "", "#tab=bi-archive");
+      });
+    }
+
     document.getElementById("btn-filter-this-mat").addEventListener("click", () => {
       closeDrawer();
       state.exactMaterial = formula;
@@ -2047,7 +2116,571 @@
   }
 
   // ========================================================================
-  // TAB 3: Papers Corpus & FAIR Hub
+  // TAB 3: Pure Bismuth (Bi) SCS / CCS Tensor Archive & Fig. 2(a)-(c)
+  // ========================================================================
+  function getBiRecordSourceKey(r) {
+    const notes = String(r.notes || "");
+    if (notes.startsWith("[BI-QIN2026")) return "Qin2026";
+    if (notes.startsWith("[BI-GALLO1963")) return "Gallo1963";
+    if (notes.startsWith("[BI-YIM1972")) return "Yim1972";
+    if (notes.startsWith("[BI-LENOIR1996")) return "Lenoir1996";
+    if (notes.startsWith("[BI-REFCOMPILATION")) return "RefCompilation";
+    return "Other";
+  }
+
+  function getBiRecordFigKey(r) {
+    const notes = String(r.notes || "");
+    if (notes.includes("Figure: Fig. 2(a)")) return "fig2a";
+    if (notes.includes("Figure: Fig. 2(b)")) return "fig2b";
+    if (notes.includes("Figure: Fig. 2(c)")) return "fig2c";
+    return "fig34";
+  }
+
+  function renderBiSvgChart(figCfg, enabledSources, lang) {
+    const W = 430;
+    const H = 290;
+    const padL = 52;
+    const padR = 16;
+    const padT = 16;
+    const padB = 38;
+    const pw = W - padL - padR;
+    const ph = H - padT - padB;
+
+    const xMin = 85;
+    const xMax = 315;
+    const [yMin, yMax] = figCfg.yRange_canon;
+    const isSeebeck = figCfg.propKey === "S";
+
+    const sx = (t) => padL + ((t - xMin) / (xMax - xMin)) * pw;
+    const sy = (v) => padT + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+    // Gridlines
+    const xTicks = [100, 150, 200, 250, 300];
+    const yTickCount = 5;
+    let gridSvg = "";
+    xTicks.forEach((tk) => {
+      const x = sx(tk).toFixed(1);
+      gridSvg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + ph}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+      gridSvg += `<text x="${x}" y="${padT + ph + 16}" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)" font-family="var(--font-mono)">${tk}</text>`;
+    });
+    for (let i = 0; i <= yTickCount; i++) {
+      const yv = yMin + (i / yTickCount) * (yMax - yMin);
+      const y = sy(yv).toFixed(1);
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${padL + pw}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+      const yLbl = Number.isInteger(yv) ? String(yv) : yv.toFixed(1);
+      gridSvg += `<text x="${padL - 7}" y="${(parseFloat(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--text-secondary)" font-family="var(--font-mono)">${yLbl}</text>`;
+    }
+
+    // Series plotting (Gallo -> Yim -> Lenoir -> Qin on top)
+    const drawOrder = ["Gallo1963", "Yim1972", "Lenoir1996", "Qin2026"];
+    const orderedSeries = figCfg.series.slice().sort((a, b) => drawOrder.indexOf(a.source) - drawOrder.indexOf(b.source));
+
+    let seriesSvg = "";
+    orderedSeries.forEach((s) => {
+      if (!enabledSources.has(s.source)) return;
+      const pts = s.points || [];
+      if (pts.length === 0) return;
+
+      const coords = pts.map((p) => {
+        const yVal = isSeebeck ? Math.abs(p.val) : p.val;
+        return { ...p, yPlot: yVal, px: sx(p.T), py: sy(yVal) };
+      });
+
+      if (s.lineStyle === "solid" || s.lineStyle === "dashed") {
+        const d = coords.map((c, idx) => `${idx === 0 ? "M" : "L"}${c.px.toFixed(1)},${c.py.toFixed(1)}`).join(" ");
+        const dash = s.lineStyle === "dashed" ? `stroke-dasharray="6,4"` : "";
+        seriesSvg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4" ${dash} stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+
+      coords.forEach((c) => {
+        const x = c.px.toFixed(1);
+        const y = c.py.toFixed(1);
+        const tip = isSeebeck
+          ? `${s.label} (${s.frame}) | T=${c.T} K | S=${c.val} μV/K (|S|=${c.raw} μV/K)`
+          : `${s.label} (${s.frame}) | T=${c.T} K | ${c.val} ${figCfg.yLabel_canon.split(" ")[1] || ""} (raw: ${c.raw})`;
+        if (s.lineStyle === "solid" || s.lineStyle === "dashed") {
+          seriesSvg += `<circle cx="${x}" cy="${y}" r="3.1" fill="${s.lineStyle === "solid" ? s.color : "var(--bg-surface)"}" stroke="${s.color}" stroke-width="1.6"><title>${esc(tip)}</title></circle>`;
+        } else if (s.marker === "circle") {
+          seriesSvg += `<circle cx="${x}" cy="${y}" r="4.1" fill="none" stroke="${s.color}" stroke-width="1.6"><title>${esc(tip)}</title></circle>`;
+        } else if (s.marker === "xcircle") {
+          seriesSvg += `<g stroke="${s.color}" stroke-width="1.5" fill="none"><circle cx="${x}" cy="${y}" r="4.3"/><line x1="${(c.px - 2.9).toFixed(1)}" y1="${(c.py - 2.9).toFixed(1)}" x2="${(c.px + 2.9).toFixed(1)}" y2="${(c.py + 2.9).toFixed(1)}"/><line x1="${(c.px - 2.9).toFixed(1)}" y1="${(c.py + 2.9).toFixed(1)}" x2="${(c.px + 2.9).toFixed(1)}" y2="${(c.py - 2.9).toFixed(1)}"/><title>${esc(tip)}</title></g>`;
+        } else if (s.marker === "square") {
+          seriesSvg += `<rect x="${(c.px - 3.8).toFixed(1)}" y="${(c.py - 3.8).toFixed(1)}" width="7.6" height="7.6" fill="none" stroke="${s.color}" stroke-width="1.6"><title>${esc(tip)}</title></rect>`;
+        } else if (s.marker === "xsquare") {
+          seriesSvg += `<g stroke="${s.color}" stroke-width="1.5" fill="none"><rect x="${(c.px - 4).toFixed(1)}" y="${(c.py - 4).toFixed(1)}" width="8" height="8"/><line x1="${(c.px - 3.5).toFixed(1)}" y1="${(c.py - 3.5).toFixed(1)}" x2="${(c.px + 3.5).toFixed(1)}" y2="${(c.py + 3.5).toFixed(1)}"/><line x1="${(c.px - 3.5).toFixed(1)}" y1="${(c.py + 3.5).toFixed(1)}" x2="${(c.px + 3.5).toFixed(1)}" y2="${(c.py - 3.5).toFixed(1)}"/><title>${esc(tip)}</title></g>`;
+        } else if (s.marker === "triangle") {
+          const ptsTri = `${c.px.toFixed(1)},${(c.py - 4.8).toFixed(1)} ${(c.px - 4.4).toFixed(1)},${(c.py + 3.6).toFixed(1)} ${(c.px + 4.4).toFixed(1)},${(c.py + 3.6).toFixed(1)}`;
+          seriesSvg += `<polygon points="${ptsTri}" fill="none" stroke="${s.color}" stroke-width="1.6"><title>${esc(tip)}</title></polygon>`;
+        } else if (s.marker === "xtriangle") {
+          const ptsTri = `${c.px.toFixed(1)},${(c.py - 5).toFixed(1)} ${(c.px - 4.6).toFixed(1)},${(c.py + 3.8).toFixed(1)} ${(c.px + 4.6).toFixed(1)},${(c.py + 3.8).toFixed(1)}`;
+          seriesSvg += `<g stroke="${s.color}" stroke-width="1.5" fill="none"><polygon points="${ptsTri}"/><line x1="${(c.px - 3.4).toFixed(1)}" y1="${(c.py - 2.6).toFixed(1)}" x2="${(c.px + 3.4).toFixed(1)}" y2="${(c.py + 3.2).toFixed(1)}"/><line x1="${(c.px - 3.4).toFixed(1)}" y1="${(c.py + 3.2).toFixed(1)}" x2="${(c.px + 3.4).toFixed(1)}" y2="${(c.py - 2.6).toFixed(1)}"/><title>${esc(tip)}</title></g>`;
+        }
+      });
+    });
+
+    const xTitle = lang === "zh" ? "温度 Temperature (K)" : "Temperature (K)";
+    return `<svg class="bi-svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(figCfg.title_en)}">
+      <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="none" stroke="var(--border-strong)" stroke-width="1.2"/>
+      ${gridSvg}
+      ${seriesSvg}
+      <text x="${(padL + pw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">${esc(xTitle)}</text>
+      <text x="14" y="${(padT + ph / 2).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)" transform="rotate(-90 14 ${(padT + ph / 2).toFixed(1)})">${esc(figCfg.yLabel_canon)}</text>
+    </svg>`;
+  }
+
+  function renderBiMatrix3x3HTML(mat3x3, unit, isSigned, cellLabels, emptyMetaFn) {
+    const unitTxt = formatCompactUnit(unit);
+    let html = "";
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const isDiag = r === c;
+        const val = mat3x3 ? mat3x3[r][c] : null;
+        const idxLbl = cellLabels[r][c];
+        if (val === null || val === undefined) {
+          html += `<div class="tensor-cell ${isDiag ? "is-diag" : ""} is-empty">
+            <span class="tensor-cell-idx">${idxLbl}</span>
+            <div class="tensor-cell-val">—</div>
+            <div class="tensor-cell-meta">${esc(emptyMetaFn(r, c))}</div>
+          </div>`;
+        } else {
+          const isZero = Math.abs(val) < 1e-9;
+          const signPrefix = (isSigned && val > 0) ? "+" : "";
+          const polCls = (isSigned && !isZero) ? (val > 0 ? "is-ptype" : "is-ntype") : "";
+          const metaTxt = emptyMetaFn(r, c);
+          html += `<div class="tensor-cell ${isZero ? "is-empty is-sym" : "has-val"} ${isDiag ? "is-diag" : ""} ${polCls}">
+            <span class="tensor-cell-idx">${idxLbl}</span>
+            <div class="tensor-cell-val">${isZero ? "0" : `${signPrefix}${Number(val).toFixed(2)}`}${!isZero && unitTxt ? ` <span class="tensor-cell-unit">${esc(unitTxt)}</span>` : ""}</div>
+            <div class="tensor-cell-meta">${esc(metaTxt)}</div>
+          </div>`;
+        }
+      }
+    }
+    return `<div class="tensor-matrix-wrap"><div class="tensor-matrix-grid">${html}</div></div>`;
+  }
+
+  function renderBiArchiveTab() {
+    const root = document.getElementById("bi-archive-root");
+    if (!root) return;
+    const arch = DATA.pureBiArchive;
+    if (!arch) {
+      root.innerHTML = `<div class="panel-card">Pure Bi archive data not bundled.</div>`;
+      return;
+    }
+
+    const zh = state.lang === "zh";
+    const propMeta = {
+      rho: { sym: "ρ", name_zh: "电阻率 ρ", name_en: "Resistivity ρ", unit: "uOhm*cm", isSigned: false },
+      kappa: { sym: "κ", name_zh: "热导率 κ", name_en: "Thermal Cond. κ", unit: "W/(m*K)", isSigned: false },
+      S: { sym: "S", name_zh: "塞贝克系数 S", name_en: "Seebeck S", unit: "uV/K", isSigned: true },
+    }[state.biProp] || { sym: "ρ", name_zh: "电阻率 ρ", name_en: "Resistivity ρ", unit: "uOhm*cm", isSigned: false };
+
+    const tKey = String(state.biTemp);
+    const scsEntry = (arch.scs[state.biProp] || {})[tKey] || null;
+    const ccsSources = [
+      { key: "Gallo1963", label: "Gallo (1963)" },
+      { key: "Yim1972", label: "Yim (1972)" },
+      { key: "Lenoir1996", label: "Lenoir (1996)" },
+      { key: "Qin2026_TI", label: zh ? "Qin (2026) 张量反演" : "Qin (2026) Tensor Inv." },
+    ];
+    const ccsEntry = ((arch.ccs[state.biProp] || {})[state.biCcsSource] || {})[tKey] || null;
+
+    // SCS matrix selection
+    let scsMatHtml = "";
+    let scsSummaryHtml = "";
+    if (!scsEntry) {
+      scsMatHtml = `<div class="panel-card" style="text-align:center;padding:24px 14px;color:var(--text-secondary)">
+        ${zh
+          ? `Qin et al. (2026) 实测温区为 <strong>120–300 K</strong>（100 K 无 SCS 实测点）。`
+          : `Qin et al. (2026) SCS measurements span <strong>120–300 K</strong> (no point at 100 K).`}
+        <div style="margin-top:10px"><button class="btn btn-sm btn-primary" id="btn-bi-jump-120k" type="button">${zh ? "切换至 120 K" : "Jump to 120 K"}</button></div>
+      </div>`;
+    } else {
+      let mat = scsEntry.nominal_3x3;
+      let scsIdxLabels = [["11 (In)", "12", "13"], ["21", "22 (In)", "23"], ["31", "32", "33 (Out)"]];
+      let scsMetaFn = (r, c) => {
+        if (r === 0 && c === 0) return zh ? "In-plane 实测" : "In-plane meas.";
+        if (r === 1 && c === 1) return zh ? "= In-plane" : "= In-plane";
+        if (r === 2 && c === 2) return zh ? "Out-of-plane 实测" : "Out-of-plane meas.";
+        return zh ? "名义有效对角" : "Nominal diag.";
+      };
+      if (state.biScsMode === "ebsd_out") {
+        mat = scsEntry.ebsd_out_of_plane_3x3;
+        scsIdxLabels = [["11 (meas)", "12", "13"], ["21", "22", "23"], ["31", "32", "33"]];
+        scsMetaFn = (r, c) => (r === 0 && c === 0) ? (zh ? "Out-of-plane T(11)" : "Out-of-plane T(11)") : (r === c ? "Rᵀ T_CCS R" : (zh ? "旋转耦合项" : "Rotated off-diag"));
+      } else if (state.biScsMode === "ebsd_in") {
+        mat = scsEntry.ebsd_in_plane_3x3;
+        scsIdxLabels = [["11 (meas)", "12", "13"], ["21", "22", "23"], ["31", "32", "33"]];
+        scsMetaFn = (r, c) => (r === 0 && c === 0) ? (zh ? "In-plane T(11)" : "In-plane T(11)") : (r === c ? "Rᵀ T_CCS R" : (zh ? "旋转耦合项" : "Rotated off-diag"));
+      }
+      scsMatHtml = renderBiMatrix3x3HTML(mat, propMeta.unit, propMeta.isSigned, scsIdxLabels, scsMetaFn);
+      scsSummaryHtml = `<div class="bi-matrix-summary">
+        <div class="mono">
+          <strong>In-plane:</strong> ${scsEntry.measured_in_plane} ${esc(formatCompactUnit(propMeta.unit))} ·
+          <strong>Out-of-plane:</strong> ${scsEntry.measured_out_of_plane} ${esc(formatCompactUnit(propMeta.unit))} ·
+          <strong>Out/In:</strong> ${scsEntry.anisotropy_out_over_in}
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">
+          EBSD Euler: In (${arch.material.euler_in_plane_deg.join("°, ")}°) · Out (${arch.material.euler_out_of_plane_deg.join("°, ")}°)
+        </div>
+      </div>`;
+    }
+
+    // CCS matrix rendering
+    const ccsIdxLabels = [["aa (Binary)", "ab", "ac"], ["ba", "aa (Bisectrix)", "bc"], ["ca", "cb", "cc (Trigonal)"]];
+    const ccsMetaFn = (r, c) => {
+      if (r === 0 && c === 0) return zh ? "Binary 二重轴 (T_aa)" : "Binary axis (T_aa)";
+      if (r === 1 && c === 1) return zh ? "= T_aa (120° 对称)" : "= T_aa (3-fold sym.)";
+      if (r === 2 && c === 2) return zh ? "Trigonal 三重轴 (T_cc)" : "Trigonal axis (T_cc)";
+      return zh ? "R-3m 对称禁戒 = 0" : "R-3m sym. zero";
+    };
+    let ccsMatHtml = "";
+    let ccsSummaryHtml = "";
+    if (!ccsEntry) {
+      const missHint = state.biCcsSource === "Qin2026_TI"
+        ? (zh ? "Qin (2026) 反演温区为 120–300 K。" : "Qin (2026) tensor inversion spans 120–300 K.")
+        : (zh ? `该文献在 ${state.biTemp} K 处数据点在原图 Fig. 2 中被完全遮挡或未绘制，按实留空。` : `Data point at ${state.biTemp} K is 100% occluded or absent in Fig. 2 (left unfabricated).`);
+      ccsMatHtml = `<div class="panel-card" style="text-align:center;padding:24px 14px;color:var(--text-secondary)">${missHint}</div>`;
+    } else {
+      ccsMatHtml = renderBiMatrix3x3HTML(ccsEntry.diag_3x3, propMeta.unit, propMeta.isSigned, ccsIdxLabels, ccsMetaFn);
+      const srcMeta = state.biCcsSource === "Qin2026_TI" ? arch.papers.Qin2026 : arch.papers[state.biCcsSource];
+      ccsSummaryHtml = `<div class="bi-matrix-summary">
+        <div class="mono">
+          <strong>T<sub>aa</sub> (Binary):</strong> ${ccsEntry.T_aa !== null ? ccsEntry.T_aa : "—"} ·
+          <strong>T<sub>cc</sub> (Trigonal):</strong> ${ccsEntry.T_cc !== null ? ccsEntry.T_cc : "—"} ·
+          <strong>T<sub>cc</sub>/T<sub>aa</sub>:</strong> ${ccsEntry.anisotropy_cc_over_aa !== null ? ccsEntry.anisotropy_cc_over_aa : "—"}
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">${esc(srcMeta ? srcMeta.citation : "")}</div>
+      </div>`;
+    }
+
+    // Fig. 2(a)-(c) cards
+    const figCardsHtml = ["fig2a", "fig2b", "fig2c"].map((fk) => {
+      const fg = arch.figures[fk];
+      let visualHtml = "";
+      if (state.biFigView === "interactive") {
+        visualHtml = `<div class="bi-svg-wrap">${renderBiSvgChart(fg, state.biEnabledSources, state.lang)}</div>`;
+      } else if (state.biFigView === "original") {
+        visualHtml = `<img class="bi-orig-img" src="${fg.origImg}" alt="${esc(fg.title_en)}" loading="lazy" />`;
+      } else {
+        visualHtml = `<img class="bi-orig-img" src="${fg.overlayImg}" alt="${esc(fg.title_en)} calibration overlay" loading="lazy" />`;
+      }
+      const noteTxt = zh ? (fg.note_zh || "") : (fg.note_en || "");
+      return `<div class="bi-fig-card">
+        <div class="bi-fig-head">
+          <strong style="font-size:13px">${esc(zh ? fg.title_zh : fg.title_en)}</strong>
+          <a class="btn btn-sm" href="${fg.csvFile}" download>⬇️ CSV</a>
+        </div>
+        ${visualHtml}
+        <div style="font-size:11px;color:var(--text-muted);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <span class="mono">R²=(${fg.calibration.x_r2}, ${fg.calibration.y_r2})</span>
+          <span class="mono" title="Image SHA-256">SHA256: ${fg.imageSha256.slice(0, 10)}…</span>
+        </div>
+        ${noteTxt ? `<div style="font-size:11px;color:var(--accent-amber)">${esc(noteTxt)}</div>` : ""}
+      </div>`;
+    }).join("");
+
+    // Categorized Export Center (3 groups)
+    const expGroups = [
+      { key: "frame", icon: "📐", title: zh ? "按坐标系 / 张量矩阵分类导出" : "Export by Tensor Frame (SCS / CCS)" },
+      { key: "source", icon: "📚", title: zh ? "按 4 篇文献来源一键导出" : "Export by Literature Source (4 Papers)" },
+      { key: "figure", icon: "📊", title: zh ? "按 Fig. 2(a)–(c) 与全量总表导出" : "Export by Fig. 2(a)–(c) & Master CSV" },
+    ];
+    const exportGroupsHtml = expGroups.map((grp) => {
+      const items = arch.exports.filter((e) => e.group === grp.key);
+      return `<div class="bi-export-group">
+        <div class="bi-export-group-title">${grp.icon} ${esc(grp.title)}</div>
+        ${items.map((it) => `<div class="bi-export-item">
+          <div class="bi-export-item-meta">
+            <span class="bi-export-item-name">${esc(zh ? it.label_zh : it.label_en)}</span>
+            <span class="bi-export-item-desc">${esc(zh ? it.desc_zh : it.desc_en)}</span>
+          </div>
+          <a class="btn btn-sm btn-primary" href="${it.file}" download style="white-space:nowrap">⬇️ CSV (${it.rows})</a>
+        </div>`).join("")}
+      </div>`;
+    }).join("");
+
+    // Filtered Pure Bi table (from DATA.records for Qin DOI = 278 rows)
+    const allBi278 = DATA.records.filter((r) => r.doi === "10.1088/0256-307X/43/2/020802");
+    const filteredBi = allBi278.filter((r) => {
+      const isScs = String(r.tensor_component || "").includes("SCS");
+      if (state.biTableFrame === "SCS" && !isScs) return false;
+      if (state.biTableFrame === "CCS" && isScs) return false;
+      if (state.biTableSource !== "all" && getBiRecordSourceKey(r) !== state.biTableSource) return false;
+      if (state.biTableFig !== "all" && getBiRecordFigKey(r) !== state.biTableFig) return false;
+      return true;
+    });
+
+    const tableRowsHtml = filteredBi.slice(0, 120).map((r) => {
+      const isScs = String(r.tensor_component || "").includes("SCS");
+      const recId = (r.notes || "").split("]")[0].replace(/^\[/, "");
+      const srcKey = getBiRecordSourceKey(r);
+      const srcShort = arch.papers[srcKey] ? arch.papers[srcKey].short : (zh ? "三文献基准" : "3-Paper Ref.");
+      const valCls = r.is_signed_polarity && r.value !== 0 ? (r.value > 0 ? "color:var(--ptype-fg)" : "color:var(--ntype-fg)") : "";
+      return `<tr data-bi-rec-id="${r.id}">
+        <td class="mono" style="font-size:11px;white-space:nowrap">#${r.id} · ${esc(recId)}</td>
+        <td><span class="bi-frame-badge ${isScs ? "scs" : "ccs"}">${isScs ? "SCS" : "CCS"}</span></td>
+        <td style="white-space:nowrap;font-weight:600">${esc(srcShort)}</td>
+        <td><span class="tensor-sym">${formatTensorHTML(r.tensor_component)}</span><div style="font-size:10.5px;color:var(--text-muted)">${formatPropNameHTML(r.property_name)}</div></td>
+        <td class="mono" style="white-space:nowrap"><strong style="${valCls}">${formatNum(r.value)}</strong> <span style="font-size:11px;color:var(--text-secondary)">${esc(formatCompactUnit(r.unit))}</span></td>
+        <td class="mono" style="white-space:nowrap">${r.temperature_k !== null ? `${formatNum(r.temperature_k)} K` : "—"}</td>
+        <td style="font-size:11.5px;color:var(--text-secondary);max-width:260px">${esc(r.axis_or_orientation || "—")}</td>
+      </tr>`;
+    }).join("");
+
+    root.innerHTML = `
+      <!-- Hero Banner -->
+      <div class="bi-hero">
+        <div class="bi-hero-top">
+          <div>
+            <h2 class="bi-hero-title">
+              ⚛️ ${zh ? "纯铋 (Pure Bi) SCS / CCS 二阶热电张量档案库" : "Pure Bismuth (Bi) SCS / CCS Rank-2 Thermoelectric Tensor Archive"}
+              <span class="badge mono">${formatSpaceGroupHTML("R-3m")} · PG ${formatSpaceGroupHTML("-3m")}</span>
+            </h2>
+            <p class="bi-hero-sub">
+              ${zh
+                ? "基于 Qin et al. (Chin. Phys. Lett. 43, 020802, 2026) 及其引用的经典单晶主轴基准（Gallo 1963、Yim 1972、Lenoir 1996），系统构建样品坐标系（SCS，3×3 有效张量矩阵）与晶体坐标系（CCS，diag(T<sub>aa</sub>, T<sub>aa</sub>, T<sub>cc</sub>) 固有张量）双框架数据库，支持 Fig. 2(a)–(c) 四文献曲线交互对比与分类一键导出 CSV。"
+                : "Dual-frame database pairing Sample Coordinate System (SCS, 3×3 effective tensors from Qin et al., Chin. Phys. Lett. 43, 020802, 2026) with Crystal Coordinate System (CCS, intrinsic diag(T<sub>aa</sub>, T<sub>aa</sub>, T<sub>cc</sub>) principal-axis benchmarks from Gallo 1963, Yim 1972, Lenoir 1996, and EBSD tensor inversion)."}
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" id="btn-bi-open-dossier" type="button">🧊 ${zh ? "打开 Bi 材料抽屉" : "Open Bi Dossier"}</button>
+            <a class="btn btn-sm" href="data/pure_bi/bi_all_4papers_master.csv" download>⬇️ ${zh ? "一键下载全部 278 条 CSV" : "Download All 278 Rows CSV"}</a>
+          </div>
+        </div>
+        <div class="bi-meta-chips">
+          <span class="bi-meta-chip"><strong>SCS:</strong> ${zh ? "Out-of-plane & In-plane 3×3 有效张量 (90 矩阵行)" : "Out/In-plane 3×3 Effective Tensors (90 rows)"}</span>
+          <span class="bi-meta-chip"><strong>CCS:</strong> ${zh ? "Binary (T<sub>aa</sub>) & Trigonal (T<sub>cc</sub>) diag 固有张量 (127 行)" : "Binary & Trigonal diag(Taa,Taa,Tcc) (127 rows)"}</span>
+          <span class="bi-meta-chip"><strong>4 ${zh ? "篇文献" : "Papers"}:</strong> Qin (2026) · Gallo (1963) · Yim (1972) · Lenoir (1996)</span>
+          <span class="bi-meta-chip mono">EBSD In:(118.4°,16.5°,3.0°) · Out:(151.0°,80.2°,47.5°)</span>
+        </div>
+      </div>
+
+      <!-- Section 1: Dual 3x3 Tensor Matrix Database (SCS vs CCS) -->
+      <div class="bi-section-card">
+        <div class="bi-section-head">
+          <h3 class="bi-section-title">📐 ${zh ? "SCS 有效张量（3×3 矩阵）vs CCS 固有张量 diag(Taa, Taa, Tcc)" : "SCS Effective Tensor (3×3) vs CCS Intrinsic Tensor diag(Taa, Taa, Tcc)"}</h3>
+          <div class="pill-group">
+            ${["rho", "kappa", "S"].map((pk) => {
+              const lbls = { rho: zh ? "ρ 电阻率" : "ρ Resistivity", kappa: zh ? "κ 热导率" : "κ Thermal Cond.", S: zh ? "S 塞贝克" : "S Seebeck" };
+              return `<button class="filter-pill ${state.biProp === pk ? "active" : ""}" data-bi-prop="${pk}" type="button">${lbls[pk]}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="bi-controls-bar">
+          <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">🌡️ ${zh ? "选择温度 T (K):" : "Temperature T (K):"}</span>
+          <div class="bi-temp-bar">
+            ${arch.temperatures_k.map((tk) => `<button class="bi-temp-pill ${state.biTemp === tk ? "active" : ""}" data-bi-temp="${tk}" type="button">${tk} K</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="bi-tensor-grid-2col">
+          <!-- Left: SCS 3x3 Effective Tensor -->
+          <div class="bi-frame-card is-scs">
+            <div class="bi-frame-head">
+              <div>
+                <span class="bi-frame-badge scs">SCS · Sample Coordinate System</span>
+                <div style="font-size:13.5px;font-weight:700;margin-top:4px">${zh ? `样品系有效张量 3×3 矩阵 · ${propMeta.name_zh} (${state.biTemp} K)` : `SCS 3×3 Effective Tensor · ${propMeta.name_en} (${state.biTemp} K)`}</div>
+              </div>
+              <a class="btn btn-sm" href="data/pure_bi/bi_scs_effective_tensors.csv" download>⬇️ SCS CSV</a>
+            </div>
+            <div class="pill-group">
+              <button class="filter-pill ${state.biScsMode === "nominal" ? "active" : ""}" data-bi-scs-mode="nominal" type="button">${zh ? "实测有效 diag(In, In, Out)" : "Measured diag(In, In, Out)"}</button>
+              <button class="filter-pill ${state.biScsMode === "ebsd_out" ? "active" : ""}" data-bi-scs-mode="ebsd_out" type="button">${zh ? "Out-of-plane EBSD 全 3×3" : "Out-of-plane EBSD 3×3"}</button>
+              <button class="filter-pill ${state.biScsMode === "ebsd_in" ? "active" : ""}" data-bi-scs-mode="ebsd_in" type="button">${zh ? "In-plane EBSD 全 3×3" : "In-plane EBSD 3×3"}</button>
+            </div>
+            ${scsMatHtml}
+            ${scsSummaryHtml}
+          </div>
+
+          <!-- Right: CCS Intrinsic Diagonal Tensor -->
+          <div class="bi-frame-card is-ccs">
+            <div class="bi-frame-head">
+              <div>
+                <span class="bi-frame-badge ccs">CCS · Crystal Coordinate System · diag(Taa, Taa, Tcc)</span>
+                <div style="font-size:13.5px;font-weight:700;margin-top:4px">${zh ? `晶体主轴固有张量 · ${propMeta.name_zh} (${state.biTemp} K)` : `CCS Intrinsic Tensor · ${propMeta.name_en} (${state.biTemp} K)`}</div>
+              </div>
+              <a class="btn btn-sm" href="data/pure_bi/bi_ccs_intrinsic_tensors.csv" download>⬇️ CCS CSV</a>
+            </div>
+            <div class="pill-group">
+              ${ccsSources.map((cs) => `<button class="filter-pill ${state.biCcsSource === cs.key ? "active" : ""}" data-bi-ccs-src="${cs.key}" type="button">${esc(cs.label)}</button>`).join("")}
+            </div>
+            ${ccsMatHtml}
+            ${ccsSummaryHtml}
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Fig. 2(a)-(c) 4-Paper Interactive Comparison -->
+      <div class="bi-section-card">
+        <div class="bi-section-head">
+          <h3 class="bi-section-title">📈 ${zh ? "Fig. 2(a)–(c) 四篇文献数据对比（Qin / Gallo / Yim / Lenoir）" : "Fig. 2(a)–(c) Four-Paper Comparison (Qin / Gallo / Yim / Lenoir)"}</h3>
+          <div class="pill-group">
+            <button class="filter-pill ${state.biFigView === "interactive" ? "active" : ""}" data-bi-fig-view="interactive" type="button">📈 ${zh ? "交互曲线" : "Interactive SVG"}</button>
+            <button class="filter-pill ${state.biFigView === "original" ? "active" : ""}" data-bi-fig-view="original" type="button">🖼️ ${zh ? "原文图件" : "Original Figures"}</button>
+            <button class="filter-pill ${state.biFigView === "overlay" ? "active" : ""}" data-bi-fig-view="overlay" type="button">🎯 ${zh ? "数字化校准叠加图" : "Verified Overlays"}</button>
+          </div>
+        </div>
+
+        <div class="bi-legend-row" style="margin-bottom:12px;align-items:center">
+          <span style="font-weight:700;color:var(--text-primary)">${zh ? "显示文献图层：" : "Toggle Papers:"}</span>
+          ${["Qin2026", "Gallo1963", "Yim1972", "Lenoir1996"].map((sk) => {
+            const p = arch.papers[sk];
+            const on = state.biEnabledSources.has(sk);
+            return `<button class="bi-src-toggle ${on ? "active" : ""}" data-bi-toggle-src="${sk}" type="button">
+              <span class="dot" style="width:9px;height:9px;border-radius:50%;background:${p.color};display:inline-block"></span>
+              <span>${esc(p.short)}</span>
+            </button>`;
+          }).join("")}
+          <span style="margin-left:auto;font-size:11px;color:var(--text-muted)">
+            ${zh ? "线型：实线/带叉符号 = Out-of-plane / Trigonal (z)；虚线/空心符号 = In-plane / Binary (x)" : "Style: Solid/Crossed = Out-of-plane / Trigonal (z); Dashed/Hollow = In-plane / Binary (x)"}
+          </span>
+        </div>
+
+        <div class="bi-fig-grid-3col">
+          ${figCardsHtml}
+        </div>
+      </div>
+
+      <!-- Section 3: One-Click Categorized CSV Export Center -->
+      <div class="bi-section-card">
+        <div class="bi-section-head">
+          <h3 class="bi-section-title">⬇️ ${zh ? "纯 Bi 数据分类一键导出中心 (CSV)" : "Pure Bi Categorized One-Click CSV Export Center"}</h3>
+          <span style="font-size:12px;color:var(--text-secondary)">${zh ? "所有 CSV 均含 UTF-8 BOM，Excel / Python / Origin 直接打开无乱码" : "UTF-8 BOM CSVs ready for Excel, pandas, and Origin"}</span>
+        </div>
+        <div class="bi-export-grid">
+          ${exportGroupsHtml}
+        </div>
+      </div>
+
+      <!-- Section 4: Classified Interactive Bi Records Table -->
+      <div class="bi-section-card">
+        <div class="bi-section-head">
+          <h3 class="bi-section-title">🗂️ ${zh ? "纯 Bi 分类明细浏览器" : "Classified Pure Bi Records Explorer"} <span class="badge mono">${filteredBi.length} / ${allBi278.length}</span></h3>
+          <button class="btn btn-sm btn-primary" id="btn-bi-export-current" type="button">⬇️ ${zh ? `导出当前筛选 CSV (${filteredBi.length})` : `Export Filtered CSV (${filteredBi.length})`}</button>
+        </div>
+
+        <div class="bi-controls-bar" style="gap:10px">
+          <div class="pill-group">
+            <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;margin-right:4px">${zh ? "坐标系:" : "Frame:"}</span>
+            ${["all", "SCS", "CCS"].map((fr) => `<button class="filter-pill ${state.biTableFrame === fr ? "active" : ""}" data-bi-tbl-frame="${fr}" type="button">${fr === "all" ? (zh ? "全部" : "All") : fr}</button>`).join("")}
+          </div>
+          <div class="pill-group">
+            <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;margin-right:4px">${zh ? "文献:" : "Paper:"}</span>
+            ${[
+              ["all", zh ? "全部 4 篇" : "All 4"],
+              ["Qin2026", "Qin 2026"],
+              ["Gallo1963", "Gallo 1963"],
+              ["Yim1972", "Yim 1972"],
+              ["Lenoir1996", "Lenoir 1996"],
+            ].map(([k, lbl]) => `<button class="filter-pill ${state.biTableSource === k ? "active" : ""}" data-bi-tbl-src="${k}" type="button">${lbl}</button>`).join("")}
+          </div>
+          <div class="pill-group">
+            <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;margin-right:4px">${zh ? "图件:" : "Figure:"}</span>
+            ${[
+              ["all", zh ? "全部" : "All"],
+              ["fig2a", "Fig. 2(a) ρ"],
+              ["fig2b", "Fig. 2(b) κ"],
+              ["fig2c", "Fig. 2(c) S"],
+              ["fig34", "Figs. 3–4 zT/Ratio"],
+            ].map(([k, lbl]) => `<button class="filter-pill ${state.biTableFig === k ? "active" : ""}" data-bi-tbl-fig="${k}" type="button">${lbl}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" style="font-size:12px">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Frame</th>
+                <th>${zh ? "文献来源" : "Source"}</th>
+                <th>${zh ? "张量分量 / 物理量" : "Tensor / Property"}</th>
+                <th>${zh ? "数值" : "Value"}</th>
+                <th>T (K)</th>
+                <th>${zh ? "取向 / 欧拉角" : "Orientation / Euler"}</th>
+              </tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+        </div>
+        ${filteredBi.length > 120 ? `<div style="padding:8px 4px 0;font-size:11.5px;color:var(--text-muted)">${zh ? `界面预览前 120 条（当前筛选共 ${filteredBi.length} 条），点击上方按钮可一键导出全部 ${filteredBi.length} 条 CSV。` : `Showing first 120 of ${filteredBi.length} matching records; click Export Filtered CSV above for all ${filteredBi.length} rows.`}</div>` : ""}
+      </div>
+    `;
+
+    // Wire interactive events
+    const openDossierBtn = document.getElementById("btn-bi-open-dossier");
+    if (openDossierBtn) openDossierBtn.addEventListener("click", () => openMaterialDossier("Bi"));
+
+    const jump120Btn = document.getElementById("btn-bi-jump-120k");
+    if (jump120Btn) jump120Btn.addEventListener("click", () => { state.biTemp = 120; renderBiArchiveTab(); });
+
+    root.querySelectorAll("[data-bi-prop]").forEach((b) => {
+      b.addEventListener("click", () => { state.biProp = b.getAttribute("data-bi-prop"); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-temp]").forEach((b) => {
+      b.addEventListener("click", () => { state.biTemp = parseInt(b.getAttribute("data-bi-temp"), 10); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-scs-mode]").forEach((b) => {
+      b.addEventListener("click", () => { state.biScsMode = b.getAttribute("data-bi-scs-mode"); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-ccs-src]").forEach((b) => {
+      b.addEventListener("click", () => { state.biCcsSource = b.getAttribute("data-bi-ccs-src"); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-fig-view]").forEach((b) => {
+      b.addEventListener("click", () => { state.biFigView = b.getAttribute("data-bi-fig-view"); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-toggle-src]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const sk = b.getAttribute("data-bi-toggle-src");
+        if (state.biEnabledSources.has(sk)) {
+          if (state.biEnabledSources.size > 1) state.biEnabledSources.delete(sk);
+        } else {
+          state.biEnabledSources.add(sk);
+        }
+        renderBiArchiveTab();
+      });
+    });
+    root.querySelectorAll("[data-bi-tbl-frame]").forEach((b) => {
+      b.addEventListener("click", () => { state.biTableFrame = b.getAttribute("data-bi-tbl-frame"); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-tbl-src]").forEach((b) => {
+      b.addEventListener("click", () => { state.biTableSource = b.getAttribute("data-bi-tbl-src"); renderBiArchiveTab(); });
+    });
+    root.querySelectorAll("[data-bi-tbl-fig]").forEach((b) => {
+      b.addEventListener("click", () => { state.biTableFig = b.getAttribute("data-bi-tbl-fig"); renderBiArchiveTab(); });
+    });
+
+    const expCurBtn = document.getElementById("btn-bi-export-current");
+    if (expCurBtn) {
+      expCurBtn.addEventListener("click", () => {
+        const cols = [
+          "id", "claim_id", "material_formula", "crystal_system", "space_group", "property_name",
+          "tensor_component", "axis_or_orientation", "temperature_k", "value", "unit", "si_value", "si_unit",
+          "method_type", "is_compilation", "first_author", "year", "doi", "original_citation", "notes"
+        ];
+        const csvLines = [cols.join(",")];
+        filteredBi.forEach((r) => {
+          csvLines.push(cols.map((k) => {
+            const v = r[k] === null || r[k] === undefined ? "" : String(r[k]);
+            return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+          }).join(","));
+        });
+        const fname = `pure_bi_${state.biTableFrame}_${state.biTableSource}_${state.biTableFig}_${filteredBi.length}rows.csv`.toLowerCase();
+        downloadBlob(fname, "\uFEFF" + csvLines.join("\n"), "text/csv;charset=utf-8");
+        showToast(zh ? `已导出 ${filteredBi.length} 条纯 Bi 筛选数据！` : `Exported ${filteredBi.length} Pure Bi records as CSV`);
+      });
+    }
+
+    root.querySelectorAll("tr[data-bi-rec-id]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const rec = DATA.records.find((x) => x.id === parseInt(tr.getAttribute("data-bi-rec-id"), 10));
+        if (rec) openProvenanceDrawer(rec, "Bi");
+      });
+    });
+  }
+
+  // ========================================================================
+  // TAB 4: Papers Corpus & FAIR Hub
   // ========================================================================
   function renderPapersAndFair() {
     const tbody = document.getElementById("papers-tbody");
@@ -2196,6 +2829,7 @@
       p.classList.toggle("active", p.id === `panel-${tabId}`);
     });
     if (tabId === "materials") renderMaterialsTab();
+    if (tabId === "bi-archive") renderBiArchiveTab();
     if (tabId === "fair") renderPapersAndFair();
   }
 
@@ -2225,6 +2859,7 @@
     setText("brand-subtitle", t.subtitle);
     setText("lbl-tab-explorer", t.tab_explorer);
     setText("lbl-tab-materials", t.tab_materials);
+    setText("lbl-tab-bi", t.tab_bi);
     setText("lbl-tab-fair", t.tab_fair);
 
     setText("kpi-lbl-records", t.kpi_records);
@@ -2312,6 +2947,7 @@
     renderPeriodicTable();
     applyFilters();
     renderMaterialsTab();
+    renderBiArchiveTab();
     renderPapersAndFair();
   }
 
@@ -2324,9 +2960,11 @@
     } else if (h.startsWith("#material=")) {
       const fm = decodeURIComponent(h.slice("#material=".length));
       openMaterialDossier(fm);
+    } else if (h === "#bi-archive") {
+      switchTab("bi-archive");
     } else if (h.startsWith("#tab=")) {
       const tb = decodeURIComponent(h.slice("#tab=".length));
-      if (["explorer", "materials", "fair"].includes(tb)) switchTab(tb);
+      if (["explorer", "materials", "bi-archive", "fair"].includes(tb)) switchTab(tb);
     }
   }
 
