@@ -4,3 +4,4 @@ public/
 __pycache__/
 .DS_Store
 TE_Station/
+tools/.edit_backups/

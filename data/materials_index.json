@@ -44,7 +44,7 @@
       "Bi"
     ],
     "primary_class": "semimetal",
-    "crystal_system": "trigonal",
+    "crystal_system": "rhombohedral",
     "space_group": "R-3m",
     "space_groups": [
       "R-3m"
@@ -78,7 +78,7 @@
     "max_zt": 0.571,
     "max_abs_ane_uVK": null,
     "max_abs_transverse_S_uVK": null,
-    "verification_status": "needs_manual_review"
+    "verification_status": "verified"
   },
   {
     "material_formula": "Bi0.2Sb1.8Te3",

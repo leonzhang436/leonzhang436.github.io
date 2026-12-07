@@ -100,7 +100,7 @@ SPACE_GROUP_TO_POINT_GROUP = {
 
 TRUE_CRYSTAL_SYSTEMS = {
     "triclinic", "monoclinic", "orthorhombic", "tetragonal",
-    "trigonal", "hexagonal", "cubic"
+    "rhombohedral", "trigonal", "hexagonal", "cubic"
 }
 
 UNIT_NORMALIZATION = {
@@ -511,7 +511,7 @@ def curate_records(raw_records, paper_authors_by_key):
         formula = (rec.get("material_formula") or "").strip()
         rec["material_formula"] = formula
 
-        prune_reason = is_uncertain_or_misattributed(rec)
+        prune_reason = None if rec.get("manual_override") else is_uncertain_or_misattributed(rec)
         if prune_reason:
             pruned_counts[prune_reason] += 1
             continue
@@ -520,11 +520,12 @@ def curate_records(raw_records, paper_authors_by_key):
 
         # Space group & point group hygiene
         sg = normalize_space_group(rec.get("space_group"))
-        # Elemental Bi single crystal: rhombohedral/trigonal R-3m (point group -3m, D_3d), trigonal (z) = 3-fold axis
+        # Elemental Bi single crystal: rhombohedral crystal system (R-3m, point group -3m / D_3d);
+        # "trigonal" designates the 3-fold rotational axis (z), not the crystal system type.
         if formula == "Bi" and rec.get("sample_form") == "single_crystal":
             if not sg:
                 sg = "R-3m"
-            rec["crystal_system"] = "trigonal"
+            rec["crystal_system"] = "rhombohedral"
             ax_ori = rec.get("axis_or_orientation") or ""
             if "trigonal (z)" in ax_ori and "3-fold" not in ax_ori:
                 rec["axis_or_orientation"] = ax_ori.replace(
@@ -533,9 +534,13 @@ def curate_records(raw_records, paper_authors_by_key):
         rec["space_group"] = sg
         rec["point_group"] = space_group_to_point_group(sg)
 
-        # Mark all retained certain records as needing manual review
-        rec["verification_status"] = "needs_manual_review"
-        rec["dwc_identificationVerificationStatus"] = "Needs Manual Verification (需人工核查)"
+        # Preserve manual verification status if already verified; otherwise default to needs_manual_review
+        if rec.get("verification_status") == "verified":
+            rec["verification_status"] = "verified"
+            rec["dwc_identificationVerificationStatus"] = "Verified (已人工核查)"
+        else:
+            rec["verification_status"] = "needs_manual_review"
+            rec["dwc_identificationVerificationStatus"] = "Needs Manual Verification (需人工核查)"
 
         # Unit normalization & SI conversion
         unit = (rec.get("unit") or "").strip()
@@ -947,6 +952,7 @@ def main():
 
         delta_s_max = round(max(seebeck_vals) - min(seebeck_vals), 3) if len(seebeck_vals) >= 2 else None
 
+        all_verified = bool(mrecs) and all(r.get("verification_status") == "verified" for r in mrecs)
         mat_entry = {
             "material_formula": fm,
             "elements": els,
@@ -969,7 +975,7 @@ def main():
             "max_zt": max(zt_vals) if zt_vals else None,
             "max_abs_ane_uVK": max((abs(x) for x in ane_vals), default=None),
             "max_abs_transverse_S_uVK": max((abs(x) for x in tseebeck_vals), default=None),
-            "verification_status": "needs_manual_review",
+            "verification_status": "verified" if all_verified else "needs_manual_review",
         }
         materials_index.append(mat_entry)
 
@@ -1066,6 +1072,12 @@ def main():
         "type": "string",
         "enum": ["needs_manual_review", "verified"],
     }
+    if "crystal_system" in json_schema["properties"]:
+        cs_enum = json_schema["properties"]["crystal_system"].get("enum", [])
+        if "rhombohedral" not in cs_enum:
+            insert_idx = cs_enum.index("trigonal") if "trigonal" in cs_enum else len(cs_enum)
+            cs_enum.insert(insert_idx, "rhombohedral")
+            json_schema["properties"]["crystal_system"]["enum"] = cs_enum
     if "dwc_identificationVerificationStatus" in json_schema["properties"]:
         enum_vals = json_schema["properties"]["dwc_identificationVerificationStatus"].get("enum", [])
         if "Needs Manual Verification (需人工核查)" not in enum_vals:
@@ -1106,6 +1118,21 @@ def main():
         with open(pure_bi_path, "r", encoding="utf-8") as f:
             pure_bi_archive = json.load(f)
 
+    # Embed custom UI label overrides if present
+    ui_labels = {"zh": {}, "en": {}}
+    ui_labels_path = os.path.join(OUT_DIR, "data", "ui_labels.json")
+    if os.path.exists(ui_labels_path):
+        try:
+            with open(ui_labels_path, "r", encoding="utf-8") as f:
+                loaded_labels = json.load(f)
+            if isinstance(loaded_labels, dict):
+                ui_labels = {
+                    "zh": loaded_labels.get("zh") if isinstance(loaded_labels.get("zh"), dict) else {},
+                    "en": loaded_labels.get("en") if isinstance(loaded_labels.get("en"), dict) else {},
+                }
+        except Exception:
+            ui_labels = {"zh": {}, "en": {}}
+
     # Pre-bundle JS for instant zero-CORS loading both online & via local file://
     bundle_payload = {
         "meta": {
@@ -1127,6 +1154,7 @@ def main():
         "unitsOntology": UNITS_ONTOLOGY,
         "hooks": hooks_meta,
         "pureBiArchive": pure_bi_archive,
+        "uiLabels": ui_labels,
     }
     with open(os.path.join(OUT_DIR, "data", "te_station_bundle.js"), "w", encoding="utf-8") as f:
         f.write("// Auto-generated TE Station FAIR Data Bundle (supports offline file:// and HTTPS)\n")
@@ -1147,6 +1175,8 @@ def main():
         os.path.join("metadata", "dataset-jsonld.json"),
     ]:
         sync_to_hexo(rel)
+    if os.path.exists(ui_labels_path):
+        sync_to_hexo(os.path.join("data", "ui_labels.json"))
 
     print(f"SUCCESS! Built & synced FAIR package (mode={source_mode}):")
     print("  Input records:", len(raw_records), "-> Retained:", len(records), f"(pruned={dict(pruned_counts)}, exact_dups={removed_dups})")

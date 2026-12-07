@@ -84,6 +84,7 @@
         <a class="btn btn-sm" href="/data/anisotropic_te_full.csv" download>⬇️ FAIR CSV</a>
         <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
         
+        <button class="btn btn-sm btn-rw-toggle" id="btn-rw-mode" type="button" title="Toggle Temporary Read-Write Mode / 切换临时可读写模式">✏️ 读写模式</button>
         <button class="btn btn-sm" id="btn-lang">EN</button>
         
         <button class="btn btn-sm" id="btn-theme" title="Switch Light / Dark Theme">🌙 Dark</button>
@@ -93,16 +94,48 @@
 
     
     <nav class="nav-tabs-bar" aria-label="Main Views">
-      <button class="nav-tab active" data-tab="explorer">
+      <button class="nav-tab active" data-tab="explorer" type="button">
         <span>🔎</span> <span id="lbl-tab-explorer">数据探索台</span> <span class="tab-count" id="tab-cnt-explorer">—</span>
       </button>
-      <button class="nav-tab" data-tab="materials">
-        <span>🧊</span> <span id="lbl-tab-materials">材料体系档案</span> <span class="tab-count" id="tab-cnt-materials">—</span>
-      </button>
-      <button class="nav-tab" data-tab="bi-archive">
-        <span>⚛️</span> <span id="lbl-tab-bi">纯 Bi 张量档案库</span> <span class="tab-count" id="tab-cnt-bi">—</span>
-      </button>
-      <button class="nav-tab" data-tab="fair">
+
+      <div class="nav-tab-dropdown" id="nav-materials-dropdown">
+        <div class="nav-tab-dropdown-trigger">
+          <button class="nav-tab nav-tab-parent" data-tab="materials" id="btn-tab-materials" type="button">
+            <span>🧊</span>
+            <span id="lbl-tab-materials">材料体系档案</span>
+            <span class="tab-count" id="tab-cnt-materials">—</span>
+            <span class="nav-sub-indicator" id="nav-materials-sub-pill" style="display:none"></span>
+          </button>
+          <button class="nav-dropdown-caret" id="btn-materials-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Toggle Material Archives Menu">▾</button>
+        </div>
+        <div class="nav-dropdown-menu" id="materials-dropdown-menu" role="menu">
+          <button class="nav-dropdown-item active" data-tab="materials" role="menuitem" type="button">
+            <span class="nav-dropdown-icon">🧊</span>
+            <span class="nav-dropdown-body">
+              <span class="nav-dropdown-title">
+                <span id="lbl-dd-materials-all">全部材料体系档案</span>
+                <span class="tab-count" id="tab-cnt-materials-dd">—</span>
+              </span>
+              <span class="nav-dropdown-sub" id="lbl-dd-materials-all-sub">按晶系、形态与磁场分类浏览所有材料卡片与 3×3 张量</span>
+            </span>
+          </button>
+          <div class="nav-dropdown-divider">
+            <span id="lbl-dd-specialized">专项材料张量档案库</span>
+          </div>
+          <button class="nav-dropdown-item" data-tab="bi-archive" role="menuitem" type="button">
+            <span class="nav-dropdown-icon">⚛️</span>
+            <span class="nav-dropdown-body">
+              <span class="nav-dropdown-title">
+                <span id="lbl-tab-bi">纯 Bi 张量档案库</span>
+                <span class="tab-count" id="tab-cnt-bi">—</span>
+              </span>
+              <span class="nav-dropdown-sub" id="lbl-dd-bi-sub">SCS 3×3 / CCS diag · 4 篇文献 · Fig. 2(a)–(c) 交互对比</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <button class="nav-tab" data-tab="fair" type="button">
         <span>🏛️</span> <span id="lbl-tab-fair">文献库与 FAIR 中心</span> <span class="tab-count" id="tab-cnt-papers">—</span>
       </button>
     </nav>
@@ -110,6 +143,37 @@
   </header>
 
   <main class="main-container">
+    <!-- Temporary Read-Write Mode Workbench Bar -->
+    <section class="rw-workbench-bar" id="rw-workbench-bar" aria-label="Read-Write Mode Controls">
+      <div class="rw-bar-left">
+        <span class="rw-status-pill">✏️ <strong id="lbl-rw-badge">临时可读写模式</strong></span>
+        <span class="rw-conn-pill" id="rw-conn-status">🟡 浏览器本地暂存</span>
+        <span class="rw-changes-pill" id="rw-changes-summary">未改动</span>
+      </div>
+      <div class="rw-bar-actions">
+        <button class="btn btn-sm btn-primary" id="btn-rw-add-record" type="button">➕ <span id="lbl-rw-add">新增记录</span></button>
+        <button class="btn btn-sm btn-label-mode" id="btn-rw-label-mode" type="button" title="Toggle Click-to-Edit UI Labels Mode / 开启后点击页面任意标签文字即可编辑">🏷️ <span id="lbl-rw-label-mode">编辑界面标签</span></button>
+        <button class="btn btn-sm" id="btn-rw-label-mgr" type="button" title="Manage, Export or Reset Edited UI Labels / 管理或批量编辑所有界面标签">📋 <span id="lbl-rw-label-mgr">标签管理</span></button>
+        <button class="btn btn-sm btn-rw-save" id="btn-rw-save-disk" type="button" style="display:none">💾 <span id="lbl-rw-save-disk">写回本地磁盘</span></button>
+        <button class="btn btn-sm" id="btn-rw-export-json" type="button">💾 <span id="lbl-rw-export-json">导出 records.json</span></button>
+        <button class="btn btn-sm" id="btn-rw-export-bundle" type="button">📦 <span id="lbl-rw-export-bundle">导出 bundle.js</span></button>
+        <button class="btn btn-sm" id="btn-rw-import-json" type="button">📂 <span id="lbl-rw-import-json">导入 JSON</span></button>
+        <input type="file" id="rw-import-file" accept=".json,application/json" style="display:none" />
+        <input type="file" id="rw-import-labels-file" accept=".json,application/json" style="display:none" />
+        <button class="btn btn-sm" id="btn-rw-undo" type="button" disabled>↩️ <span id="lbl-rw-undo">撤销</span></button>
+        <button class="btn btn-sm btn-rw-danger" id="btn-rw-reset" type="button" disabled>🗑️ <span id="lbl-rw-reset">重置修改</span></button>
+      </div>
+    </section>
+
+    <!-- Label Edit Mode Active Helper Banner -->
+    <div class="label-edit-banner" id="label-edit-banner" role="status" aria-live="polite">
+      <span id="lbl-edit-banner-text">🏷️ <strong>界面标签编辑模式已开启：</strong>直接点击页面任意标题、导航、按钮、表头、徽章、图注或说明文字即可修改（支持 <code>R^{-1}T_{ccs}R</code> 等上下标公式；按住 <code>Alt</code> 点击可正常触发按钮/切换选项卡）。</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="btn-label-banner-mgr" type="button">📋 标签清单</button>
+        <button class="btn btn-sm btn-primary" id="btn-label-banner-exit" type="button">✓ 完成标签编辑</button>
+      </div>
+    </div>
+
     <!-- Live Corpus KPI Strip -->
     <section class="kpi-strip" aria-label="Database Metrics">
       <div class="kpi-card">
@@ -242,6 +306,7 @@
             </div>
 
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-primary rw-only" id="btn-explorer-add-rec" type="button">➕ <span id="lbl-explorer-add">新增记录</span></button>
               <span id="lbl-export" style="font-size:12px;color:var(--text-muted)">导出当前筛选:</span>
               <button class="btn btn-sm" data-export="csv">CSV</button>
               <button class="btn btn-sm" data-export="json">JSON</button>
@@ -270,6 +335,7 @@
                   <th data-sort="temperature_k"><span id="th-cond">Conditions</span> ⇅</th>
                   <th data-sort="method_type"><span id="th-method">Method</span> ⇅</th>
                   <th data-sort="year"><span id="th-source">Source (Click Row)</span> ⇅</th>
+                  <th class="rw-col-only" id="th-rw-actions" style="cursor:default">Edit</th>
                 </tr>
               </thead>
               <tbody id="explorer-tbody"></tbody>
@@ -439,6 +505,25 @@ print(df[["material_formula", "tensor_component", "value", "unit", "temperature_
     </div>
     <div class="drawer-body" id="drawer-body"></div>
   </aside>
+
+  <!-- Floating Inline UI Label Editor Popover -->
+  <div class="label-inline-popover" id="label-inline-popover" role="dialog" aria-label="Edit UI Label" style="display:none">
+    <div class="label-pop-head">
+      <strong style="font-size:12.5px" id="label-pop-title">✏️ 编辑界面标签</strong>
+      <span class="label-pop-key mono" id="label-pop-key"></span>
+    </div>
+    <textarea class="input label-pop-input" id="label-pop-input" rows="2"></textarea>
+    <div class="label-pop-preview" id="label-pop-preview" style="display:none"></div>
+    <div class="label-pop-hint" id="label-pop-hint">支持上下标数学公式，如 <code>R^{-1}T_{ccs}R</code>、<code>T_{aa}</code>（Enter 保存 / Esc 取消）</div>
+    <div class="label-pop-actions">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" id="btn-label-pop-save" type="button">✓ 保存</button>
+        <button class="btn btn-sm" id="btn-label-pop-reset" type="button">↩ 恢复默认</button>
+        <button class="btn btn-sm" id="btn-label-pop-cancel" type="button">✕ 取消</button>
+      </div>
+      <button class="btn btn-sm" id="btn-label-pop-trigger" type="button" style="display:none">↪ 切换/触发原按钮</button>
+    </div>
+  </div>
 
   <section class="main-container" style="padding-top:0;padding-bottom:32px">
     <div class="panel-card">

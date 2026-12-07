@@ -68,6 +68,9 @@ PAPERS_META = {
         "label_en": "Qin et al. (2026) · Measured SCS + Tensor Inversion",
         "frame": "SCS & CCS (Tensor Inversion)",
         "doi": "10.1088/0256-307X/43/2/020802",
+        "original_doi": "10.1088/0256-307X/43/2/020802",
+        "title": "Determination of Anisotropic Thermoelectric Properties of Bismuth Using a Tensor Inversion Method",
+        "journal": "Chin. Phys. Lett. 43, 020802 (2026)",
         "year": 2026,
         "citation": "Qin, X. et al., Chin. Phys. Lett. 43, 020802 (2026). Determination of Anisotropic Thermoelectric Properties of Bismuth Using a Tensor Inversion Method.",
         "is_compilation": False,
@@ -80,8 +83,11 @@ PAPERS_META = {
         "label_en": "Gallo et al. (1963) [Ref. 30] · CCS Principal Axes",
         "frame": "CCS",
         "doi": "10.1088/0256-307X/43/2/020802",
+        "original_doi": "10.1063/1.1729056",
+        "title": "Transport Properties of Bismuth Single Crystals",
+        "journal": "J. Appl. Phys. 34, 144–152 (1963)",
         "year": 1963,
-        "citation": "C. F. Gallo, B. S. Chandrasekhar, and P. H. Sutter, J. Appl. Phys. 34, 144 (1963) [Ref. 30 in Qin et al., 2026]",
+        "citation": "C. F. Gallo, B. S. Chandrasekhar, and P. H. Sutter, J. Appl. Phys. 34, 144–152 (1963) [Ref. 30 in Qin et al., 2026]",
         "is_compilation": True,
         "color": "#2b6cb0",
     },
@@ -92,8 +98,11 @@ PAPERS_META = {
         "label_en": "Yim & Amith (1972) [Ref. 28] · CCS Principal Axes",
         "frame": "CCS",
         "doi": "10.1088/0256-307X/43/2/020802",
+        "original_doi": "10.1016/0038-1101(72)90173-6",
+        "title": "Bi–Sb alloys for magneto-thermoelectric and thermomagnetic cooling",
+        "journal": "Solid-State Electron. 15, 1141–1165 (1972)",
         "year": 1972,
-        "citation": "W. M. Yim and A. Amith, Solid-State Electron. 15, 1141 (1972) [Ref. 28 in Qin et al., 2026]",
+        "citation": "W. M. Yim and A. Amith, Solid-State Electron. 15, 1141–1165 (1972) [Ref. 28 in Qin et al., 2026]",
         "is_compilation": True,
         "color": "#2f855a",
     },
@@ -104,8 +113,11 @@ PAPERS_META = {
         "label_en": "Lenoir & Scherrer (1996) [Ref. 29] · CCS Principal Axes",
         "frame": "CCS",
         "doi": "10.1088/0256-307X/43/2/020802",
+        "original_doi": "10.1016/0022-3697(95)00148-4",
+        "title": "Transport properties of Bi-rich Bi–Sb alloys",
+        "journal": "J. Phys. Chem. Solids 57, 89–99 (1996)",
         "year": 1996,
-        "citation": "B. Lenoir and S. Scherrer, J. Phys. Chem. Solids 57, 89 (1996) [Ref. 29 in Qin et al., 2026]",
+        "citation": "B. Lenoir, M. Cassart, J.-P. Michenaud, H. Scherrer, and S. Scherrer, J. Phys. Chem. Solids 57, 89–99 (1996) [Ref. 29 in Qin et al., 2026]",
         "is_compilation": True,
         "color": "#dd6b20",
     },
@@ -248,8 +260,8 @@ def main() -> int:
 
                 for mode_name, cut_label, euler_str, M in [
                     ("nominal_effective_diag", "In-plane & Out-of-plane nominal SCS diag(T_in, T_in, T_out)", "In:(118.4,16.5,3.0) | Out:(151.0,80.2,47.5)", M_nominal),
-                    ("ebsd_full_3x3_in_plane", "In-plane sample rotated T_SCS = R^T T_CCS R", "118.4, 16.5, 3.0", M_scs_in),
-                    ("ebsd_full_3x3_out_of_plane", "Out-of-plane sample rotated T_SCS = R^T T_CCS R", "151.0, 80.2, 47.5", M_scs_out),
+                    ("ebsd_full_3x3_in_plane", "In-plane sample coordinate transform T_SCS = R^-1 T_CCS R", "118.4, 16.5, 3.0", M_scs_in),
+                    ("ebsd_full_3x3_out_of_plane", "Out-of-plane sample coordinate transform T_SCS = R^-1 T_CCS R", "151.0, 80.2, 47.5", M_scs_out),
                 ]:
                     scs_csv_rows.append({
                         "record_id": f"BI-SCS-{pkey.upper()}-{mode_name.upper()}-{t_k}K",
@@ -258,7 +270,7 @@ def main() -> int:
                         "sample_cut": cut_label,
                         "ebsd_euler_deg": euler_str,
                         "material_formula": "Bi",
-                        "crystal_system": "trigonal",
+                        "crystal_system": "rhombohedral",
                         "space_group": "R-3m",
                         "property_name": prop_name,
                         "figure_panel": fig_panel,
@@ -295,7 +307,7 @@ def main() -> int:
                     "frame": "CCS",
                     "method_origin": "EBSD Tensor Inversion (Eq. 2-6 from SCS)",
                     "material_formula": "Bi",
-                    "crystal_system": "trigonal",
+                    "crystal_system": "rhombohedral",
                     "space_group": "R-3m",
                     "property_name": prop_name,
                     "figure_panel": f"{fig_panel} -> Eq. (6)",
@@ -343,7 +355,7 @@ def main() -> int:
                     "frame": "CCS",
                     "method_origin": "Principal-axis single-crystal literature data (digitized from Fig. 2)",
                     "material_formula": "Bi",
-                    "crystal_system": "trigonal",
+                    "crystal_system": "rhombohedral",
                     "space_group": "R-3m",
                     "property_name": prop_name,
                     "figure_panel": fig_panel,
@@ -459,6 +471,7 @@ def main() -> int:
         else:
             scat = "RefCompilation"
         er = dict(r)
+        er["crystal_system"] = "rhombohedral"
         er["tensor_frame"] = frame
         er["source_category"] = scat
         enriched_master.append(er)
@@ -585,8 +598,8 @@ def main() -> int:
             "id": "fig2b_kappa",
             "label_zh": "Fig. 2(b) 热导率 κ(T) 宽表",
             "label_en": "Fig. 2(b) Thermal Conductivity κ(T) Wide CSV",
-            "desc_zh": "四文献 100–300 K 热导率（W·m⁻¹·K⁻¹；原图无 Lenoir_Trigonal）",
-            "desc_en": "4-paper 100–300 K thermal conductivity (W·m⁻¹·K⁻¹)",
+            "desc_zh": "四文献 100–300 K 热导率（W·m⁻¹·K⁻¹；原文献未提及 Lenoir Trigonal 轴热导率，共 7 条曲线）",
+            "desc_en": "4-paper 100–300 K thermal conductivity (W·m⁻¹·K⁻¹; 7 curves — Lenoir Trigonal-axis κ not reported in original literature)",
             "file": "data/pure_bi/bi_fig2b_thermal_conductivity_kappa.csv",
             "rows": n_f2b,
         },
@@ -615,7 +628,7 @@ def main() -> int:
     archive_payload = {
         "material": {
             "formula": "Bi",
-            "crystal_system": "trigonal",
+            "crystal_system": "rhombohedral",
             "space_group": "R-3m",
             "point_group": "-3m",
             "structure_type": "Rhombohedral A7 layered semimetal",
@@ -659,8 +672,8 @@ def main() -> int:
                 "imageSha256": audits["kappa"]["image_sha256"],
                 "calibration": audits["kappa"]["calibration"],
                 "csvFile": "data/pure_bi/bi_fig2b_thermal_conductivity_kappa.csv",
-                "note_zh": "注：原图 Fig. 2(b) 未绘制 Lenoir_Trigonal 数据点，故仅展示实测可见的 7 组曲线。",
-                "note_en": "Note: Lenoir_Trigonal is not plotted in original Fig. 2(b); all 7 visible curves are shown.",
+                "note_zh": "注：由于原文献中未提及 Lenoir (1996) 沿 Trigonal 三重轴方向的热导率数据，Fig. 2(b) 仅包含 7 条曲线。",
+                "note_en": "Note: Trigonal-axis thermal conductivity from Lenoir (1996) is not reported in the original literature, so Fig. 2(b) contains 7 curves.",
                 "series": build_plot_series(kap_rows, 1.0, 1.0, False),
             },
             "fig2c": {

@@ -84,6 +84,7 @@
         <a class="btn btn-sm" href="<%- url_for('/data/anisotropic_te_full.csv') %>" download>⬇️ FAIR CSV</a>
         <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
         <% if (is_home()) { %>
+        <button class="btn btn-sm btn-rw-toggle" id="btn-rw-mode" type="button" title="Toggle Temporary Read-Write Mode / 切换临时可读写模式">✏️ 读写模式</button>
         <button class="btn btn-sm" id="btn-lang">EN</button>
         <% } %>
         <button class="btn btn-sm" id="btn-theme" title="Switch Light / Dark Theme">🌙 Dark</button>
@@ -93,16 +94,48 @@
 
     <% if (is_home()) { %>
     <nav class="nav-tabs-bar" aria-label="Main Views">
-      <button class="nav-tab active" data-tab="explorer">
+      <button class="nav-tab active" data-tab="explorer" type="button">
         <span>🔎</span> <span id="lbl-tab-explorer">数据探索台</span> <span class="tab-count" id="tab-cnt-explorer">—</span>
       </button>
-      <button class="nav-tab" data-tab="materials">
-        <span>🧊</span> <span id="lbl-tab-materials">材料体系档案</span> <span class="tab-count" id="tab-cnt-materials">—</span>
-      </button>
-      <button class="nav-tab" data-tab="bi-archive">
-        <span>⚛️</span> <span id="lbl-tab-bi">纯 Bi 张量档案库</span> <span class="tab-count" id="tab-cnt-bi">—</span>
-      </button>
-      <button class="nav-tab" data-tab="fair">
+
+      <div class="nav-tab-dropdown" id="nav-materials-dropdown">
+        <div class="nav-tab-dropdown-trigger">
+          <button class="nav-tab nav-tab-parent" data-tab="materials" id="btn-tab-materials" type="button">
+            <span>🧊</span>
+            <span id="lbl-tab-materials">材料体系档案</span>
+            <span class="tab-count" id="tab-cnt-materials">—</span>
+            <span class="nav-sub-indicator" id="nav-materials-sub-pill" style="display:none"></span>
+          </button>
+          <button class="nav-dropdown-caret" id="btn-materials-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Toggle Material Archives Menu">▾</button>
+        </div>
+        <div class="nav-dropdown-menu" id="materials-dropdown-menu" role="menu">
+          <button class="nav-dropdown-item active" data-tab="materials" role="menuitem" type="button">
+            <span class="nav-dropdown-icon">🧊</span>
+            <span class="nav-dropdown-body">
+              <span class="nav-dropdown-title">
+                <span id="lbl-dd-materials-all">全部材料体系档案</span>
+                <span class="tab-count" id="tab-cnt-materials-dd">—</span>
+              </span>
+              <span class="nav-dropdown-sub" id="lbl-dd-materials-all-sub">按晶系、形态与磁场分类浏览所有材料卡片与 3×3 张量</span>
+            </span>
+          </button>
+          <div class="nav-dropdown-divider">
+            <span id="lbl-dd-specialized">专项材料张量档案库</span>
+          </div>
+          <button class="nav-dropdown-item" data-tab="bi-archive" role="menuitem" type="button">
+            <span class="nav-dropdown-icon">⚛️</span>
+            <span class="nav-dropdown-body">
+              <span class="nav-dropdown-title">
+                <span id="lbl-tab-bi">纯 Bi 张量档案库</span>
+                <span class="tab-count" id="tab-cnt-bi">—</span>
+              </span>
+              <span class="nav-dropdown-sub" id="lbl-dd-bi-sub">SCS 3×3 / CCS diag · 4 篇文献 · Fig. 2(a)–(c) 交互对比</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <button class="nav-tab" data-tab="fair" type="button">
         <span>🏛️</span> <span id="lbl-tab-fair">文献库与 FAIR 中心</span> <span class="tab-count" id="tab-cnt-papers">—</span>
       </button>
     </nav>
