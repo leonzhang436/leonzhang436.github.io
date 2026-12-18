@@ -200,7 +200,15 @@
       th_paper_actions: "操作",
       drawer_kicker: "FAIR 原文溯源与引文核验抽屉",
       drawer_close: "✕ 关闭",
-      drawer_back: "← 返回材料档案"
+      drawer_back: "← 返回材料档案",
+      hero_kicker: "TE Station · 各向异性与横向热电输运数据库 · FAIR v1.0",
+      hero_title_sub: "Anisotropic TE Catalog",
+      hero_desc: `面向各向异性与横向热电材料的开放式科学数据库，系统汇集晶轴主分量与非对角塞贝克张量（<span class="math-expr"><i>S</i><sub><i>ij</i></sub></span>）、电导/电阻率、热导率及 Goniopolar（<span class="math-expr"><i>p</i> × <i>n</i></span>）双极输运实测与第一性原理计算数据，每条记录均锚定原文 PDF 页码与逐字引文。`,
+      hero_disclaimer: "原文溯源 · 需人工核查：部分条目由 AI 辅助从同行评审文献提取，用于科研引用前请务必对照原文 PDF 与 DOI 核验。",
+      hero_btn_explorer: "浏览数据探索台",
+      hero_btn_materials: "材料体系与 3×3 张量",
+      hero_btn_bi: "纯 Bi 专项档案库",
+      hero_btn_github: "GitHub 项目与数据"
     },
     en: {
       subtitle: "Open Anisotropic & Transverse Thermoelectric Materials Database · PDF Grounded · Needs Manual Review",
@@ -289,7 +297,15 @@
       th_paper_actions: "Actions",
       drawer_kicker: "FAIR Provenance & Grounding Inspector",
       drawer_close: "✕ Close",
-      drawer_back: "← Back to Material Dossier"
+      drawer_back: "← Back to Material Dossier",
+      hero_kicker: "TE Station · Anisotropic & Transverse Thermoelectrics · FAIR v1.0",
+      hero_title_sub: "Anisotropic TE Catalog",
+      hero_desc: `An open, FAIR-compliant scientific catalog gathering principal-axis and off-diagonal Seebeck tensors (<span class="math-expr"><i>S</i><sub><i>ij</i></sub></span>), directional electrical/thermal transport, and goniopolar (<span class="math-expr"><i>p</i> × <i>n</i></span>) materials from peer-reviewed literature—every record grounded to its source PDF page and verbatim quote.`,
+      hero_disclaimer: "PDF-Grounded · Manual Verification Required: AI-assisted records may contain extraction errors. Verify against the original papers and DOIs before relying on them.",
+      hero_btn_explorer: "Browse Data Explorer",
+      hero_btn_materials: "Material Dossiers & 3×3 Tensors",
+      hero_btn_bi: "Pure Bi Tensor Archive",
+      hero_btn_github: "Project & Code on GitHub"
     }
   };
 
@@ -1077,10 +1093,11 @@
         const recCnt = elementRecordCounts[item.sym] || 0;
         const avail = matCnt > 0;
         const sel = state.selectedElements.has(item.sym);
+        const tier = !avail ? 0 : (matCnt >= 8 ? 4 : (matCnt >= 4 ? 3 : (matCnt >= 2 ? 2 : 1)));
         const title = avail
           ? `${item.sym} (Z=${item.z}): ${matCnt} materials, ${recCnt} records`
           : `${item.sym} (Z=${item.z}): 0 records`;
-        html += `<div class="el-cell ${avail ? "available" : ""} ${sel ? "selected" : ""}" data-el="${item.sym}" data-avail="${avail ? "1" : "0"}" title="${esc(title)}">
+        html += `<div class="el-cell ${avail ? "available" : ""} ${sel ? "selected" : ""}" data-el="${item.sym}" data-avail="${avail ? "1" : "0"}" data-tier="${tier}" title="${esc(title)}">
           <span class="el-num">${item.z}</span>
           <span class="el-sym">${item.sym}</span>
           <span class="el-cnt">${avail ? matCnt : ""}</span>
@@ -1290,8 +1307,8 @@
     if (state.colorMode === "smart") {
       bar.innerHTML = `<div class="legend-items">
         <strong>${state.lang === "zh" ? "Value 物理智能着色图例：" : "Smart Physics Value Coloring:"}</strong>
-        <span class="legend-swatch"><span class="dot" style="background:var(--accent-coral)"></span> ${state.lang === "zh" ? `<span class="math-expr"><i>p</i></span> 型正热电势 (<span class="math-expr">+<i>S</i></span> / +Nernst)` : `<span class="math-expr"><i>p</i></span>-type (<span class="math-expr">+<i>S</i></span> / +Nernst)`}</span>
-        <span class="legend-swatch"><span class="dot" style="background:var(--accent-primary)"></span> ${state.lang === "zh" ? `<span class="math-expr"><i>n</i></span> 型负热电势 (<span class="math-expr">−<i>S</i></span> / −Nernst)` : `<span class="math-expr"><i>n</i></span>-type (<span class="math-expr">−<i>S</i></span> / −Nernst)`}</span>
+        <span class="legend-swatch"><span class="dot" style="background:var(--ptype-bar)"></span> ${state.lang === "zh" ? `<span class="math-expr"><i>p</i></span> 型正热电势 (<span class="math-expr">+<i>S</i></span> / +Nernst)` : `<span class="math-expr"><i>p</i></span>-type (<span class="math-expr">+<i>S</i></span> / +Nernst)`}</span>
+        <span class="legend-swatch"><span class="dot" style="background:var(--ntype-bar)"></span> ${state.lang === "zh" ? `<span class="math-expr"><i>n</i></span> 型负热电势 (<span class="math-expr">−<i>S</i></span> / −Nernst)` : `<span class="math-expr"><i>n</i></span>-type (<span class="math-expr">−<i>S</i></span> / −Nernst)`}</span>
         <span class="legend-swatch"><span class="dot" style="background:var(--accent-emerald)"></span> ${state.lang === "zh" ? "标量输运量：仅在【同一物理量 + 同一单位】内部计算分位数进度条" : "Scalars: Percentile bar strictly within same (Property + Unit)"}</span>
       </div>`;
     } else if (state.colorMode === "prop") {
@@ -1319,7 +1336,7 @@
       if (r.is_signed_polarity && r.value !== null && r.value !== 0) {
         const isP = r.value > 0;
         const pct = Math.round((r.prop_pct ?? 0.5) * 100);
-        const barColor = isP ? "#fb7185" : "#38bdf8";
+        const barColor = isP ? "var(--ptype-bar)" : "var(--ntype-bar)";
         return `<div class="val-box">
           <div class="val-num-row">
             <span style="color:${isP ? "var(--ptype-fg)" : "var(--ntype-fg)"}">${r.value > 0 ? "+" : ""}${esc(valStr)}</span>
@@ -5041,6 +5058,16 @@
     setText("btn-close-drawer", t.drawer_close);
     setText("btn-drawer-back", t.drawer_back);
 
+    // Hero cover bilingual copy
+    setText("hero-kicker", t.hero_kicker);
+    setText("hero-title-sub", t.hero_title_sub);
+    setHtml("hero-desc", t.hero_desc);
+    setText("hero-disclaimer", t.hero_disclaimer);
+    setText("btn-hero-explorer", t.hero_btn_explorer);
+    setText("btn-hero-materials", t.hero_btn_materials);
+    setText("btn-hero-bi", t.hero_btn_bi);
+    setText("btn-hero-github", t.hero_btn_github);
+
     populateSelects();
     renderPeriodicTable();
     applyFilters();
@@ -5070,7 +5097,11 @@
   function syncThemeUI() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("btn-theme");
-    if (btn) btn.textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    if (btn) {
+      btn.innerHTML = state.theme === "dark"
+        ? '<svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1"/></svg><span>Light</span>'
+        : '<svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 9.7A5.4 5.4 0 0 1 6.3 3a5.5 5.5 0 1 0 6.7 6.7Z"/></svg><span>Dark</span>';
+    }
   }
 
   function initScrollFabs() {
@@ -5489,6 +5520,28 @@
       copyText(bib);
       showToast(state.lang === "zh" ? "已复制数据库 BibTeX 引用至剪贴板！" : "Dataset BibTeX copied to clipboard!");
     });
+    const copyFairCodeBtn = document.getElementById("btn-copy-fair-code");
+    if (copyFairCodeBtn) {
+      copyFairCodeBtn.addEventListener("click", () => {
+        const pre = document.getElementById("fair-code-snippet");
+        if (pre) {
+          copyText(pre.textContent || "");
+          showToast(state.lang === "zh" ? "已复制 Python 示例代码！" : "Python snippet copied!");
+        }
+      });
+    }
+
+    // Hero cover CTA actions
+    const scrollToWorkspace = () => {
+      const el = document.getElementById("workspace-anchor");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const heroExpBtn = document.getElementById("btn-hero-explorer");
+    if (heroExpBtn) heroExpBtn.addEventListener("click", () => { switchTab("explorer"); scrollToWorkspace(); });
+    const heroMatBtn = document.getElementById("btn-hero-materials");
+    if (heroMatBtn) heroMatBtn.addEventListener("click", () => { switchTab("materials"); scrollToWorkspace(); });
+    const heroBiBtn = document.getElementById("btn-hero-bi");
+    if (heroBiBtn) heroBiBtn.addEventListener("click", () => { switchTab("bi-archive"); scrollToWorkspace(); });
 
     // Drawer close & back
     const backBtn = document.getElementById("btn-drawer-back");

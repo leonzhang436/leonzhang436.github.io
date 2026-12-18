@@ -1,4 +1,29 @@
-<main class="main-container">
+<!-- Full-Bleed Editorial Thermoelectric Hero Cover -->
+<section class="hero-masthead" aria-label="TE Station Overview">
+  <div class="hero-masthead-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker" id="hero-kicker">TE Station · 各向异性与横向热电输运数据库 · FAIR v1.0</div>
+      <h1 class="hero-display-title">
+        TE Station
+        <span class="hero-display-sub" id="hero-title-sub">Anisotropic TE Catalog</span>
+      </h1>
+      <p class="hero-lead" id="hero-desc">
+        面向各向异性与横向热电材料的开放式科学数据库，系统汇集晶轴主分量与非对角塞贝克张量（<span class="math-expr"><i>S</i><sub><i>ij</i></sub></span>）、电导/电阻率、热导率及 Goniopolar（<span class="math-expr"><i>p</i> × <i>n</i></span>）双极输运实测与第一性原理计算数据，每条记录均锚定原文 PDF 页码与逐字引文。
+      </p>
+      <p class="hero-disclaimer" id="hero-disclaimer">
+        原文溯源 · 需人工核查：部分条目由 AI 辅助从同行评审文献提取，用于科研引用前请务必对照原文 PDF 与 DOI 核验。
+      </p>
+      <div class="hero-actions">
+        <button class="hero-cta hero-cta-primary" id="btn-hero-explorer" type="button">浏览数据探索台</button>
+        <button class="hero-cta" id="btn-hero-materials" type="button">材料体系与 3×3 张量</button>
+        <button class="hero-cta" id="btn-hero-bi" type="button">纯 Bi 专项档案库</button>
+        <a class="hero-cta" id="btn-hero-github" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub 项目与数据</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main-container" id="workspace-anchor">
     <!-- Temporary Read-Write Mode Workbench Bar -->
     <section class="rw-workbench-bar" id="rw-workbench-bar" aria-label="Read-Write Mode Controls">
       <div class="rw-bar-left">
@@ -35,27 +60,27 @@
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-records">当前筛选记录 / 总计</span>
         <div class="kpi-value" id="kpi-val-records">—</div>
-        <span class="kpi-sub">PDF Grounded · Needs Manual Review</span>
+        <span class="kpi-sub">PDF grounded · manual review</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-materials">涉及材料体系</span>
         <div class="kpi-value" id="kpi-val-materials">—</div>
-        <span class="kpi-sub">Crystals, 2D, Topological, Multilayers</span>
+        <span class="kpi-sub">Crystals, 2D, topological, films</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-papers">溯源文献 (原文摘录)</span>
         <div class="kpi-value" id="kpi-val-papers">—</div>
-        <span class="kpi-sub">SHA-256 Checksummed PDFs</span>
+        <span class="kpi-sub">SHA-256 checksummed PDFs</span>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card kpi-card-accent">
         <span class="kpi-label" id="kpi-lbl-goniopolar">Goniopolar (p×n) 候选</span>
-        <div class="kpi-value" id="kpi-val-goniopolar" style="color:var(--accent-violet)">—</div>
-        <span class="kpi-sub">Opposite-Polarity Principal Axes</span>
+        <div class="kpi-value kpi-value-violet" id="kpi-val-goniopolar">—</div>
+        <span class="kpi-sub">Opposite-polarity principal axes</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-methods">实验测量 / 理论计算</span>
         <div class="kpi-value" id="kpi-val-methods">—</div>
-        <span class="kpi-sub">5/5 Domain Physics Hooks Passed</span>
+        <span class="kpi-sub">5/5 physics hooks passed</span>
       </div>
     </section>
 
@@ -66,11 +91,20 @@
       <!-- Interactive Periodic Table -->
       <div class="ptable-panel">
         <div class="ptable-header" id="ptable-header">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <strong style="font-size:13px" id="ptable-title">元素周期表组合筛选器</strong>
+          <div class="ptable-header-left">
+            <strong class="ptable-title" id="ptable-title">元素周期表组合筛选器</strong>
             <span class="badge" id="selected-el-summary">未选元素</span>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <div class="ptable-header-right">
+            <div class="ptable-density-legend" aria-hidden="true" title="Corpus material coverage density">
+              <span class="ptable-density-lbl">覆盖密度</span>
+              <span class="ptable-density-swatches">
+                <i class="pt-sw pt-sw-1"></i>
+                <i class="pt-sw pt-sw-2"></i>
+                <i class="pt-sw pt-sw-3"></i>
+                <i class="pt-sw pt-sw-4"></i>
+              </span>
+            </div>
             <button class="btn btn-sm" id="btn-el-mode" title="Toggle AND (contains all) vs OR (contains any)">Match: AND</button>
             <button class="btn btn-sm" id="btn-clear-els">Clear</button>
             <button class="btn btn-sm ptable-toggle-btn" id="btn-ptable-toggle" type="button" aria-expanded="true">
@@ -310,8 +344,11 @@
 
       <!-- Programmatic Access Quickstart -->
       <div class="panel-card" style="margin-bottom:18px">
-        <h3 class="panel-title" id="lbl-fair-prog">Programmatic FAIR Data Access (Python / R / cURL)</h3>
-        <pre class="code-block">import pandas as pd
+        <div class="panel-title">
+          <span id="lbl-fair-prog">Programmatic FAIR Data Access (Python / R / cURL)</span>
+          <button class="btn btn-sm" id="btn-copy-fair-code" type="button">Copy Python</button>
+        </div>
+        <pre class="code-block" id="fair-code-snippet">import pandas as pd
 
 # Directly load the 50-column FAIR dataset with W3C PROV-O &amp; UCUM SI-normalized values
 df = pd.read_csv("https://leonzhang436.github.io/data/anisotropic_te_full.csv")
@@ -351,8 +388,8 @@ print(df[["material_formula", "tensor_component", "value", "unit", "temperature_
   <aside class="provenance-drawer" id="provenance-drawer" aria-label="Record Provenance Inspector">
     <div class="drawer-header">
       <div>
-        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em" id="lbl-drawer-kicker">FAIR Provenance &amp; Grounding Inspector</div>
-        <h2 style="margin:3px 0 0;font-size:17px" id="drawer-title">—</h2>
+        <div class="drawer-kicker" id="lbl-drawer-kicker">FAIR Provenance &amp; Grounding Inspector</div>
+        <h2 class="drawer-heading" id="drawer-title">—</h2>
       </div>
       <div class="drawer-header-actions">
         <button class="btn btn-sm drawer-back-btn" id="btn-drawer-back" type="button" style="display:none">← Back to Material Dossier</button>
@@ -381,11 +418,14 @@ print(df[["material_formula", "tensor_component", "value", "unit", "temperature_
     </div>
   </div>
 
-  <section class="main-container" style="padding-top:0;padding-bottom:32px">
+  <section class="main-container notes-preview-section">
     <div class="panel-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-        <h3 style="margin:0;font-size:16px">📝 Latest Research Notes &amp; Release Logs (Hexo)</h3>
-        <a class="btn btn-sm" href="<%- url_for('/archives/') %>">View All Notes (<%= site.posts.length %>) →</a>
+      <div class="notes-preview-head">
+        <div class="notes-preview-title-group">
+          <h3 class="notes-preview-title">Latest Research Notes &amp; Release Logs</h3>
+          <span class="notes-preview-sub">方法学说明、张量约定与版本更新记录</span>
+        </div>
+        <a class="btn btn-sm" href="<%- url_for('/archives/') %>">全部笔记 (<%= site.posts.length %>)</a>
       </div>
       <div class="posts-grid">
         <% site.posts.sort('date', -1).limit(3).each(function(post) { %>

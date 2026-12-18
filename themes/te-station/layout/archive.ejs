@@ -1,9 +1,8 @@
 <main class="main-container">
-  <div class="panel-card" style="margin-bottom:16px">
-    <h2 style="margin:0 0 6px;font-size:20px">📝 TE Station Research Notes &amp; Release Logs</h2>
-    <p style="margin:0;color:var(--text-secondary);font-size:13px">
-      Hexo-managed technical articles, dataset release announcements, and anisotropic thermoelectric physics notes.
-      Use <code>hexo new "post-title"</code> inside <code>E:\TE_Station\TE_Station</code> to publish new notes.
+  <div class="panel-card archive-hero">
+    <h2 class="archive-hero-title">Research Notes &amp; Release Logs</h2>
+    <p class="archive-hero-sub">
+      各向异性热电物理笔记、张量坐标约定与数据库版本发布说明。
     </p>
   </div>
 
@@ -26,7 +25,7 @@
       <p class="post-card-excerpt">
         <%= post.description || strip_html(post.content).substring(0, 180) + '…' %>
       </p>
-      <a class="btn btn-sm" href="<%- url_for(post.path) %>" style="align-self:flex-start">Read Article →</a>
+      <a class="btn btn-sm" href="<%- url_for(post.path) %>" style="align-self:flex-start">阅读全文</a>
     </article>
     <% }); %>
   </div>

@@ -58,91 +58,127 @@
   </script>
   
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" />
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Command Header -->
+  <!-- Sticky Architectural Top Command Bar -->
   <header class="top-header">
+    <div class="thermal-accent-bar" aria-hidden="true"></div>
     <div class="header-inner">
-      <div class="brand-group">
-        <a href="/" class="brand-logo" title="TE Station Home" style="text-decoration:none"><span class="math-var">S</span><sub><i>ij</i></sub></a>
-        <div>
-          <h1 class="brand-title">
-            <a href="/" style="color:inherit;text-decoration:none">TE Station</a>
-            <span class="fair-pill">Hexo · FAIR · MIT · v1.0</span>
-          </h1>
-          <p class="brand-subtitle" id="brand-subtitle">
-            各向异性与横向热电材料开放数据库 · 原文溯源 · 需人工核查 · Powered by Hexo
-          </p>
+      
+      <nav class="nav-tabs-bar" aria-label="Main Views">
+        <button class="nav-tab active" data-tab="explorer" type="button">
+          <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+          <span id="lbl-tab-explorer">数据探索台</span>
+          <span class="tab-count" id="tab-cnt-explorer">—</span>
+        </button>
+
+        <div class="nav-tab-dropdown" id="nav-materials-dropdown">
+          <div class="nav-tab-dropdown-trigger">
+            <button class="nav-tab nav-tab-parent" data-tab="materials" id="btn-tab-materials" type="button">
+              <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2 13.5 5v6L8 14 2.5 11V5L8 2Z"/><path d="M2.5 5 8 8l5.5-3M8 8v6"/></svg>
+              <span id="lbl-tab-materials">材料体系档案</span>
+              <span class="tab-count" id="tab-cnt-materials">—</span>
+              <span class="nav-sub-indicator" id="nav-materials-sub-pill" style="display:none"></span>
+            </button>
+            <button class="nav-dropdown-caret" id="btn-materials-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Toggle Material Archives Menu">▾</button>
+          </div>
+          <div class="nav-dropdown-menu" id="materials-dropdown-menu" role="menu">
+            <button class="nav-dropdown-item active" data-tab="materials" role="menuitem" type="button">
+              <span class="nav-dropdown-icon">
+                <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2 13.5 5v6L8 14 2.5 11V5L8 2Z"/><path d="M2.5 5 8 8l5.5-3M8 8v6"/></svg>
+              </span>
+              <span class="nav-dropdown-body">
+                <span class="nav-dropdown-title">
+                  <span id="lbl-dd-materials-all">全部材料体系档案</span>
+                  <span class="tab-count" id="tab-cnt-materials-dd">—</span>
+                </span>
+                <span class="nav-dropdown-sub" id="lbl-dd-materials-all-sub">按晶系、形态与磁场分类浏览所有材料卡片与 3×3 张量</span>
+              </span>
+            </button>
+            <div class="nav-dropdown-divider">
+              <span id="lbl-dd-specialized">专项材料张量档案库</span>
+            </div>
+            <button class="nav-dropdown-item" data-tab="bi-archive" role="menuitem" type="button">
+              <span class="nav-dropdown-icon nav-dropdown-icon-bi">Bi</span>
+              <span class="nav-dropdown-body">
+                <span class="nav-dropdown-title">
+                  <span id="lbl-tab-bi">纯 Bi 张量档案库</span>
+                  <span class="tab-count" id="tab-cnt-bi">—</span>
+                </span>
+                <span class="nav-dropdown-sub" id="lbl-dd-bi-sub">SCS 3×3 / CCS diag · 4 篇文献 · Fig. 2(a)–(c) 交互对比</span>
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
+
+        <button class="nav-tab" data-tab="fair" type="button">
+          <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 6.2 8 3l5.5 3.2M3.8 6.5v5.3M6.6 6.5v5.3M9.4 6.5v5.3M12.2 6.5v5.3M2.3 12.8h11.4"/></svg>
+          <span id="lbl-tab-fair">文献库与 FAIR 中心</span>
+          <span class="tab-count" id="tab-cnt-papers">—</span>
+        </button>
+      </nav>
+      
 
       <div class="header-actions">
-        <a class="btn btn-sm btn-primary" href="/">🧪 Database</a>
-        <a class="btn btn-sm " href="/archives/">📝 Research Notes (3)</a>
-        <a class="btn btn-sm" href="/datapackage.json" target="_blank" rel="noopener">📦 datapackage.json</a>
-        <a class="btn btn-sm" href="/data/anisotropic_te_full.csv" download>⬇️ FAIR CSV</a>
-        <button class="btn btn-sm" id="btn-cite-dataset">❝ Cite</button>
-        
-        <button class="btn btn-sm btn-rw-toggle" id="btn-rw-mode" type="button" title="Toggle Temporary Read-Write Mode / 切换临时可读写模式">✏️ 读写模式</button>
-        <button class="btn btn-sm" id="btn-lang">EN</button>
-        
-        <button class="btn btn-sm" id="btn-theme" title="Switch Light / Dark Theme">🌙 Dark</button>
-        <a class="btn btn-sm" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="header-util-group">
+          
+          <a class="btn btn-sm btn-ghost" href="/archives/" title="Research Notes & Release Logs">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 2.5h6.6l2.4 2.4v8.6a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z"/><path d="M9.8 2.5v2.7h2.7M5.5 8h5M5.5 10.6h3.5"/></svg>
+            <span>Notes</span>
+            <span class="tab-count">3</span>
+          </a>
+          
+          <a class="btn btn-sm btn-ghost" href="/data/anisotropic_te_full.csv" download title="Download Full FAIR CSV">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5v7.8M5 7.5 8 10.5l3-3M2.8 12.8h10.4"/></svg>
+            <span>CSV</span>
+          </a>
+          <button class="btn btn-sm btn-ghost" id="btn-cite-dataset" type="button" title="Copy BibTeX Citation">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 6.5H4.2V4.8c0-.9.6-1.6 1.8-1.8M6.5 6.5v4.2H3.5V6.5h3Zm6 0h-2.3V4.8c0-.9.6-1.6 1.8-1.8m.5 3.5v4.2h-3V6.5h3Z"/></svg>
+            <span>Cite</span>
+          </button>
+          
+          <button class="btn btn-sm btn-rw-toggle" id="btn-rw-mode" type="button" title="Toggle Temporary Read-Write Mode / 切换临时可读写模式">读写模式</button>
+          <button class="btn btn-sm btn-ghost btn-mono-pill" id="btn-lang" type="button" title="Switch Chinese / English">EN</button>
+          
+          <button class="btn btn-sm btn-ghost" id="btn-theme" type="button" title="Switch Light / Dark Theme">Dark</button>
+          <a class="btn btn-sm btn-ghost btn-icon-only" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener" title="GitHub Repository" aria-label="GitHub Repository">
+            <svg class="ui-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-2.05 12.67c.32.06.44-.14.44-.31v-1.1c-1.81.39-2.19-.77-2.19-.77-.3-.75-.72-.95-.72-.95-.59-.4.04-.39.04-.39.65.05 1 .67 1 .67.58 1 1.53.71 1.9.54.06-.42.23-.71.41-.87-1.45-.16-2.97-.72-2.97-3.22 0-.71.25-1.29.67-1.75-.07-.16-.29-.83.06-1.73 0 0 .55-.18 1.8.67a6.2 6.2 0 0 1 3.28 0c1.25-.85 1.8-.67 1.8-.67.35.9.13 1.57.06 1.73.42.46.67 1.04.67 1.75 0 2.5-1.52 3.06-2.98 3.22.24.2.44.6.44 1.21v1.8c0 .17.12.37.45.31A6.5 6.5 0 0 0 8 1.5Z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
-
-    
-    <nav class="nav-tabs-bar" aria-label="Main Views">
-      <button class="nav-tab active" data-tab="explorer" type="button">
-        <span>🔎</span> <span id="lbl-tab-explorer">数据探索台</span> <span class="tab-count" id="tab-cnt-explorer">—</span>
-      </button>
-
-      <div class="nav-tab-dropdown" id="nav-materials-dropdown">
-        <div class="nav-tab-dropdown-trigger">
-          <button class="nav-tab nav-tab-parent" data-tab="materials" id="btn-tab-materials" type="button">
-            <span>🧊</span>
-            <span id="lbl-tab-materials">材料体系档案</span>
-            <span class="tab-count" id="tab-cnt-materials">—</span>
-            <span class="nav-sub-indicator" id="nav-materials-sub-pill" style="display:none"></span>
-          </button>
-          <button class="nav-dropdown-caret" id="btn-materials-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Toggle Material Archives Menu">▾</button>
-        </div>
-        <div class="nav-dropdown-menu" id="materials-dropdown-menu" role="menu">
-          <button class="nav-dropdown-item active" data-tab="materials" role="menuitem" type="button">
-            <span class="nav-dropdown-icon">🧊</span>
-            <span class="nav-dropdown-body">
-              <span class="nav-dropdown-title">
-                <span id="lbl-dd-materials-all">全部材料体系档案</span>
-                <span class="tab-count" id="tab-cnt-materials-dd">—</span>
-              </span>
-              <span class="nav-dropdown-sub" id="lbl-dd-materials-all-sub">按晶系、形态与磁场分类浏览所有材料卡片与 3×3 张量</span>
-            </span>
-          </button>
-          <div class="nav-dropdown-divider">
-            <span id="lbl-dd-specialized">专项材料张量档案库</span>
-          </div>
-          <button class="nav-dropdown-item" data-tab="bi-archive" role="menuitem" type="button">
-            <span class="nav-dropdown-icon">⚛️</span>
-            <span class="nav-dropdown-body">
-              <span class="nav-dropdown-title">
-                <span id="lbl-tab-bi">纯 Bi 张量档案库</span>
-                <span class="tab-count" id="tab-cnt-bi">—</span>
-              </span>
-              <span class="nav-dropdown-sub" id="lbl-dd-bi-sub">SCS 3×3 / CCS diag · 4 篇文献 · Fig. 2(a)–(c) 交互对比</span>
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <button class="nav-tab" data-tab="fair" type="button">
-        <span>🏛️</span> <span id="lbl-tab-fair">文献库与 FAIR 中心</span> <span class="tab-count" id="tab-cnt-papers">—</span>
-      </button>
-    </nav>
-    
   </header>
 
-  <main class="main-container">
+  <!-- Full-Bleed Editorial Thermoelectric Hero Cover -->
+<section class="hero-masthead" aria-label="TE Station Overview">
+  <div class="hero-masthead-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker" id="hero-kicker">TE Station · 各向异性与横向热电输运数据库 · FAIR v1.0</div>
+      <h1 class="hero-display-title">
+        TE Station
+        <span class="hero-display-sub" id="hero-title-sub">Anisotropic TE Catalog</span>
+      </h1>
+      <p class="hero-lead" id="hero-desc">
+        面向各向异性与横向热电材料的开放式科学数据库，系统汇集晶轴主分量与非对角塞贝克张量（<span class="math-expr"><i>S</i><sub><i>ij</i></sub></span>）、电导/电阻率、热导率及 Goniopolar（<span class="math-expr"><i>p</i> × <i>n</i></span>）双极输运实测与第一性原理计算数据，每条记录均锚定原文 PDF 页码与逐字引文。
+      </p>
+      <p class="hero-disclaimer" id="hero-disclaimer">
+        原文溯源 · 需人工核查：部分条目由 AI 辅助从同行评审文献提取，用于科研引用前请务必对照原文 PDF 与 DOI 核验。
+      </p>
+      <div class="hero-actions">
+        <button class="hero-cta hero-cta-primary" id="btn-hero-explorer" type="button">浏览数据探索台</button>
+        <button class="hero-cta" id="btn-hero-materials" type="button">材料体系与 3×3 张量</button>
+        <button class="hero-cta" id="btn-hero-bi" type="button">纯 Bi 专项档案库</button>
+        <a class="hero-cta" id="btn-hero-github" href="https://github.com/leonzhang436/leonzhang436.github.io" target="_blank" rel="noopener">GitHub 项目与数据</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main-container" id="workspace-anchor">
     <!-- Temporary Read-Write Mode Workbench Bar -->
     <section class="rw-workbench-bar" id="rw-workbench-bar" aria-label="Read-Write Mode Controls">
       <div class="rw-bar-left">
@@ -179,27 +215,27 @@
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-records">当前筛选记录 / 总计</span>
         <div class="kpi-value" id="kpi-val-records">—</div>
-        <span class="kpi-sub">PDF Grounded · Needs Manual Review</span>
+        <span class="kpi-sub">PDF grounded · manual review</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-materials">涉及材料体系</span>
         <div class="kpi-value" id="kpi-val-materials">—</div>
-        <span class="kpi-sub">Crystals, 2D, Topological, Multilayers</span>
+        <span class="kpi-sub">Crystals, 2D, topological, films</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-papers">溯源文献 (原文摘录)</span>
         <div class="kpi-value" id="kpi-val-papers">—</div>
-        <span class="kpi-sub">SHA-256 Checksummed PDFs</span>
+        <span class="kpi-sub">SHA-256 checksummed PDFs</span>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card kpi-card-accent">
         <span class="kpi-label" id="kpi-lbl-goniopolar">Goniopolar (p×n) 候选</span>
-        <div class="kpi-value" id="kpi-val-goniopolar" style="color:var(--accent-violet)">—</div>
-        <span class="kpi-sub">Opposite-Polarity Principal Axes</span>
+        <div class="kpi-value kpi-value-violet" id="kpi-val-goniopolar">—</div>
+        <span class="kpi-sub">Opposite-polarity principal axes</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label" id="kpi-lbl-methods">实验测量 / 理论计算</span>
         <div class="kpi-value" id="kpi-val-methods">—</div>
-        <span class="kpi-sub">5/5 Domain Physics Hooks Passed</span>
+        <span class="kpi-sub">5/5 physics hooks passed</span>
       </div>
     </section>
 
@@ -210,11 +246,20 @@
       <!-- Interactive Periodic Table -->
       <div class="ptable-panel">
         <div class="ptable-header" id="ptable-header">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <strong style="font-size:13px" id="ptable-title">元素周期表组合筛选器</strong>
+          <div class="ptable-header-left">
+            <strong class="ptable-title" id="ptable-title">元素周期表组合筛选器</strong>
             <span class="badge" id="selected-el-summary">未选元素</span>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <div class="ptable-header-right">
+            <div class="ptable-density-legend" aria-hidden="true" title="Corpus material coverage density">
+              <span class="ptable-density-lbl">覆盖密度</span>
+              <span class="ptable-density-swatches">
+                <i class="pt-sw pt-sw-1"></i>
+                <i class="pt-sw pt-sw-2"></i>
+                <i class="pt-sw pt-sw-3"></i>
+                <i class="pt-sw pt-sw-4"></i>
+              </span>
+            </div>
             <button class="btn btn-sm" id="btn-el-mode" title="Toggle AND (contains all) vs OR (contains any)">Match: AND</button>
             <button class="btn btn-sm" id="btn-clear-els">Clear</button>
             <button class="btn btn-sm ptable-toggle-btn" id="btn-ptable-toggle" type="button" aria-expanded="true">
@@ -454,8 +499,11 @@
 
       <!-- Programmatic Access Quickstart -->
       <div class="panel-card" style="margin-bottom:18px">
-        <h3 class="panel-title" id="lbl-fair-prog">Programmatic FAIR Data Access (Python / R / cURL)</h3>
-        <pre class="code-block">import pandas as pd
+        <div class="panel-title">
+          <span id="lbl-fair-prog">Programmatic FAIR Data Access (Python / R / cURL)</span>
+          <button class="btn btn-sm" id="btn-copy-fair-code" type="button">Copy Python</button>
+        </div>
+        <pre class="code-block" id="fair-code-snippet">import pandas as pd
 
 # Directly load the 50-column FAIR dataset with W3C PROV-O &amp; UCUM SI-normalized values
 df = pd.read_csv("https://leonzhang436.github.io/data/anisotropic_te_full.csv")
@@ -495,8 +543,8 @@ print(df[["material_formula", "tensor_component", "value", "unit", "temperature_
   <aside class="provenance-drawer" id="provenance-drawer" aria-label="Record Provenance Inspector">
     <div class="drawer-header">
       <div>
-        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em" id="lbl-drawer-kicker">FAIR Provenance &amp; Grounding Inspector</div>
-        <h2 style="margin:3px 0 0;font-size:17px" id="drawer-title">—</h2>
+        <div class="drawer-kicker" id="lbl-drawer-kicker">FAIR Provenance &amp; Grounding Inspector</div>
+        <h2 class="drawer-heading" id="drawer-title">—</h2>
       </div>
       <div class="drawer-header-actions">
         <button class="btn btn-sm drawer-back-btn" id="btn-drawer-back" type="button" style="display:none">← Back to Material Dossier</button>
@@ -525,11 +573,14 @@ print(df[["material_formula", "tensor_component", "value", "unit", "temperature_
     </div>
   </div>
 
-  <section class="main-container" style="padding-top:0;padding-bottom:32px">
+  <section class="main-container notes-preview-section">
     <div class="panel-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-        <h3 style="margin:0;font-size:16px">📝 Latest Research Notes &amp; Release Logs (Hexo)</h3>
-        <a class="btn btn-sm" href="/archives/">View All Notes (3) →</a>
+      <div class="notes-preview-head">
+        <div class="notes-preview-title-group">
+          <h3 class="notes-preview-title">Latest Research Notes &amp; Release Logs</h3>
+          <span class="notes-preview-sub">方法学说明、张量约定与版本更新记录</span>
+        </div>
+        <a class="btn btn-sm" href="/archives/">全部笔记 (3)</a>
       </div>
       <div class="posts-grid">
         
